@@ -4,7 +4,7 @@ Computes the globally optimal SATB voice leading trajectory over the admissible 
 minimizing total voice leading cost subject to zero Brigade hard rule violations.
 """
 
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 from dataclasses import dataclass, field
 from src.harmony.core.types import (
     Voicing,
@@ -13,7 +13,8 @@ from src.harmony.core.types import (
     calculate_metric_structure,
 )
 from src.harmony.rules.engine import RuleEngine
-from src.harmony.rules.spacing import set_unisons_allowed
+from src.harmony.rules.spacing import is_unisons_allowed, set_unisons_allowed
+from src.harmony.solver.realization import TransitionLayer
 from src.harmony.solver.state_generator import generate_candidate_voicings
 
 # Thread-safe global cache for static slice validations (no transition context)
@@ -51,6 +52,10 @@ class SolverResult:
     relaxed_rule_ids: list[str] = field(default_factory=list)
 
 
+_LatticeSearch = Callable[[list[list[Voicing]], list[TransitionLayer], list[float], list[list[str]],
+                           list[SolverStepDiagnostic]], SolverResult]
+
+
 class ViterbiSolver:
     """
     Viterbi dynamic programming solver for classical four-part harmony.
@@ -76,9 +81,25 @@ class ViterbiSolver:
         allow_adjacent_unisons: bool = False,
         relax_hard_gates: bool = False,
     ) -> SolverResult:
-        """
-        Finds the globally optimal sequence of Voicings for the given melody and chord progression.
-        """
+        """Find a SATB trajectory using the legacy Viterbi search and session policy."""
+        return self._solve_fixed_plan(
+            melody, chords, key, allow_extended_ranges, relax_soprano_intervals,
+            allow_adjacent_unisons, relax_hard_gates,
+        )
+
+    def _solve_fixed_plan(
+        self,
+        melody: Sequence[int | dict[str, Any]],
+        chords: Sequence[Chord | str],
+        key: Any = None,
+        allow_extended_ranges: bool = False,
+        relax_soprano_intervals: bool = False,
+        allow_adjacent_unisons: bool = False,
+        relax_hard_gates: bool = False,
+        *,
+        shadow_search: _LatticeSearch | None = None,
+    ) -> SolverResult:
+        """Prepare one plan; the explicit shadow caller supplies its search implementation."""
         n = len(chords)
         if len(melody) != n or n == 0:
             msg = f"Length mismatch: melody ({len(melody)}) vs chords ({n})"
@@ -168,6 +189,7 @@ class ViterbiSolver:
         # allow_unisons attribute (former assignments were dead code, defect #6).
         orig_extended = getattr(self.rule_engine, "allow_extended_ranges", False)
         self.rule_engine.allow_extended_ranges = allow_extended_ranges
+        restore_unisons = is_unisons_allowed() if shadow_search is not None else False
         set_unisons_allowed(allow_adjacent_unisons)
 
         try:
@@ -227,6 +249,7 @@ class ViterbiSolver:
             init_delta: list[float] = []
             step0_violations: list[list[str]] = []
             chord_sym_0 = parsed_chords[0].function if hasattr(parsed_chords[0], "function") else str(parsed_chords[0])
+            initial_cache = _STATIC_STEP0_CACHE if shadow_search is None else {}
             for v in lattice[0]:
                 cache_key_0 = (
                     v,
@@ -240,8 +263,8 @@ class ViterbiSolver:
                     bool(allow_adjacent_unisons),
                     bool(relax_hard_gates),
                 )
-                if cache_key_0 in _STATIC_STEP0_CACHE:
-                    cost, viol_ids = _STATIC_STEP0_CACHE[cache_key_0]
+                if cache_key_0 in initial_cache:
+                    cost, viol_ids = initial_cache[cache_key_0]
                 else:
                     res = self.rule_engine.validate(
                         prev_voicing=None,
@@ -271,7 +294,7 @@ class ViterbiSolver:
                             cost = base_cost + 10000.0 * n_hard
                             viol_ids = [viol.rule_id for viol in hard_viols]
 
-                    _STATIC_STEP0_CACHE[cache_key_0] = (cost, viol_ids)
+                    initial_cache[cache_key_0] = (cost, viol_ids)
 
                 init_delta.append(cost)
                 step0_violations.append(viol_ids)
@@ -296,6 +319,18 @@ class ViterbiSolver:
                     step_diagnostics=step_diag,
                 )
 
+            layers = [
+                TransitionLayer(
+                    self.rule_engine, parsed_chords[t - 1], parsed_chords[t], parsed_key,
+                    is_downbeat=downbeats[t], is_final=(t == n - 1), phrase_boundary=phrase_boundaries[t],
+                    relax_soprano_intervals=relax_soprano_intervals,
+                    allow_adjacent_unisons=allow_adjacent_unisons, relax_hard_gates=relax_hard_gates,
+                )
+                for t in range(1, n)
+            ]
+            if shadow_search is not None:
+                return shadow_search(lattice, layers, init_delta, step0_violations, step_diag)
+
             # Steps 1 to N-1
             trans_violations: list[list[list[str]]] = [[]]
             # Defect #8 (additive diagnostics): per-step histogram of hard rule ids
@@ -307,8 +342,7 @@ class ViterbiSolver:
                 curr_candidates = lattice[t]
                 prev_candidates = lattice[t - 1]
                 curr_chord = parsed_chords[t]
-                prev_chord = parsed_chords[t - 1]
-                is_downbeat = downbeats[t]
+                layer = layers[t - 1]
 
                 step_delta: list[float] = [float("inf")] * len(curr_candidates)
                 step_psi: list[int] = [-1] * len(curr_candidates)
@@ -361,44 +395,11 @@ class ViterbiSolver:
                             if prev2_idx >= 0:
                                 prev2_v = lattice[t - 2][prev2_idx]
 
-                        res = self.rule_engine.validate(
-                            prev_voicing=prev_v,
-                            curr_voicing=curr_v,
-                            prev_chord=prev_chord,
-                            curr_chord=curr_chord,
-                            key=parsed_key,
-                            is_downbeat=is_downbeat,
-                            is_final_chord=(t == n - 1),
-                            phrase_boundary=phrase_boundaries[t],
-                            prev2_voicing=prev2_v,
-                        )
-
-                        # In SATB harmonization of a given cantus firmus, soprano melodic intervals
-                        # are immutable input constraints of the melody itself (such as degree 6 <-> 7
-                        # in harmonic minor scales). Hard violations strictly confined to voice 0
-                        # (soprano) melodic intervals must not prune the lattice for accompanying voices.
-                        hard_violations = [
-                            v for v in res.violations
-                            if v.is_hard and not (relax_soprano_intervals and v.voices == (0,) and v.rule_id in ("MELODIC_AUGMENTED_INTERVAL", "MELODIC_DIMINISHED_SEVENTH"))
-                        ]
-                        if allow_adjacent_unisons:
-                            hard_violations = [v for v in hard_violations if v.rule_id != "VOICE_UNISON"]
-
-                        if hard_violations:
-                            if not relax_hard_gates:
-                                # Defect #8: aggregate blocking rule ids from the
-                                # already-computed validate() result (no re-validation).
-                                for hv in hard_violations:
-                                    blocking_counter[hv.rule_id] = blocking_counter.get(hv.rule_id, 0) + 1
-                                continue
-                            n_hard = len(hard_violations)
-                            base_cost = res.cost if res.cost < float("inf") else self.rule_engine.compute_soft_cost(prev_v, curr_v)
-                            base_cost += self.rule_engine.compute_functional_cost(prev_chord, curr_chord, is_final_chord=(t == n - 1), key=parsed_key)
-                            trans_cost = base_cost + 10000.0 * n_hard
-                            cur_viols = [v.rule_id for v in hard_violations]
-                        else:
-                            trans_cost = res.cost if res.cost < float("inf") else self.rule_engine.compute_soft_cost(prev_v, curr_v)
-                            cur_viols = []
+                        trans_cost, cur_viols = layer.evaluate(prev2_v, prev_v, curr_v)
+                        if cur_viols and not relax_hard_gates:
+                            for rule_id in cur_viols:
+                                blocking_counter[rule_id] = blocking_counter.get(rule_id, 0) + 1
+                            continue
 
                         total_cost = prev_cost + trans_cost
                         if total_cost < best_cost:
@@ -494,4 +495,4 @@ class ViterbiSolver:
             )
         finally:
             self.rule_engine.allow_extended_ranges = orig_extended
-            set_unisons_allowed(False)
+            set_unisons_allowed(restore_unisons)

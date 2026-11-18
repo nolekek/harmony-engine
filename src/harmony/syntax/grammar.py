@@ -7,6 +7,7 @@ for a given soprano melody according to classical period form and Brigade syntax
 from typing import Any, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
+from src.harmony.contracts import HarmonicPlan
 from src.harmony.core.types import Key, Chord, parse_key
 from src.harmony.rules.doubling import get_triad_tones
 from src.harmony.rules.engine import check_syntax_rules
@@ -401,11 +402,15 @@ class HarmonicGrammar:
         key: Key | None = None,
         max_plans: int = 5,
     ) -> list[list[Chord]]:
-        """
-        Generates candidate functional plans for the entire melody.
-        Backtracks through the compatible function lattice with beam search pruning.
-        Uses adaptive beam width widening if beam starves or produces empty plans.
-        """
+        """Generate candidate chord lists in legacy grammar order."""
+        return [list(plan.chords) for plan in self._generate_ranked_plans(melody, key, max_plans)]
+
+    def _generate_ranked_plans(
+        self,
+        melody: Sequence[int | dict[str, Any]],
+        key: Key | None,
+        max_plans: int,
+    ) -> list[HarmonicPlan]:
         k = key or self.key
         n = len(melody)
         if n == 0:
@@ -427,7 +432,7 @@ class HarmonicGrammar:
 
         # Adaptive strategy: retry with widened beam if beam starves or yields zero plans
         self.beam_starvations = 0
-        results: list[list[Chord]] = []
+        results: list[HarmonicPlan] = []
         for multiplier in (1, 2, 4):
             results = self._generate_plans_pass(notes=notes, key=k, max_plans=max_plans, multiplier=multiplier)
             if results:
@@ -440,7 +445,7 @@ class HarmonicGrammar:
         key: Key,
         max_plans: int,
         multiplier: int = 1,
-    ) -> list[list[Chord]]:
+    ) -> list[HarmonicPlan]:
         k = key
         tonic_pc, mode = parse_key(k)
         n = len(notes)
@@ -929,13 +934,13 @@ class HarmonicGrammar:
             beams = filtered_beams
 
         # Extract top plans with deduplication
-        results: list[list[Chord]] = []
+        results: list[HarmonicPlan] = []
         seen_paths: set[tuple[str, ...]] = set()
-        for _, path in beams:
+        for score, path in beams:
             t_path = tuple(path)
             if t_path not in seen_paths:
                 seen_paths.add(t_path)
-                results.append([Chord(function=fn) for fn in path])
+                results.append(HarmonicPlan(tuple(Chord(function=fn) for fn in path), "grammar_beam", score))
             if len(results) >= max_plans:
                 break
 
@@ -945,7 +950,7 @@ class HarmonicGrammar:
             if t_path in seen_paths:
                 continue
             seen_paths.add(t_path)
-            results.append([Chord(function=fn) for fn in path])
+            results.append(HarmonicPlan(tuple(Chord(function=fn) for fn in path), "cadence_template"))
             if len(results) >= max_plans:
                 break
 

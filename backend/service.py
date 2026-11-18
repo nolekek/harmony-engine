@@ -14,7 +14,8 @@ from collections import OrderedDict
 from typing import Any
 
 from src.harmony.core.types import Key, TimeSignature
-from src.harmony.core.metric import MetricGrid
+from src.harmony.analysis import analyze_melody
+from src.harmony.orchestration import _ShadowOrchestrator
 from src.harmony.syntax.grammar import HarmonicGrammar
 from src.harmony.solver.viterbi import ViterbiSolver
 from src.harmony.rules.engine import RuleEngine
@@ -95,6 +96,7 @@ class HarmonizationService:
         self.rule_engine = rule_engine or RuleEngine()
         self.solver = solver or ViterbiSolver(rule_engine=self.rule_engine)
         self.harmonizer = Harmonizer(rule_engine=self.rule_engine, solver=self.solver)
+        self._shadow: _ShadowOrchestrator | None = None
 
     def _replanning_candidates(
         self,
@@ -251,28 +253,9 @@ class HarmonizationService:
             relax_hard_gates,
         )
 
-        # Normalize melody items through unified MetricGrid
-        norm_melody_input = []
-        for m in melody_raw:
-            if isinstance(m, dict):
-                norm_melody_input.append({
-                    "pitch": m.get("pitch", 60),
-                    "duration": m.get("duration", "half"),
-                    "is_downbeat": m.get("is_downbeat"),
-                })
-            else:
-                norm_melody_input.append({
-                    "pitch": getattr(m, "pitch", 60),
-                    "duration": getattr(m, "duration", "half"),
-                    "is_downbeat": getattr(m, "is_downbeat", None),
-                })
-
-        metric_grid = MetricGrid(time_signature=time_sig, notes=norm_melody_input)
-        melody_dicts = [
-            {"pitch": item["pitch"], "is_downbeat": item["is_downbeat"], "duration": item["duration"]}
-            for item in metric_grid
-        ]
-        durations_list = [item["duration"] for item in metric_grid]
+        analysis = analyze_melody(melody_raw, time_sig, allow_extended_ranges, profile="rest")
+        melody_dicts = analysis.melody
+        durations_list = analysis.durations
 
         # Request-level cache lookup for identical parameters
         cache_key = (
@@ -286,15 +269,21 @@ class HarmonizationService:
             allow_adjacent_unisons,
             relax_hard_gates,
         )
-        cached_resp = _cache_lookup(cache_key)
+        cached_resp = _cache_lookup(cache_key) if self._shadow is None else None
         if cached_resp is not None:
             cached_resp["latency_ms"] = round((time.perf_counter() - t_start) * 1000, 2)
             logger.info("Harmonization returned from request cache in %.2f ms", cached_resp["latency_ms"])
             return cached_resp
 
         # 1. Synthesize candidate functional plans
-        grammar = HarmonicGrammar(key=parsed_key)
-        all_plans = grammar.generate_plans(melody=melody_dicts, key=parsed_key, max_plans=max_plans)
+        if self._shadow is None:
+            grammar = HarmonicGrammar(key=parsed_key)
+            all_plans = grammar.generate_plans(melody=melody_dicts, key=parsed_key, max_plans=max_plans)
+        else:
+            all_plans = [
+                list(plan.chords)
+                for plan in self._shadow.plans(analysis, parsed_key, max_plans=max_plans)
+            ]
 
         # Filter secondary dominants if disallowed
         if not allow_secondary_dominants:
@@ -334,7 +323,7 @@ class HarmonizationService:
             if allow_secondary_dominants:
                 replanned = self._replanning_candidates(
                     parsed_key=parsed_key,
-                    melody_raw=norm_melody_input,
+                    melody_raw=analysis.rest_fallback_melody,
                     time_sig=time_sig,
                     durations_list=durations_list,
                     max_plans=max_plans,
@@ -388,11 +377,14 @@ class HarmonizationService:
 
         best_cost_seen = float("inf")
         stagnant_count = 0
-        early_stop_threshold = 15 if len(norm_melody_input) >= 16 else 0
+        early_stop_threshold = 15 if len(melody_dicts) >= 16 else 0
         timeout_sec = HARMONIZE_TIMEOUT_SEC
 
+        solve = self._shadow.solve if self._shadow is not None else self.solver.solve
         for plan_idx, plan in enumerate(plans_to_try):
             if time.perf_counter() - t_start > timeout_sec:
+                if self._shadow is not None:
+                    self._shadow.stop_reasons.append("deadline")
                 logger.warning(
                     "Harmonization plan evaluation reached timeout limit (%.2fs) after %d/%d plans",
                     timeout_sec,
@@ -401,7 +393,7 @@ class HarmonizationService:
                 )
                 break
 
-            res = self.solver.solve(
+            res = solve(
                 melody=melody_dicts,
                 chords=plan,
                 key=parsed_key,
@@ -466,6 +458,8 @@ class HarmonizationService:
                     stagnant_count += 1
 
             if early_stop_threshold > 0 and len(solutions) >= 3 and stagnant_count >= early_stop_threshold:
+                if self._shadow is not None:
+                    self._shadow.stop_reasons.append("stagnation")
                 logger.info(
                     "Early stopping triggered at plan %d/%d (best cost: %.2f)",
                     plan_idx + 1,
@@ -481,7 +475,7 @@ class HarmonizationService:
             solutions.extend(
                 self._replanning_candidates(
                     parsed_key=parsed_key,
-                    melody_raw=norm_melody_input,
+                    melody_raw=analysis.rest_fallback_melody,
                     time_sig=time_sig,
                     durations_list=durations_list,
                     max_plans=max_plans,
@@ -560,6 +554,7 @@ class HarmonizationService:
         }
         if relax_hard_gates:
             final_response["relaxed"] = True
-        _cache_store(cache_key, final_response)
+        if self._shadow is None:
+            _cache_store(cache_key, final_response)
         return final_response
 
