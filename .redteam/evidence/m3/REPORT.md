@@ -1,6 +1,6 @@
 # M3 — теневой оркестратор и префиксный поиск
 
-База `b9e8796529fe21e7675fc5d3826a3499c0331e00`. Ветка `refactor/m3-shadow-orchestration`, worktree `D:/workspace/autoharmony-m3`. Класс YELLOW. Объём задан прямым поручением владельца о реализации M3 в тени. A1 был отдельно утверждён. Владелец поручил довести этап целиком («фул сам доделай этап»). Решения для закрытия M3 зафиксированы ниже. Исключительно рабочий срез для проверки M3 собран из M1 и M2a вне индекса и M2b `acd5edf`. Сборка этого среза не означает приёмку предыдущих этапов.
+База `b9e8796529fe21e7675fc5d3826a3499c0331e00`. Ветка `refactor/m3-shadow-orchestration`, worktree `D:/workspace/autoharmony-m3`. Класс YELLOW. Объём задан прямым поручением владельца о реализации M3 в тени. A1 был отдельно утверждён. Владелец поручил довести этап целиком («фул сам доделай этап»). Решения для закрытия M3 зафиксированы ниже. Входы M1 и M2a взяты из их рабочих копий вне индекса, вход M2b из `acd5edf`. Точные хеши приведены ниже. Совместимый срез принят для локального интеграционного маршрута M3.
 
 ## Изменения и контракты
 
@@ -40,7 +40,7 @@
 - `D:/aitraining/.venv/Scripts/ruff.exe check .` — успешно. `npm run build` — успешно (TypeScript и Vite), предупреждение о размере chunk. В worktree использована временная junction на существующие frontend-зависимости. Отдельного Python type checker в pyproject нет.
 - `D:/aitraining/.venv/Scripts/python.exe -m pytest -o addopts= -q` — 901 passed за 353,55 с, одно предупреждение Starlette TestClient.
 - Из worktree выполнить `D:/aitraining/.venv/Scripts/python.exe -c 'import runpy; runpy.run_path(".redteam/evidence/m3/compare.py", run_name="__main__")' --m2b-search D:/workspace/autoharmony-m2b/src/harmony/solver/search.py --output .redteam/evidence/m3/fixed.json`. Для живого прогона добавить `--live-only` и указать `live.json`. Для проверки повторяемости исключаются временные поля `ms` из фиксированного вывода. Оба прогона совпали. SHA-256 JSON без полей времени: `0774d96a07328c9e2d8a22912b77ecd2c94e725af237fafa43770004c78bd81b`.
-- Журналы и результаты находятся рядом с этим отчётом. Независимое review — запрошено у отдельного Reviewer. Заключение на момент записи не получено. В master M3 не интегрирован.
+- Журналы и результаты находятся рядом с этим отчётом. Независимый Reviewer `m3_source_verdict` одобрил `4b3af3c` для локальной интеграции при legacy по умолчанию. Выполнено статическое ревью зафиксированного патча, без независимого запуска тестов. Проверены ключ префикса, порядок точных ties, разведение REST-кеша и legacy fallback. Лимит снимков учитывает оценку удерживаемой памяти, активная решётка и RSS измеряются отдельно.
 
 ## Зафиксированные зависимости
 
@@ -58,4 +58,9 @@ SHA-256 после нормализации CRLF в LF. Для `contracts.py` в
 | `src/harmony/solver/search.py` | `M2b acd5edf` | `1b85a58a43359cda56c99747c7127bc622f81edfd823be12b7adc0fd92669d8d` |
 | `src/harmony/solver/viterbi.py` | `M2b acd5edf` | `033ff551e5692b6dae02c9053a83a7518a41c51e5385ed6424de3d2ad793adab` |
 
-Следующий этап M4 опирается на результат review M3, решение A2 и измерения A4. Приёмка входов M1/M2a/M2b остаётся условием интеграции.
+## Локальная интеграция
+
+- Дата 18.11.2026. База `b9e8796`, реализация `4b3af3c`. Worktree `D:/workspace/autoharmony-m3-integration`, ветка `integration/m3-shadow`.
+- `git worktree add -b integration/m3-shadow D:/workspace/autoharmony-m3-integration b9e8796` и `git merge --ff-only 4b3af3c8fd52ab9f4cdbf2300254ecb8f97c15a6` выполнены без конфликтов. `git diff b9e8796..HEAD --check` и `ruff check .` прошли.
+- Повторная проверка в интеграционном worktree: `D:/aitraining/.venv/Scripts/python.exe -m pytest -o addopts= -q tests/test_backend_api.py tests/test_api_diagnostics.py tests/test_top3_selection.py tests/test_replanning.py tests/test_relaxed_modes.py tests/test_service_cache.py tests/test_performance.py` — 46 прошли за 18,00 с, одно предупреждение Starlette TestClient.
+- Владелец поручил закрыть этап. Локальная ветка теперь служит точкой старта для теневых оптимизаций M4. Публичный Python и REST используют legacy согласно A2/A4. Master остаётся на исходном коммите. Точка отката тени — `_shadow = None`.
