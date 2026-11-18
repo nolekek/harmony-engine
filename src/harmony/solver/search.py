@@ -2,9 +2,10 @@
 
 from collections import Counter, OrderedDict
 from dataclasses import dataclass
+from functools import lru_cache, partial
 from math import inf
 from sys import getsizeof
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 from src.harmony.core.types import Chord, Voicing
 from src.harmony.solver.realization import TransitionLayer
@@ -105,7 +106,7 @@ def _advance(
     previous: _Frontier,
     lattice: list[list[Voicing]],
     t: int,
-    layer: TransitionLayer,
+    evaluate: Callable[[Voicing | None, Voicing, Voicing], tuple[float, list[str]]],
 ) -> _Frontier:
     costs: dict[Pair, float] = {}
     parents: dict[Pair, Parent] = {}
@@ -116,7 +117,7 @@ def _advance(
         prev2 = None if older == _START else lattice[t - 2][older]
         prev = lattice[t - 1][i]
         for j, curr in enumerate(lattice[t]):
-            local, ids = layer.evaluate(prev2, prev, curr)
+            local, ids = evaluate(prev2, prev, curr)
             if local == inf:
                 blocked.update(ids)
                 continue
@@ -145,6 +146,10 @@ def _search_pairs(
     snapshots: _PrefixSnapshots | None = None,
     initial_context: tuple = (),
 ) -> SolverResult:
+    # M3 uses one standard engine with fixed range and unison settings during
+    # this plan. TransitionLayer also keys the chords, meter and rule flags;
+    # all three voicings are needed by the local factors.
+    cached_evaluate = lru_cache(maxsize=8192)(TransitionLayer.evaluate) if snapshots is not None else None
     start_key = (initial_context, tuple(lattice[0]), tuple(initial_costs), tuple(map(tuple, initial_ids)))
     frontier = snapshots.get(start_key) if snapshots is not None else None
     if frontier is None:
@@ -164,7 +169,8 @@ def _search_pairs(
         )
         current = snapshots.get(key) if snapshots is not None else None
         if current is None:
-            current = _advance(frontier, lattice, t, layer)
+            evaluate = layer.evaluate if cached_evaluate is None else partial(cached_evaluate, layer)
+            current = _advance(frontier, lattice, t, evaluate)
             if snapshots is not None:
                 snapshots.save(key, current)
         frontier = current
