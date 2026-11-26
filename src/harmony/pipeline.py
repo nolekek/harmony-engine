@@ -72,6 +72,9 @@ class HarmonizationResult:
     had_relaxed_violations: bool = False
     relaxed_rule_ids: list[str] = field(default_factory=list)
     auto_extended_ranges: bool = False
+    analysis: dict[str, Any] = field(default_factory=dict)
+    module_trace: list[dict[str, Any]] = field(default_factory=list)
+    search_status: str = "unknown"
     # Defect #8 (additive): solver diagnostics of failed plans on failure; empty on success.
     diagnostics: list[dict[str, Any]] = field(default_factory=list)
 
@@ -90,10 +93,29 @@ class Harmonizer:
     ):
         self.rule_engine = rule_engine or RuleEngine()
         self.solver = solver or ViterbiSolver(rule_engine=self.rule_engine)
+        self._grammar_injected = grammar is not None
         self.grammar = grammar or HarmonicGrammar()
         self._shadow: _ShadowOrchestrator | None = None
 
     def harmonize(
+        self, melody, key, chords=None, time_signature="4/4", max_plans=60,
+        allow_extended_ranges=False, allow_replanning=True,
+        allow_adjacent_unisons=False, relax_hard_gates=False,
+        *, allow_secondary_dominants=True, deadline=None, profile="python",
+    ) -> HarmonizationResult:
+        from src.harmony.workflow import ThreeModuleWorkflow
+        if self._shadow is not None:
+            return self._harmonize_legacy(
+                melody, key, chords, time_signature, max_plans,
+                allow_extended_ranges, allow_replanning,
+                allow_adjacent_unisons, relax_hard_gates)
+        return ThreeModuleWorkflow(self).run(
+            melody, key, chords, time_signature, max_plans,
+            allow_extended_ranges, allow_replanning,
+            allow_adjacent_unisons, relax_hard_gates,
+            allow_secondary_dominants, deadline, profile)
+
+    def _harmonize_legacy(
         self,
         melody: Sequence[int | dict[str, Any]],
         key: Key | str,

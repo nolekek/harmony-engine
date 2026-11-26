@@ -1,5 +1,9 @@
 # DECISIONS.md — Brigade Harmony Engine
 
+## D-016. Three cooperating musical modules, approved 2026-11-26
+
+The user explicitly requested completion of melody/form analysis, functional planning and note realization with requests for revision, and a unified working folder on D:. The implementation uses request-local coordination, at most three analysis hypotheses, deterministic bounded plan enumeration and the existing local repair. Phrase/cadence annotations affect functional-plan preferences; explicit boundaries and chord plans are preserved. Hard-rule relaxation stays opt-in and strict-first. The existing M4 exact shadow search is not promoted. See `docs/development/THREE_MODULE_TASK.md` for alternatives, scope and acceptance criteria.
+
 Формат записи: контекст → решение → последствия. Поле `Alternatives` приводится, когда рассматривались
 существенные альтернативы; его отсутствие означает, что выбор был однозначным в рамках подтверждённого контракта.
 

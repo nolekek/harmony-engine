@@ -34,6 +34,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
   const [relaxHardGates, setRelaxHardGates] = useState<boolean>(false);
 
   const [isHarmonizing, setIsHarmonizing] = useState<boolean>(false);
+  const [moduleReport, setModuleReport] = useState<{ analysis?: { phrases?: { start: number; end: number; reason: string }[] }; module_trace?: { from: string; to: string; reason: string }[]; search_status?: string } | null>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [candidates, setCandidates] = useState<CandidateSolution[]>([]);
   const [selectedCandidate, setSelectedCandidate] = useState<CandidateSolution | null>(null);
@@ -76,6 +77,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
     setIsHarmonizing(true);
     setErrorMessage(null);
     setErrorDiagnostics([]);
+    setModuleReport(null);
 
     try {
       const resp = await fetch("/api/harmonize", {
@@ -131,6 +133,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
       // Guard against the race where clearHarmonizationResult() aborted the
       // request after fetch resolved but before state was applied.
       if (controller.signal.aborted) return;
+      setModuleReport(data);
       setLatencyMs(data.latency_ms || null);
 
       const candidateList = data.candidates || data.solutions || [];
@@ -269,6 +272,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
   };
 
   return {
+    moduleReport,
     melody,
     setMelody,
     canonicalKeys,

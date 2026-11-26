@@ -7,6 +7,7 @@ scoring, MusicXML/ASCII formatting, and structured error reporting.
 from __future__ import annotations
 
 import copy
+import json
 import logging
 import threading
 import time
@@ -94,6 +95,7 @@ class HarmonizationService:
         solver: ViterbiSolver | None = None,
     ) -> None:
         self.rule_engine = rule_engine or RuleEngine()
+        self._injected_solver = solver
         self.solver = solver or ViterbiSolver(rule_engine=self.rule_engine)
         self.harmonizer = Harmonizer(rule_engine=self.rule_engine, solver=self.solver)
         self._shadow: _ShadowOrchestrator | None = None
@@ -176,7 +178,81 @@ class HarmonizationService:
             candidates.append(cand_dict)
         return candidates
 
-    def harmonize(self, req: dict[str, Any] | Any) -> dict[str, Any]:
+    def harmonize(self, req):
+        """Default application route: analysis, functions, notes and feedback."""
+        if self._shadow is not None:
+            return self._legacy_harmonize(req)
+        return self._three_module_response(req)
+
+    def _three_module_response(self, req):
+        start = time.perf_counter()
+        data = req.model_dump() if hasattr(req, "model_dump") else dict(req)
+        melody = data.get("melody", [])
+        if not melody:
+            return self._legacy_harmonize(req)
+        key_data = data.get("key", {})
+        key = (Key(key_data.get("tonic", "C"), key_data.get("mode", "Major")) if isinstance(key_data, dict)
+               else Key(getattr(key_data, "tonic", "C"), getattr(key_data, "mode", "Major")))
+        ts = TimeSignature.parse(data.get("time_signature", "4/4"))
+        cache_key = ("three-modules-v1", json.dumps(data, sort_keys=True, default=str))
+        cached = _cache_lookup(cache_key)
+        if cached is not None:
+            cached["latency_ms"] = round((time.perf_counter() - start) * 1000, 2)
+            return cached
+        request_harmonizer = Harmonizer(rule_engine=self.rule_engine, solver=self._injected_solver)
+        result = request_harmonizer.harmonize(
+            melody, key, time_signature=ts, max_plans=data.get("max_plans", 50),
+            allow_extended_ranges=data.get("allow_extended_ranges", False),
+            allow_replanning=True,
+            allow_adjacent_unisons=data.get("allow_adjacent_unisons", False),
+            relax_hard_gates=data.get("relax_hard_gates", False),
+            allow_secondary_dominants=data.get("allow_secondary_dominants", True),
+            deadline=start + HARMONIZE_TIMEOUT_SEC, profile="rest")
+        candidates = []
+        for i, sol in enumerate(result.solutions, 1):
+            chords = [c.function for c in sol.chords]
+            candidate = {
+                "id": f"cand_{i}", "rank": i, "cost": round(sol.cost, 2),
+                "chords": chords, "progression_preview": " → ".join(chords),
+                "description": "Гармонизация в трёх модулях", "time_signature": str(ts),
+                "durations": sol.durations,
+                "voicings": [{"soprano": v.s, "alto": v.a, "tenor": v.t, "bass": v.b} for v in sol.voicings],
+                "musicxml": build_colored_musicxml(sol.voicings, sol.chords, key, title="", durations=sol.durations, time_signature=str(ts)),
+                "ascii_score": sol.ascii_score,
+            }
+            if result.had_relaxed_violations:
+                candidate["relaxed_violations"] = sol.relaxed_rule_ids
+            candidates.append(candidate)
+        error = None
+        if not candidates:
+            histogram = {}
+            for diag in result.diagnostics:
+                for rid, count in diag.get("blocking_rules", {}).items():
+                    histogram[rid] = histogram.get(rid, 0) + count
+            error = {"code": "NO_FEASIBLE_PLAN", "message": result.message,
+                     "diagnostics": result.diagnostics, "dominant_blockers": histogram,
+                     "hint": "Проверьте мелодию и разметку фраз."}
+            if histogram and not data.get("relax_hard_gates"):
+                error["relax_suggestion"] = True
+        if not candidates and result.search_status == "secondary_dominants_disabled":
+            error["code"] = "SECONDARY_DOMINANTS_DISABLED"
+            result.message = "Без побочных доминант невозможно гармонизовать заданную мелодию."
+            error["message"] = result.message
+        response = {
+            "is_success": bool(candidates), "candidates": candidates,
+            "best_candidate": candidates[0] if candidates else None,
+            "message": result.message, "error": error,
+            "latency_ms": round((time.perf_counter() - start) * 1000, 2),
+            "analysis": result.analysis, "module_trace": result.module_trace,
+            "search_status": result.search_status,
+        }
+        if data.get("relax_hard_gates") and (result.had_relaxed_violations or not candidates):
+            response["relaxed"] = True
+        if candidates:
+            _cache_store(cache_key, response)
+        return response
+
+    def _legacy_harmonize(self, req: dict[str, Any] | Any) -> dict[str, Any]:
         """
         Executes complete harmonization workflow on request parameters.
         Returns unified JSON payload compliant with REST API schema.

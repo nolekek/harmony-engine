@@ -68,6 +68,7 @@ export function App() {
     setRelaxHardGates,
     isHarmonizing,
     latencyMs,
+    moduleReport,
     candidates,
     selectedCandidate,
     errorMessage,
@@ -222,6 +223,18 @@ export function App() {
             </div>
 
             <div className="flex-1 min-w-0 space-y-5">
+              {moduleReport && <section className="rounded-xl border border-border bg-surface-elevated p-5 text-sm space-y-3">
+                <h2 className="font-semibold">Мелодия → функции → ноты</h2>
+                <p>Предполагаемые фразы (номера нот): {moduleReport.analysis?.phrases?.map((p) => `${p.start + 1}–${p.end}${p.reason === "explicit" ? " (задано вами)" : " (предположение)"}`).join("; ") || "не определены"}.</p>
+                <p>{moduleReport.search_status === "solved" ? "Решение найдено." : "Поиск завершён без решения в заданных пределах."}</p>
+                <details><summary className="cursor-pointer">Как модули передавали задачу</summary>
+                  <ol className="mt-2 space-y-1">{moduleReport.module_trace?.map((step, i) => {
+                    const names: Record<string, string> = { analysis: "Анализ мелодии", functions: "Функции", notes: "Ноты", coordinator: "Общий процесс" };
+                    const reasons: Record<string, string> = { analysis_ready: "Разметка готова", plan_ready: "План функций передан для подбора нот", plan_not_realizable: "Для этого плана ноты не сложились — нужен другой план", no_plan: "Не удалось составить план — пересмотр разметки", plans_not_realizable: "Планы не подошли — пересмотр разметки", local_function_repair: "Замена функций в проблемном месте", solved: "Готово", revision_limit: "Достигнут предел пересмотров", budget_exhausted: "Время поиска закончилось", explicit_relaxed_retry: "Повтор с явно разрешёнными послаблениями" };
+                    return <li key={i}>{names[step.from] || step.from} → {names[step.to] || step.to}: {reasons[step.reason] || step.reason}</li>;
+                  })}</ol>
+                </details>
+              </section>}
               <Suspense fallback={ScoreFallback}>
                 <ScoreDisplay
                   musicxml={harmonizerScore.musicxml}

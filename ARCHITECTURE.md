@@ -1,5 +1,7 @@
 # ARCHITECTURE.md — Brigade Harmony Engine
 
+> Working edition, 2026-11-26: the default REST/Python route now uses MelodyAnalyzer (`form.py`), FunctionalHarmonyPlanner (`syntax/planner.py`) and the SATB solver, coordinated by `workflow.py`. It supports bounded cross-module revision and exposes phrase hypotheses/cadence windows and trace. Explicit decisions are retained; musical validators are unchanged. The M4 exact shadow path remains opt-in. See `docs/development/THREE_MODULE_TASK.md` for the user-approved architectural scope and `THREE_MODULE_REPORT.md` in the same directory for evidence. Earlier counts/HEAD below are historical.
+
 **Проект:** `harmony` 0.1.0  
 **Ветка / HEAD на момент проверки:** `master` / `fe8f94285c48385ec6ff93cb3567652e44066f71`  
 **Дата проверки:** 2026-11-16  

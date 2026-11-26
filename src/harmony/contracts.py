@@ -29,6 +29,8 @@ class AnalysisContext:
     rest_fallback_melody: list[dict[str, Any]]
     effective_extended_ranges: bool
     auto_extended_ranges: bool
+    phrase_spans: tuple[tuple[int, int], ...] = ()
+    cadence_windows: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -40,5 +42,5 @@ class HarmonicPlan:
     """
 
     chords: tuple[Chord, ...]
-    provenance: Literal["grammar_beam", "cadence_template", "explicit"]
+    provenance: Literal["grammar_beam", "cadence_template", "explicit", "injected"]
     grammar_score: float | None = None
