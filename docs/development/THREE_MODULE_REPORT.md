@@ -42,3 +42,13 @@ Delivery contains source, its own .venv, built frontend, launch scripts, pinned 
 ## Final development gates
 
 Full suite: 915 passed, one Starlette/httpx deprecation warning, 378.87 seconds. Full log: full-pytest.txt. After the full run, restored the old direct-service support for Key-like objects in the new adapter; 31 focused module/service/API/cache tests passed, a direct Key-object request succeeded, Ruff and diff checks passed. No validator or solver changes followed the full run. Final frontend build with pnpm and the repository lock passed. Independent final review found no remaining blockers, subject to installed launch verification.
+
+## Installed integration verification
+
+Integration checkout D:/Harmony has an independent Git repository (main) and its own virtual environment. Source implementation commit e7b15c3 was fetched locally after review and development checks. Built frontend was copied from the verified pnpm build. Runtime requirements exclude the old editable package; runtime imports resolve to this folder. The textbook was copied into reference/brigade.pdf.
+
+From D:/Harmony: `.venv/Scripts/python.exe -m pytest -o addopts= -q tests/test_three_modules.py tests/test_service.py tests/test_backend_api.py` passed 24 tests; `.venv/Scripts/python.exe -m ruff check .` passed. Server launched with this folder's Python and run_app.py on 127.0.0.1:8765. Live /api/health and /api/harmonize succeeded; response included real phrase spans, function plan, SATB, MusicXML and module trace. See verification/http-smoke.json and installed-tests.txt.
+
+Headless Playwright used the rendered interface: clicked the actual harmonization button, received a successful API result, opened the handoff details, checked SVG notation and nonempty trace, and observed zero page errors. Screenshot: verification/three-modules.png; machine-readable result: verification/ui-check.json. This was a UI/runtime check, not a listening test.
+
+Launch shortcut D:/Гармонизатор.lnk points to D:/Harmony/Start-Harmony.cmd. The launcher invokes this folder's .venv Python and sets its working directory to this folder. App attachment registration does not accept independent repositories; no successful chat-worktree reattachment is claimed. The D:/Harmony folder is nevertheless the delivered standalone installation. Previous working trees remain recoverable; no remote operations were performed.
