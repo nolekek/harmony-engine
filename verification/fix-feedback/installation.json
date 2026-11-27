@@ -1,0 +1,23 @@
+{
+  "code_commit": "6a8bb43837c71a397781cb2954860bd7b2072c43",
+  "installed_folder": "D:\\Harmony",
+  "python": "D:/Harmony/.venv/Scripts/python.exe",
+  "shortcut_target": "D:/Harmony/Start-Harmony.cmd",
+  "full_pytest": "944 passed, 139.46s",
+  "installed_pytest": "59 passed, 2.97s",
+  "real_rest_costs": {
+    "noel_13": 72.4,
+    "greensleeves_18_closing2bars": 30.0
+  },
+  "browser": "sections, concrete requests, MusicXML17727B, zero page errors",
+  "servers_stopped": true,
+  "assets_sha256": {
+    "frontend\\dist\\favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "frontend\\dist\\icons.svg": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d",
+    "frontend\\dist\\index.html": "1dd27fd31c08ea0ab7da75631e134f9a43cbe70d5c36d52d20552b43bc203f9b",
+    "frontend\\dist\\assets\\index-B_1WwkM6.js": "cd26dcf08a9934d9d59b369f06beaf5a09be6458350699caaf917c2cd7468e34",
+    "frontend\\dist\\assets\\index-CzjSncOP.css": "16a74fdb49238f0d073ff06152c3932ce5cc2a5a1cc45f81325a62e3789beca8",
+    "frontend\\dist\\assets\\osmd--ciprPxK.js": "9d006c2ccc7a51ceea253b1c7d919c783f005b568e659f9197a6c0cbba5c8889",
+    "frontend\\dist\\assets\\ScoreDisplay-CcFl9nF5.js": "3f114db1785b1b8e3d95a980b98ce5a10f4894bf4d1fae16a512783207ae3075"
+  }
+}

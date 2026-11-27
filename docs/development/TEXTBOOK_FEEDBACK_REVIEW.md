@@ -4,7 +4,7 @@ Date: 2026-11-27. Scope: working diff from b25d95d in the feature worktree. Revi
 
 ## Status
 
-Source review completed; no remaining source blocker was identified in the inspected final diff. The final full-suite log reports 944 passed (one Starlette warning, 139.46 seconds), and the complete frozen comparison was inspected. Integration recommendation remains conditional on final Ruff/diff checks, frontend checks and installed-app verification. Earlier failed runs are not successful gates. The user has explicitly authorized the RED musical/architectural task; no further approval is requested by this review.
+**Recommendation: accept integration of the approved task.** No remaining blocker was identified in the reviewed source or final evidence. The feature worktree and installed `D:/Harmony` both resolve to runtime commit `6a8bb43`. The final full-suite log reports 944 passed (one Starlette warning, 139.46 seconds), and the complete frozen comparison was inspected. Final Ruff, diff, frontend and installed-app evidence is listed below. Earlier failed runs are diagnostic history, not successful gates. The user has explicitly authorized the RED musical/architectural task; no further approval is requested by this review. This recommendation does not certify the whole textbook or guarantee musical improvement on every melody.
 
 ## Sources and contracts inspected
 
@@ -40,6 +40,18 @@ The later source iteration makes agogic evidence require at least a metrical pul
 ## Verification performed by this reviewer
 
 No full suite or CPU benchmark was run concurrently with the main verification. Read-only commands inspected `git diff`, source files, tests and saved evidence. Lightweight Python probes confirmed the original optional-chords grader crash and the original 4/2 rank regression; both were subsequently checked in the corrected source. Candidate-function probes confirmed the original premature K64/D43 filtering before its grammar fix. No implementation or test files were edited by the reviewer.
+
+Final evidence inspected, rather than rerun by this reviewer:
+
+- `verification/fix-feedback/pytest-accepted.log`: **944 passed**, one Starlette deprecation warning, 139.46 seconds.
+- `ruff-final.log`: **All checks passed**. `git diff --check` was also run by this reviewer against the installed checkout and produced no errors.
+- `frontend-final.log`: TypeScript/Vite production build completed; existing large-chunk warning remains. `frontend-lint.log`: oxlint command completed without reported lint errors; successful exit was reported by the Orchestrator.
+- Installed `D:/Harmony/verification/fix-feedback/installed/pytest.log`: **59 passed**, one warning, 2.97 seconds.
+- Installed `browser-result.json`: `ok=true`, displayed analysis section, 137 trace steps, no page errors and a 17,727-byte MusicXML download. The saved `ui-feedback.png` was visually inspected.
+- Installed `rest-real.json`: imported source is `D:/Harmony/src/harmony/form.py`; actual HTTP Noel-13 cost is 72.4 and Greensleeves closing-fragment cost is 30.0, matching the frozen comparison.
+- The source page numbering correction is present: PDF 11/53/90/117 are one-based numbers.
+
+The Orchestrator reports that verification servers were stopped and the launch shortcut targets the installed working copy. The reviewer did not independently start/stop servers or change runtime files.
 
 ## Evidence and reporting limits
 

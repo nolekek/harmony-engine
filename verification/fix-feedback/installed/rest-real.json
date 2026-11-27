@@ -1,0 +1,5233 @@
+{
+  "source": "D:\\Harmony\\src\\harmony\\form.py",
+  "cases": [
+    {
+      "case": "noel_13",
+      "cost": 72.4,
+      "chords": [
+        "T",
+        "II6",
+        "S6",
+        "D6",
+        "T",
+        "S6",
+        "D",
+        "II6",
+        "D",
+        "T",
+        "D",
+        "VII7",
+        "T"
+      ],
+      "ms": 649.49,
+      "analysis": {
+        "revision": 0,
+        "phrases": [
+          {
+            "start": 0,
+            "end": 3,
+            "reason": "opening",
+            "confidence": "hypothesis",
+            "cadence": "tonic_candidate"
+          },
+          {
+            "start": 3,
+            "end": 7,
+            "reason": "agogic_close+cadential_pitch",
+            "confidence": "hypothesis",
+            "cadence": "dominant_candidate"
+          },
+          {
+            "start": 7,
+            "end": 10,
+            "reason": "agogic_close+barline+cadential_pitch",
+            "confidence": "hypothesis",
+            "cadence": "tonic_candidate"
+          },
+          {
+            "start": 10,
+            "end": 13,
+            "reason": "agogic_close+cadential_pitch",
+            "confidence": "hypothesis",
+            "cadence": "dominant_candidate"
+          }
+        ],
+        "sections": [
+          {
+            "start": 0,
+            "end": 3,
+            "kind": "closed_section_candidate",
+            "evidence": [
+              "tonic_close",
+              "contrasting_next_opening"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 10,
+            "kind": "closed_section_candidate",
+            "evidence": [
+              "tonic_close",
+              "contrasting_next_opening"
+            ]
+          },
+          {
+            "start": 10,
+            "end": 13,
+            "kind": "open_section",
+            "evidence": [
+              "remaining_material"
+            ]
+          }
+        ],
+        "cadence_windows": [
+          {
+            "start": 0,
+            "end": 3
+          },
+          {
+            "start": 4,
+            "end": 7
+          },
+          {
+            "start": 7,
+            "end": 10
+          },
+          {
+            "start": 10,
+            "end": 13
+          }
+        ],
+        "boundaries": [
+          3,
+          7,
+          10
+        ],
+        "boundary_evidence": {
+          "2": {
+            "score": 1,
+            "evidence": [
+              "cadential_pitch"
+            ]
+          },
+          "3": {
+            "score": 3,
+            "evidence": [
+              "agogic_close",
+              "cadential_pitch"
+            ]
+          },
+          "4": {
+            "score": 2,
+            "evidence": [
+              "barline",
+              "cadential_pitch"
+            ]
+          },
+          "5": {
+            "score": 0,
+            "evidence": []
+          },
+          "6": {
+            "score": 0,
+            "evidence": []
+          },
+          "7": {
+            "score": 4,
+            "evidence": [
+              "agogic_close",
+              "barline",
+              "cadential_pitch"
+            ]
+          },
+          "8": {
+            "score": 0,
+            "evidence": []
+          },
+          "9": {
+            "score": 0,
+            "evidence": []
+          },
+          "10": {
+            "score": 3,
+            "evidence": [
+              "agogic_close",
+              "cadential_pitch"
+            ]
+          },
+          "11": {
+            "score": 1,
+            "evidence": [
+              "barline"
+            ]
+          }
+        },
+        "changes": [],
+        "interpretation": "musical hypotheses with evidence; explicit decisions are immutable"
+      },
+      "module_trace": [
+        {
+          "from": "analysis",
+          "to": "functions",
+          "reason": "analysis_ready",
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 77.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "T",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "T",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "T",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 80.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 76.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D7",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 76.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D43",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D7",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D7",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 1
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D7",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D43",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D43",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 80.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 76.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D7",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 76.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D43",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D7",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D7",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D43",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D43",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 74.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 73.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D43",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 74.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D6",
+            "S6",
+            "D2",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D2",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D43",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D43",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D2",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "II6",
+              "D2",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 74.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 73.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D43",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D43",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 74.4,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "II6",
+            "D6",
+            "S6",
+            "D2",
+            "T6",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "S6",
+              "D2",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D43",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D43",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D2",
+              "T6",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "II6",
+              "D6",
+              "II6",
+              "D2",
+              "T6",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "T",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D6",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "T",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D65",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "RESOLUTION_D43_TO_T6",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, RESOLUTION_D43_TO_T6, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "T",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D43",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D6",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D65",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "RESOLUTION_D43_TO_T6",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, RESOLUTION_D43_TO_T6, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D",
+              "T",
+              "D43",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D6",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D65",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "RESOLUTION_D43_TO_T6",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, RESOLUTION_D43_TO_T6, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D7",
+              "T",
+              "D43",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D6",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 10,
+            "rule_ids": [
+              "NO_CANDIDATES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №11: NO_CANDIDATES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D65",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "RESOLUTION_D43_TO_T6",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, RESOLUTION_D43_TO_T6, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S6",
+              "D43",
+              "T",
+              "D43",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 83.4,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "T",
+            "II6",
+            "D",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_SEVENTH_LEAP",
+              "VOICE_OVERLAPPING",
+              "PARALLEL_FIFTHS"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_SEVENTH_LEAP, VOICE_OVERLAPPING, PARALLEL_FIFTHS. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S",
+              "D",
+              "T",
+              "D",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 72.4,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "II6",
+            "S6",
+            "D6",
+            "T",
+            "S6",
+            "D",
+            "II6",
+            "D",
+            "T",
+            "D",
+            "VII7",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "T",
+              "II6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "MELODIC_SEVENTH_LEAP",
+              "VOICE_OVERLAPPING",
+              "PARALLEL_FIFTHS"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: MELODIC_AUGMENTED_INTERVAL, MELODIC_SEVENTH_LEAP, VOICE_OVERLAPPING, PARALLEL_FIFTHS. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D6",
+              "S",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 11,
+            "rule_ids": [
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_DIM5_P5",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №12: RESOLUTION_SEVENTH_DOWN, PARALLEL_DIM5_P5, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "II6",
+              "S6",
+              "D6",
+              "T",
+              "S6",
+              "D",
+              "II6",
+              "D",
+              "T",
+              "D7",
+              "VII7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "notes",
+          "to": "coordinator",
+          "reason": "solved",
+          "evaluated_plans": 68
+        }
+      ]
+    },
+    {
+      "case": "greensleeves_18_closing2bars",
+      "cost": 30.0,
+      "chords": [
+        "T",
+        "S",
+        "T",
+        "VII6",
+        "T",
+        "D6",
+        "D43",
+        "T"
+      ],
+      "ms": 371.13,
+      "analysis": {
+        "revision": 0,
+        "phrases": [
+          {
+            "start": 0,
+            "end": 8,
+            "reason": "opening",
+            "confidence": "hypothesis",
+            "cadence": "tonic_candidate"
+          }
+        ],
+        "sections": [
+          {
+            "start": 0,
+            "end": 8,
+            "kind": "open_section",
+            "evidence": [
+              "remaining_material"
+            ]
+          }
+        ],
+        "cadence_windows": [
+          {
+            "start": 5,
+            "end": 8
+          }
+        ],
+        "boundaries": [],
+        "boundary_evidence": {
+          "2": {
+            "score": 1,
+            "evidence": [
+              "cadential_pitch"
+            ]
+          },
+          "3": {
+            "score": 1,
+            "evidence": [
+              "cadential_pitch"
+            ]
+          },
+          "4": {
+            "score": 0,
+            "evidence": []
+          },
+          "5": {
+            "score": 2,
+            "evidence": [
+              "barline",
+              "cadential_pitch"
+            ]
+          },
+          "6": {
+            "score": 3,
+            "evidence": [
+              "agogic_close",
+              "cadential_pitch"
+            ]
+          }
+        },
+        "changes": [],
+        "interpretation": "musical hypotheses with evidence; explicit decisions are immutable"
+      },
+      "module_trace": [
+        {
+          "from": "analysis",
+          "to": "functions",
+          "reason": "analysis_ready",
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 37.0,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T",
+            "II6",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_TWO_LEAPS_SAME_DIRECTION. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_TWO_LEAPS_SAME_DIRECTION. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_DIM5_P5",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_DIM5_P5, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_DIM5_P5",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_DIM5_P5, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 4
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "targeted_function_repair",
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          },
+          "alternatives": 1
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 43.55,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "S",
+            "T6",
+            "VII6",
+            "T",
+            "II6",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_TWO_LEAPS_SAME_DIRECTION. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_DIM5_P5",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_DIM5_P5, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 34.55,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "S6",
+            "T",
+            "VII6",
+            "T",
+            "II6",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_TWO_LEAPS_SAME_DIRECTION. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_DIM5_P5",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_DIM5_P5, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T",
+              "VII6",
+              "T6",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 34.55,
+          "provenance": "grammar_beam",
+          "chords": [
+            "T",
+            "S6",
+            "T6",
+            "VII6",
+            "T",
+            "II6",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_TWO_LEAPS_SAME_DIRECTION. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING",
+              "MELODIC_SEVENTH_LEAP",
+              "PARALLEL_DIM5_P5",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING, MELODIC_SEVENTH_LEAP, PARALLEL_DIM5_P5, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S6",
+              "T6",
+              "VII6",
+              "T6",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "VI",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "VI",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "VI",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "VI",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "VI",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "VI",
+              "II6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "VI",
+              "II6",
+              "D6",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "VI",
+              "II6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "VI",
+              "II6",
+              "D65",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "grammar_beam"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 4,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №5: MELODIC_AUGMENTED_INTERVAL, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T6",
+              "VII6",
+              "VI",
+              "II6",
+              "D43",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "cadence_template"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 6,
+            "rule_ids": [
+              "MELODIC_AUGMENTED_INTERVAL",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №7: MELODIC_AUGMENTED_INTERVAL, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "S",
+              "D",
+              "T",
+              "II6",
+              "D7",
+              "t"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "VOICE_OVERLAPPING",
+              "CONTRARY_OCTAVES",
+              "CONTRARY_FIFTHS",
+              "PARALLEL_FIFTHS",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: VOICE_OVERLAPPING, CONTRARY_OCTAVES, CONTRARY_FIFTHS, PARALLEL_FIFTHS, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "D",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "VOICE_OVERLAPPING",
+              "CONTRARY_OCTAVES",
+              "CONTRARY_FIFTHS",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_FIFTHS",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: VOICE_OVERLAPPING, CONTRARY_OCTAVES, CONTRARY_FIFTHS, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_FIFTHS, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "D6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "CONTRARY_OCTAVES",
+              "RESOLUTION_SEVENTH_DOWN",
+              "PARALLEL_OCTAVES",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: CONTRARY_OCTAVES, RESOLUTION_SEVENTH_DOWN, PARALLEL_OCTAVES, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "D",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "CONTRARY_OCTAVES",
+              "RESOLUTION_SEVENTH_DOWN",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_OCTAVES",
+              "VOICE_OVERLAPPING"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: CONTRARY_OCTAVES, RESOLUTION_SEVENTH_DOWN, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_OCTAVES, VOICE_OVERLAPPING. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T",
+              "D6",
+              "D7",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 45.2,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T",
+            "D",
+            "D65",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 32.2,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T",
+            "D6",
+            "D65",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 36.0,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T",
+            "D",
+            "D43",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 30.0,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T",
+            "D6",
+            "D43",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "VOICE_OVERLAPPING",
+              "CONTRARY_OCTAVES",
+              "CONTRARY_FIFTHS",
+              "PARALLEL_FIFTHS",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: VOICE_OVERLAPPING, CONTRARY_OCTAVES, CONTRARY_FIFTHS, PARALLEL_FIFTHS, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "D",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_not_realizable",
+          "revision": 0,
+          "request": {
+            "step": 7,
+            "rule_ids": [
+              "VOICE_OVERLAPPING",
+              "CONTRARY_OCTAVES",
+              "CONTRARY_FIFTHS",
+              "MELODIC_TWO_LEAPS_SAME_DIRECTION",
+              "PARALLEL_FIFTHS",
+              "PARALLEL_OCTAVES"
+            ],
+            "action": "change_functions",
+            "explanation": "Конфликт около ноты №8: VOICE_OVERLAPPING, CONTRARY_OCTAVES, CONTRARY_FIFTHS, MELODIC_TWO_LEAPS_SAME_DIRECTION, PARALLEL_FIFTHS, PARALLEL_OCTAVES. Проверить функции и поддержанную мелодией границу фразы.",
+            "failed_chords": [
+              "T",
+              "S",
+              "T",
+              "VII6",
+              "T6",
+              "D6",
+              "D",
+              "T"
+            ],
+            "source": "notes"
+          }
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 43.0,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T6",
+            "D",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "functions",
+          "to": "notes",
+          "reason": "plan_ready",
+          "revision": 0,
+          "provenance": "diagnostic_revision"
+        },
+        {
+          "from": "notes",
+          "to": "functions",
+          "reason": "plan_realized",
+          "cost": 41.0,
+          "provenance": "diagnostic_revision",
+          "chords": [
+            "T",
+            "S",
+            "T",
+            "VII6",
+            "T6",
+            "D6",
+            "D6",
+            "T"
+          ],
+          "revision": 0
+        },
+        {
+          "from": "notes",
+          "to": "coordinator",
+          "reason": "solved",
+          "evaluated_plans": 63
+        }
+      ]
+    }
+  ]
+}
