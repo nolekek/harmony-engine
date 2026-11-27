@@ -21,6 +21,11 @@ class TransitionLayer:
     relax_soprano_intervals: bool
     allow_adjacent_unisons: bool
     relax_hard_gates: bool
+    prev2_chord: Chord | None = None
+    next_chord: Chord | None = None
+    next_soprano_pitch: int | None = None
+    metric_strength: float | None = None
+    next_metric_strength: float | None = None
 
     def evaluate(
         self, prev2: Voicing | None, prev: Voicing, curr: Voicing
@@ -35,6 +40,9 @@ class TransitionLayer:
             is_final_chord=self.is_final,
             phrase_boundary=self.phrase_boundary,
             prev2_voicing=prev2,
+            prev2_chord=self.prev2_chord, next_chord=self.next_chord,
+            next_soprano_pitch=self.next_soprano_pitch,
+            metric_strength=self.metric_strength, next_metric_strength=self.next_metric_strength,
         )
         hard_ids = [
             violation.rule_id for violation in result.violations

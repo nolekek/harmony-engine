@@ -1,5 +1,10 @@
 # DECISIONS.md — Brigade Harmony Engine
 
+## D-017. Textbook exceptions and diagnostic revisions, approved 2026-11-27
+
+The user explicitly authorized corrections for passing D43, relative K64 accent, anticipation and major deceptive VI inner-leading-tone doubling, plus evidence-based form analysis and concrete cross-module requests. Narrow contextual exceptions replace four blanket restrictions; missing context retains strict behavior. Structured local revisions preserve source music and explicit decisions. Original functional plans run before additional diagnostic candidates; the repair provider omits newly introduced mechanical T/S6 loops on a linear melody (candidate selection only, not a new validator prohibition). Form revisions are supported hypotheses after unsuccessful alternatives, not changes based solely on revision number. See TEXTBOOK_FEEDBACK_TASK and REPORT under docs/development for scope, alternatives and evidence.
+
+
 ## D-016. Three cooperating musical modules, approved 2026-11-26
 
 The user explicitly requested completion of melody/form analysis, functional planning and note realization with requests for revision, and a unified working folder on D:. The implementation uses request-local coordination, at most three analysis hypotheses, deterministic bounded plan enumeration and the existing local repair. Phrase/cadence annotations affect functional-plan preferences; explicit boundaries and chord plans are preserved. Hard-rule relaxation stays opt-in and strict-first. The existing M4 exact shadow search is not promoted. See `docs/development/THREE_MODULE_TASK.md` for alternatives, scope and acceptance criteria.

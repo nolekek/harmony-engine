@@ -1,5 +1,8 @@
 # Module Contracts
 
+> Current implementation update, 2026-11-27: `RevisionRequest` carries step, rule IDs, requested action, explanation and failed chord plan. `AnalysisContext` carries phrase spans, cadence windows, section spans and relative metric rank. Explicit decisions stay locked. Missing initial plans alone do not justify inventing a boundary revision. See `docs/development/TEXTBOOK_FEEDBACK_TASK.md`.
+
+
 Документ фиксирует ожидаемые границы перед рефакторингом.
 
 ## Analysis

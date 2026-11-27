@@ -1,0 +1,31 @@
+[
+  {
+    "meter": "3/4",
+    "success": true,
+    "cost": 9.4,
+    "diagnostics": []
+  },
+  {
+    "meter": "4/4",
+    "success": false,
+    "cost": null,
+    "diagnostics": [
+      {
+        "step": 1,
+        "chord": "K64",
+        "blocked": 2,
+        "message": "Step 1 (K64): all 2 candidates blocked by hard-rule violations from step 0.",
+        "blocking_rules": {
+          "CADENCE_K64_STRONG_BEAT": 2,
+          "PARALLEL_OCTAVES": 1
+        }
+      }
+    ]
+  },
+  {
+    "meter": "3/4",
+    "success": true,
+    "cost": 9.4,
+    "diagnostics": []
+  }
+]

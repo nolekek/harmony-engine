@@ -48,7 +48,7 @@ def analyze_melody(
         if profile == "python":
             downbeat = bool(explicit) if explicit is not None else row["offset_in_measure"] == 0.0
         normalized.append(
-            {"pitch": row["pitch"], "duration": row["duration"], "is_downbeat": downbeat}
+            {"pitch": row["pitch"], "duration": row["duration"], "is_downbeat": downbeat, "metric_strength": row["metric_strength"]}
         )
         durations.append(row["duration"])
 

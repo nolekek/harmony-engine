@@ -12,6 +12,36 @@ export interface CanonicalKey {
   name?: string;
 }
 
+type AnalysisSection = {
+  start: number;
+  end: number;
+  kind: string;
+  evidence: string[];
+};
+
+type ModuleTraceRequest = {
+  step?: number;
+  rule_ids?: string[];
+  action?: string;
+  explanation?: string;
+};
+
+type ModuleTraceStep = {
+  from: string;
+  to: string;
+  reason: string;
+  request?: ModuleTraceRequest;
+};
+
+type ModuleReport = {
+  analysis?: {
+    phrases?: { start: number; end: number; reason: string }[];
+    sections?: AnalysisSection[];
+  };
+  module_trace?: ModuleTraceStep[];
+  search_status?: string;
+} | null;
+
 export function useHarmonizer(initialMelody: MelodyNote[]) {
   const [melody, setMelody] = useState<MelodyNote[]>(initialMelody);
   const [canonicalKeys, setCanonicalKeys] = useState<CanonicalKey[]>([]);
@@ -34,7 +64,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
   const [relaxHardGates, setRelaxHardGates] = useState<boolean>(false);
 
   const [isHarmonizing, setIsHarmonizing] = useState<boolean>(false);
-  const [moduleReport, setModuleReport] = useState<{ analysis?: { phrases?: { start: number; end: number; reason: string }[] }; module_trace?: { from: string; to: string; reason: string }[]; search_status?: string } | null>(null);
+  const [moduleReport, setModuleReport] = useState<ModuleReport>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [candidates, setCandidates] = useState<CandidateSolution[]>([]);
   const [selectedCandidate, setSelectedCandidate] = useState<CandidateSolution | null>(null);

@@ -1,0 +1,89 @@
+...F......F....F.....................                                    [100%]
+================================== FAILURES ===================================
+__________________ test_golden_reference_identities[c_maj_8] __________________
+
+benchmark = {'name': 'c_maj_8', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S6', 'T', 'S6', 'T', 'II6', ...], ['T', 'S', 'T', 'S', 'T', 'II6', ...], ['T', 'S6', 'T', 'II6', 'T', 'II6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in c_maj_8: got ['T', 'S6', 'T', 'S6', 'T', 'D', 'D65', 'T'] vs expected ['T', 'S6', 'T', 'S6', 'T', 'II6', 'D7', 'T']
+E       assert ['T', 'S6', '...'T', 'D', ...] == ['T', 'S6', '...', 'II6', ...]
+E         
+E         At index 5 diff: 'D' != 'II6'
+E         Use -v to get more diff
+
+tests\test_performance.py:123: AssertionError
+____________________ test_default_control_melody_identical ____________________
+
+    def test_default_control_melody_identical():
+        """Default harmonization of control melody [64,65,67,64,62,60] uses the approved contextual D-to-VI exception."""
+        melody = [64, 65, 67, 64, 62, 60]
+        h = Harmonizer()
+        res = h.harmonize(melody, key="C Major")
+        assert res.is_success is True
+        best = res.best_solution
+        assert best is not None
+    
+        expected_chords = ["T", "S6", "D", "VI", "D6", "T"]
+        expected_cost = 20.7
+        chords = [c.function for c in best.chords]
+>       assert chords == expected_chords
+E       AssertionError: assert ['T', 'S6', '...'T', 'D', 'T'] == ['T', 'S6', '...I', 'D6', 'T']
+E         
+E         At index 2 diff: 'D6' != 'D'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:78: AssertionError
+________________ test_api_harmonize_default_response_contract _________________
+
+api_client = <starlette.testclient.TestClient object at 0x00000204354DDE80>
+
+    def test_api_harmonize_default_response_contract(api_client):
+        """Default API response must not contain relaxed fields or change baseline results."""
+        payload = {
+            "melody": [{"pitch": p} for p in [64, 65, 67, 64, 62, 60]],
+            "key": {"tonic": "C", "mode": "Major"},
+        }
+        resp = api_client.post("/api/harmonize", json=payload)
+        assert resp.status_code == 200
+        data = resp.json()
+    
+        assert data["is_success"] is True
+        assert "relaxed" not in data
+        top1 = data["candidates"][0]
+        assert "relaxed_violations" not in top1
+>       assert top1["chords"] == ["T", "S6", "D", "VI", "D6", "T"]
+E       AssertionError: assert ['T', 'S6', '...'T', 'D', 'T'] == ['T', 'S6', '...I', 'D6', 'T']
+E         
+E         At index 2 diff: 'D6' != 'D'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:186: AssertionError
+============================== warnings summary ===============================
+D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_8]
+FAILED tests/test_relaxed_modes.py::test_default_control_melody_identical - A...
+FAILED tests/test_relaxed_modes.py::test_api_harmonize_default_response_contract
+3 failed, 34 passed, 1 warning in 21.59s

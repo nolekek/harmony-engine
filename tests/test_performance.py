@@ -30,11 +30,12 @@ GOLDEN_BENCHMARKS = [
         "melody": [64, 65, 64, 65, 64, 62, 62, 60],
         "key": "C Major",
         "expected_top_chords": [
+            # Diagnostic predecessor repair reduces cost, old top-1 retained at rank2.
+            ["T", "S6", "T", "S6", "T", "D", "D65", "T"],
             ["T", "S6", "T", "S6", "T", "II6", "D7", "T"],
             ["T", "S", "T", "S", "T", "II6", "D7", "T"],
-            ["T", "S6", "T", "II6", "T", "II6", "D7", "T"],
         ],
-        "expected_best_cost": 24.4,
+        "expected_best_cost": 20.4,
     },
     {
         "name": "c_maj_brigade_1",
@@ -52,11 +53,12 @@ GOLDEN_BENCHMARKS = [
         "melody": [71, 69, 71, 72, 71, 69, 67],
         "key": "G Major",
         "expected_top_chords": [
+            # Approved D43 soprano-seventh admission (2026-11-27).
+            ["T", "II6", "T6", "D43", "T6", "D6", "T"],
+            ["T", "II6", "T", "D43", "T6", "D6", "T"],
             ["T", "II6", "T", "S6", "T", "D6", "T"],
-            ["T", "D6", "T", "S6", "T", "D6", "T"],
-            ["T", "II6", "T", "D65", "T", "D6", "T"],
         ],
-        "expected_best_cost": 23.35,
+        "expected_best_cost": 20.35,
     },
     {
         "name": "c_maj_16",

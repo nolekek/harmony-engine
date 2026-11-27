@@ -36,10 +36,11 @@ def classify_nct(
     next_pitch: int | None,
     chord_pcs: Any,
     is_downbeat: bool = False,
+    next_chord_pcs: Any = None,
 ) -> str | None:
     """
     Classifies a soprano melodic pitch relative to chord pitch classes.
-    Returns: 'passing' | 'neighbor' | 'suspension' | 'chord_tone' | None
+    Returns: 'passing' | 'neighbor' | 'suspension' | 'anticipation' | 'chord_tone' | None
 
     Rules:
     - chord_tone: curr_pitch % 12 is in chord_pcs.
@@ -58,6 +59,11 @@ def classify_nct(
 
     d1 = curr_pitch - prev_pitch
     d2 = next_pitch - curr_pitch
+
+    # Printed p.14: a weak anticipation must actually belong to the next chord.
+    if (not is_downbeat and d2 == 0 and next_chord_pcs is not None
+            and curr_pitch % 12 in {pc % 12 for pc in next_chord_pcs}):
+        return "anticipation"
 
     # Suspension: held note on downbeat resolving down by step
     if d1 == 0 and is_downbeat and d2 in (-1, -2):

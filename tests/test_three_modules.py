@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from backend.main import app
 from src.harmony.form import MelodyAnalyzer
+from src.harmony.contracts import RevisionRequest
 from src.harmony.core.types import Chord, TimeSignature
 from src.harmony.pipeline import Harmonizer
 from src.harmony.solver.viterbi import SolverResult
@@ -33,12 +34,20 @@ def test_explicit_false_and_alias_survive_all_revisions():
         assert result.context.melody[3]["phrase_boundary"] is True
 
 
-def test_reanalysis_changes_uncertain_form_not_explicit_decisions():
-    melody = [{"pitch": p, "duration": "quarter"} for p in [60, 62, 64, 60, 62, 64, 67]]
+def test_reanalysis_changes_only_requested_boundary_and_preserves_explicit_decisions():
+    melody = [{"pitch": p, "duration": d} for p, d in
+              [(60, "quarter"), (62, "quarter"), (64, "half"), (67, "quarter"),
+               (65, "quarter"), (64, "quarter"), (60, "quarter"), (60, "whole")]]
+    melody[6]["phrase_boundary"] = True
     analyzer = MelodyAnalyzer()
     first = analyzer.analyze(melody, TimeSignature.parse("4/4"), False)
-    final = analyzer.analyze(melody, TimeSignature.parse("4/4"), False, revision=2)
-    assert first.summary()["boundaries"] != final.summary()["boundaries"]
+    assert first.summary()["boundaries"] == [3, 6]
+    assert analyzer.analyze(melody, TimeSignature.parse("4/4"), False, revision=2).summary()["boundaries"] == [3, 6]
+    request = RevisionRequest(3, ("TEST_BLOCKER",), "merge_phrase", "Test a specific uncertain boundary")
+    revised = analyzer.revise(first, request)
+    assert revised.summary()["boundaries"] == [6]
+    assert revised.changes == [request.as_dict()]
+    assert analyzer.revise(revised, RevisionRequest(6, (), "merge_phrase", "Locked")) is None
 
 
 class RejectingSolver:
@@ -48,12 +57,12 @@ class RejectingSolver:
     def solve(self, **kwargs):
         self.calls.append(kwargs)
         return SolverResult(is_success=False, voicings=None, total_cost=float("inf"),
-                            diagnostics=[{"step": 1, "blocking_rules": {"TEST_BLOCKER": 1}}])
+                            diagnostics=[{"step": 4, "blocking_rules": {"SYNTAX_NO_D_TO_S": 1}}])
 
 
 def test_notes_request_new_functions_then_planner_requests_reanalysis():
     owner = Harmonizer(solver=RejectingSolver())
-    result = owner.harmonize([60, 62, 64, 60, 62, 64, 67], "C Major", max_plans=2)
+    result = owner.harmonize([60, 64, 65, 67, 65, 64, 62, 60], "C Major", max_plans=4)
     assert not result.is_success
     assert any(s["from"] == "notes" and s["to"] == "functions" for s in result.module_trace)
     assert any(s["from"] == "functions" and s["to"] == "analysis" for s in result.module_trace)
@@ -61,14 +70,14 @@ def test_notes_request_new_functions_then_planner_requests_reanalysis():
     assert not any(c.get("relax_hard_gates") for c in owner.solver.calls)
 
 
-def test_no_plans_requests_analysis_and_stops_without_infinite_recursion():
+def test_no_plans_does_not_invent_unsupported_reanalysis():
     owner = Harmonizer(solver=RejectingSolver())
     owner._replan = lambda **kwargs: None
     workflow = ThreeModuleWorkflow(owner)
     workflow.planner = SimpleNamespace(iter_plans=lambda *args, **kwargs: iter(()))
     result = workflow.run([60, 62, 60], "C Major")
     assert not result.is_success
-    assert len([s for s in result.module_trace if s["reason"] == "no_plan"]) == 2
+    assert not any(s["to"] == "analysis" for s in result.module_trace)
     assert owner.solver.calls == []
 
 
@@ -111,18 +120,22 @@ def test_plan_provider_filters_secondary_dominants_in_python_profile():
         analysis.context, None, max_plans=1, allow_secondary_dominants=False)) == []
 
 
-def test_reanalysis_rescues_plan_with_real_note_solver():
-    class SinglePhraseGrammar:
+def test_reanalysis_rescues_specific_syntax_failure_with_real_note_solver():
+    class FixedGrammar:
         def generate_plans(self, melody, key, max_plans):
-            return [] if any(n.get("phrase_boundary") for n in melody) else [[Chord("T") for _ in melody]]
-    # A controlled planner accepts a single phrase; analyzer initially mistakes
-    # the repeated three-note motif for a new phrase. Real SATB solver realizes
-    # the revised plan, rather than a mocked success response.
-    result = Harmonizer(grammar=SinglePhraseGrammar()).harmonize([60, 64, 67, 60, 64, 67, 60], "C Major")
+            return [[Chord(c) for c in ["T", "D", "S", "T"]]]
+    owner = Harmonizer(grammar=FixedGrammar())
+    workflow = ThreeModuleWorkflow(owner)
+    workflow.planner.revise = lambda *args, **kwargs: iter(())
+    melody = [{"pitch": p, "duration": "half"} for p in [64, 62, 65, 64]]
+    without = workflow.run(melody, "C Major", allow_replanning=False)
+    assert not without.is_success
+    result = workflow.run(melody, "C Major")
     assert result.is_success
     assert result.analysis["revision"] == 1
-    assert any(s["reason"] == "no_plan" for s in result.module_trace)
-    assert len(result.best_solution.voicings) == 7
+    assert result.analysis["boundaries"] == [2]
+    assert any(s["reason"] == "diagnostic_form_revision" for s in result.module_trace)
+    assert len(result.best_solution.voicings) == 4
 
 
 def test_form_windows_reorder_legal_function_plans():
@@ -167,3 +180,51 @@ def test_expiry_during_local_repair_is_budget_exhausted(monkeypatch):
     owner._replan = repair
     result = ThreeModuleWorkflow(owner).run([60], "C Major", deadline=1)
     assert result.search_status == "budget_exhausted"
+
+
+def test_related_phrases_form_a_period_but_tiny_fragments_do_not():
+    melody = [{"pitch": p, "duration": "quarter"} for p in [60, 62, 64, 67, 60, 62, 64, 60]]
+    melody[4]["phrase_boundary"] = True
+    analysis = MelodyAnalyzer().analyze(melody, TimeSignature.parse("4/4"), False, key="C Major")
+    assert analysis.sections == [{"start": 0, "end": 8, "kind": "period_candidate",
+                                 "evidence": ["related_openings", "dominant_then_tonic_close"]}]
+    assert analysis.context.section_spans == ((0, 8),)
+    assert MelodyAnalyzer._motif(analysis.context.melody, 7) is None
+
+
+def test_feedback_uses_rule_ids_from_the_reported_step_only():
+    analysis = MelodyAnalyzer().analyze([60] * 6, TimeSignature.parse("4/4"), False)
+    failed = SimpleNamespace(diagnostics=[{"step": 4, "blocking_rules": {"LATER": 20}},
+                                         {"step": 2, "blocking_rules": {"EARLIER": 1}}])
+    plan = SimpleNamespace(chords=[Chord("T")] * 6)
+    request = ThreeModuleWorkflow._feedback(failed, plan, analysis)
+    assert request.step == 2 and request.rule_ids == ("EARLIER",)
+
+
+def test_local_patch_limit_covers_both_sides_without_changing_other_events():
+    from src.harmony.syntax.planner import FunctionalHarmonyPlanner
+    from src.harmony.core.types import Key
+    analysis = MelodyAnalyzer().analyze([64,65,64,62,60],TimeSignature.parse("4/4"),False)
+    planner = FunctionalHarmonyPlanner()
+    request = RevisionRequest(2,("PARALLEL_OCTAVES",),"change_functions","Transition",("T","S","T","D","T"))
+    plans = list(planner.revise(analysis,Key.parse("C Major"),request,limit=2))
+    changed = [{i for i,(a,b) in enumerate(zip(request.failed_chords,p.chords)) if a!=b.function} for p in plans]
+    assert changed == [{2},{1}]
+    assert list(planner.revise(analysis,Key.parse("C Major"),request,limit=0)) == []
+    input_request = RevisionRequest(2,(),"input_constraint","Range",request.failed_chords)
+    assert list(planner.revise(analysis,Key.parse("C Major"),input_request)) == []
+
+
+def test_published_ode_period_and_greensleeves_ornament_cues():
+    import json
+    from pathlib import Path
+    cases={c["id"]:c for c in json.loads((Path(__file__).resolve().parents[1]/"verification/fix-feedback/corpus.json").read_text(encoding="utf-8"))}
+    analyzer=MelodyAnalyzer()
+    ode=cases["ode_30"]
+    analysis=analyzer.analyze(ode["melody"],TimeSignature.parse(ode["meter"]),False,key=ode["key"])
+    assert analysis.summary()["boundaries"] == [15]
+    assert analysis.sections[0]["kind"] == "period_candidate"
+    greens=cases["greensleeves_18_extended"]
+    analysis=analyzer.analyze(greens["melody"],TimeSignature.parse(greens["meter"]),True,key=greens["key"])
+    assert analysis.summary()["boundaries"] == []
+    assert "agogic_close" not in analysis.candidates[5]["evidence"]

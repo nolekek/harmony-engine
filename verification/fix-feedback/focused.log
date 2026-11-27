@@ -1,0 +1,115 @@
+.......F.FF.F.                                                           [100%]
+================================== FAILURES ===================================
+_____________________ test_performance_threshold_32_notes _____________________
+
+    def test_performance_threshold_32_notes():
+        """32 notes must harmonize in < 3000 ms (soft threshold for CI/load)."""
+        mel = [64, 65, 64, 65, 64, 62, 62, 60] * 4
+        harmonizer = Harmonizer()
+    
+        t_start = time.perf_counter()
+        res = harmonizer.harmonize(mel, key="C Major")
+        elapsed_ms = (time.perf_counter() - t_start) * 1000.0
+    
+>       assert res.is_success is True, f"Harmonization failed: {res.message}"
+E       AssertionError: Harmonization failed: No solution found among the evaluated plans within the search limits.
+E       assert False is True
+E        +  where False = HarmonizationResult(is_success=False, solutions=[], best_solution=None, message='No solution found among the evaluated...tep 8 (T): all 1 candidates blocked by hard-rule violations from step 7.', 'blocking_rules': {'PARALLEL_OCTAVES': 2}}]).is_success
+
+tests\test_performance.py:102: AssertionError
+__________________ test_golden_reference_identities[c_maj_8] __________________
+
+benchmark = {'name': 'c_maj_8', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S6', 'T', 'S6', 'T', 'II6', ...], ['T', 'S', 'T', 'S', 'T', 'II6', ...], ['T', 'S6', 'T', 'II6', 'T', 'II6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in c_maj_8: got ['T', 'S6', 'VI', 'S6', 'T', 'II6', 'D7', 'T'] vs expected ['T', 'S6', 'T', 'S6', 'T', 'II6', 'D7', 'T']
+E       assert ['T', 'S6', '...', 'II6', ...] == ['T', 'S6', '...', 'II6', ...]
+E         
+E         At index 2 diff: 'VI' != 'T'
+E         Use -v to get more diff
+
+tests\test_performance.py:122: AssertionError
+______________ test_golden_reference_identities[c_maj_brigade_1] ______________
+
+benchmark = {'name': 'c_maj_brigade_1', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S', 'T', 'S', 'K64', 'D7', ...], ['T', 'S6', 'T', 'S6', 'T', 'D', ...], ['T', 'S6', 'T', 'S6', 'T', 'D7', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in c_maj_brigade_1: got ['T', 'S6', 'T', 'S6', 'T', 'D', 'T'] vs expected ['T', 'S', 'T', 'S', 'K64', 'D7', 'T']
+E       assert ['T', 'S6', '...'T', 'D', ...] == ['T', 'S', 'T...4', 'D7', ...]
+E         
+E         At index 1 diff: 'S6' != 'S'
+E         Use -v to get more diff
+
+tests\test_performance.py:122: AssertionError
+_________________ test_golden_reference_identities[c_maj_16] __________________
+
+benchmark = {'name': 'c_maj_16', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S', 'T', 'S', 'T', 'II', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in c_maj_16: got ['T', 'S6', 'T', 'S6', 'T', 'II6', 'II6', 'S6', 'VI', 'II6', 'T', 'S6', 'T', 'II6', 'D7', 'T'] vs expected ['T', 'S', 'T', 'S', 'T', 'II', 'II', 'S', 'T', 'S', 'T', 'S', 'T', 'II6', 'D7', 'T']
+E       assert ['T', 'S6', '...', 'II6', ...] == ['T', 'S', 'T...T', 'II', ...]
+E         
+E         At index 1 diff: 'S6' != 'S'
+E         Use -v to get more diff
+
+tests\test_performance.py:122: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_performance.py::test_performance_threshold_32_notes - Asser...
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_8]
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_brigade_1]
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_16]
+4 failed, 10 passed in 7.27s

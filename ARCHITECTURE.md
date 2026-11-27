@@ -1,5 +1,8 @@
 # ARCHITECTURE.md — Brigade Harmony Engine
 
+> Update 2026-11-27: approved textbook context now travels through functional grammar, candidate generation, solver and grader. Form analysis records metric/melodic evidence and section hypotheses. Structured revision requests identify the failed event and blocking rules; original plans run before bounded local patches and supported form revision. See docs/development/TEXTBOOK_FEEDBACK_TASK.md and TEXTBOOK_FEEDBACK_REPORT.md.
+
+
 > Working edition, 2026-11-26: the default REST/Python route now uses MelodyAnalyzer (`form.py`), FunctionalHarmonyPlanner (`syntax/planner.py`) and the SATB solver, coordinated by `workflow.py`. It supports bounded cross-module revision and exposes phrase hypotheses/cadence windows and trace. Explicit decisions are retained; musical validators are unchanged. The M4 exact shadow path remains opt-in. See `docs/development/THREE_MODULE_TASK.md` for the user-approved architectural scope and `THREE_MODULE_REPORT.md` in the same directory for evidence. Earlier counts/HEAD below are historical.
 
 **Проект:** `harmony` 0.1.0  

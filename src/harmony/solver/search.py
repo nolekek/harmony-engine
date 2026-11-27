@@ -166,6 +166,8 @@ def _search_pairs(
             layer.key, layer.is_downbeat, layer.is_final, layer.phrase_boundary,
             layer.relax_soprano_intervals, layer.allow_adjacent_unisons,
             layer.relax_hard_gates, layer.engine.allow_extended_ranges,
+            layer.prev2_chord, layer.next_chord, layer.next_soprano_pitch,
+            layer.metric_strength, layer.next_metric_strength,
         )
         current = snapshots.get(key) if snapshots is not None else None
         if current is None:

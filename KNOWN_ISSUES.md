@@ -1,5 +1,8 @@
 # KNOWN_ISSUES.md — Brigade Harmony Engine
 
+> Update2026-11-27: four contextual textbook fixes and directed feedback are documented in docs/development/TEXTBOOK_FEEDBACK_REPORT.md. Older HEAD/test counts below are historical. Anticipation part of KI-005 is fixed with next-chord context; remaining NCT/form/search limitations are still open. New corpus evidence shows two functional-feedback gains, no demonstrated form-revision quality gain, and an Ode30 limited-search cost regression; do not interpret this partial audit as full textbook certification.
+
+
 **Дата актуализации:** 2026-11-16  
 **HEAD:** `fe8f94285c48385ec6ff93cb3567652e44066f71`  
 **Live gates:** 901 pytest passed, 0 failed/skipped; ruff passed; frontend build passed.

@@ -1,0 +1,842 @@
+[
+  {
+    "id": "ode_15",
+    "title": "Ode to Joy",
+    "melody": [
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.5
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      }
+    ],
+    "key": "G Major",
+    "meter": "4/4",
+    "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.ly",
+    "adaptation": "First 4/8 bars; printed octave transposition applied."
+  },
+  {
+    "id": "ode_30",
+    "title": "Ode to Joy",
+    "melody": [
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.5
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 72,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.5
+      },
+      {
+        "pitch": 67,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 2.0
+      }
+    ],
+    "key": "G Major",
+    "meter": "4/4",
+    "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.ly",
+    "adaptation": "First 4/8 bars; printed octave transposition applied."
+  },
+  {
+    "id": "noel_13",
+    "title": "The First Noel",
+    "melody": [
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 62,
+        "duration": 1.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 73,
+        "duration": 0.5
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      }
+    ],
+    "key": "D Major",
+    "meter": "3/4",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly",
+    "adaptation": "First 4/8 bars of this edition, including its notated opening."
+  },
+  {
+    "id": "noel_25",
+    "title": "The First Noel",
+    "melody": [
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 62,
+        "duration": 1.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 73,
+        "duration": 0.5
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 73,
+        "duration": 0.5
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 66,
+        "duration": 2.0
+      }
+    ],
+    "key": "D Major",
+    "meter": "3/4",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly",
+    "adaptation": "First 4/8 bars of this edition, including its notated opening."
+  },
+  {
+    "id": "greensleeves_18_extended",
+    "title": "Greensleeves",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 71,
+        "duration": 0.75
+      },
+      {
+        "pitch": 72,
+        "duration": 0.25
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 62,
+        "duration": 0.75
+      },
+      {
+        "pitch": 64,
+        "duration": 0.25
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.75
+      },
+      {
+        "pitch": 63,
+        "duration": 0.25
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 66,
+        "duration": 1.5
+      },
+      {
+        "pitch": 59,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      }
+    ],
+    "key": "E MinorHarmonic",
+    "meter": "6/8",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly",
+    "adaptation": "Eighth-note pickup excluded; first 4/8-bar regions, final trailing rest excluded. No interior rests in these excerpts.",
+    "extended": true
+  },
+  {
+    "id": "greensleeves_36_extended",
+    "title": "Greensleeves",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 71,
+        "duration": 0.75
+      },
+      {
+        "pitch": 72,
+        "duration": 0.25
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 62,
+        "duration": 0.75
+      },
+      {
+        "pitch": 64,
+        "duration": 0.25
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.75
+      },
+      {
+        "pitch": 63,
+        "duration": 0.25
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 66,
+        "duration": 1.5
+      },
+      {
+        "pitch": 59,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 71,
+        "duration": 0.75
+      },
+      {
+        "pitch": 72,
+        "duration": 0.25
+      },
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 62,
+        "duration": 0.75
+      },
+      {
+        "pitch": 64,
+        "duration": 0.25
+      },
+      {
+        "pitch": 66,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 0.75
+      },
+      {
+        "pitch": 66,
+        "duration": 0.25
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 63,
+        "duration": 0.75
+      },
+      {
+        "pitch": 61,
+        "duration": 0.25
+      },
+      {
+        "pitch": 63,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 1.5
+      },
+      {
+        "pitch": 64,
+        "duration": 1.0
+      }
+    ],
+    "key": "E MinorHarmonic",
+    "meter": "6/8",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly",
+    "adaptation": "Eighth-note pickup excluded; first 4/8-bar regions, final trailing rest excluded. No interior rests in these excerpts.",
+    "extended": true
+  },
+  {
+    "id": "ode_15_closing2bars",
+    "title": "Ode to Joy",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.5
+      },
+      {
+        "pitch": 69,
+        "duration": 0.5
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      }
+    ],
+    "key": "G Major",
+    "meter": "4/4",
+    "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.ly",
+    "adaptation": "First 4/8 bars; printed octave transposition applied. Closing two-bar region only, cut at a source barline.",
+    "extended": false
+  },
+  {
+    "id": "ode_30_closing2bars",
+    "title": "Ode to Joy",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.5
+      },
+      {
+        "pitch": 67,
+        "duration": 0.5
+      },
+      {
+        "pitch": 67,
+        "duration": 2.0
+      }
+    ],
+    "key": "G Major",
+    "meter": "4/4",
+    "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/ode/ode.ly",
+    "adaptation": "First 4/8 bars; printed octave transposition applied. Closing two-bar region only, cut at a source barline.",
+    "extended": false
+  },
+  {
+    "id": "greensleeves_18_closing2bars",
+    "title": "Greensleeves",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 0.75
+      },
+      {
+        "pitch": 63,
+        "duration": 0.25
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 66,
+        "duration": 1.5
+      },
+      {
+        "pitch": 59,
+        "duration": 1.0
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      }
+    ],
+    "key": "E MinorHarmonic",
+    "meter": "6/8",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly",
+    "adaptation": "Eighth-note pickup excluded; first 4/8-bar regions, final trailing rest excluded. No interior rests in these excerpts. Closing two-bar region only, cut at a source barline.",
+    "extended": true
+  },
+  {
+    "id": "greensleeves_36_closing2bars",
+    "title": "Greensleeves",
+    "melody": [
+      {
+        "pitch": 67,
+        "duration": 0.75
+      },
+      {
+        "pitch": 66,
+        "duration": 0.25
+      },
+      {
+        "pitch": 64,
+        "duration": 0.5
+      },
+      {
+        "pitch": 63,
+        "duration": 0.75
+      },
+      {
+        "pitch": 61,
+        "duration": 0.25
+      },
+      {
+        "pitch": 63,
+        "duration": 0.5
+      },
+      {
+        "pitch": 64,
+        "duration": 1.5
+      },
+      {
+        "pitch": 64,
+        "duration": 1.0
+      }
+    ],
+    "key": "E MinorHarmonic",
+    "meter": "6/8",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly",
+    "adaptation": "Eighth-note pickup excluded; first 4/8-bar regions, final trailing rest excluded. No interior rests in these excerpts. Closing two-bar region only, cut at a source barline.",
+    "extended": true
+  },
+  {
+    "id": "noel_13_closing2bars",
+    "title": "The First Noel",
+    "melody": [
+      {
+        "pitch": 71,
+        "duration": 0.5
+      },
+      {
+        "pitch": 73,
+        "duration": 0.5
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 71,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 2.0
+      }
+    ],
+    "key": "D Major",
+    "meter": "3/4",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly",
+    "adaptation": "First 4/8 bars of this edition, including its notated opening. Closing two-bar region only, cut at a source barline.",
+    "extended": false
+  },
+  {
+    "id": "noel_25_closing2bars",
+    "title": "The First Noel",
+    "melody": [
+      {
+        "pitch": 73,
+        "duration": 1.0
+      },
+      {
+        "pitch": 74,
+        "duration": 1.0
+      },
+      {
+        "pitch": 69,
+        "duration": 1.0
+      },
+      {
+        "pitch": 67,
+        "duration": 1.0
+      },
+      {
+        "pitch": 66,
+        "duration": 2.0
+      }
+    ],
+    "key": "D Major",
+    "meter": "3/4",
+    "source": "https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly",
+    "adaptation": "First 4/8 bars of this edition, including its notated opening. Closing two-bar region only, cut at a source barline.",
+    "extended": false
+  }
+]

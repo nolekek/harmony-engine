@@ -267,6 +267,7 @@ def test_performance_golden_benchmarks_stability():
     res_8 = h.harmonize([64, 65, 64, 65, 64, 62, 62, 60], key="C Major")
     assert res_8.is_success is True
     assert [c.function for c in res_8.best_solution.chords] in (
+        ["T", "S6", "T", "S6", "T", "D", "D65", "T"],  # Diagnosed predecessor repair
         ["T", "S6", "T", "S6", "T", "II6", "D7", "T"],
         ["T", "S", "T", "S", "T", "II6", "D7", "T"],
         ["T", "S6", "T", "II6", "T", "II6", "D7", "T"],

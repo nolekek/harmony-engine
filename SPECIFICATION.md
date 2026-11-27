@@ -1,5 +1,8 @@
 # SPECIFICATION.md — Brigade Harmony Engine
 
+> Textbook update approved 2026-11-27: full passing T-D43-T6 with ascending I-II-III bass permits IV-V upward in the upper seventh voice (printed p.93); K64 is stronger than its following D/D7 (p.56); a weak held anticipation must belong to the next chord (p.14); major root D with leading tone only in an inner voice permits a complete VI with doubled root (p.120). Missing context retains strict checks. Details and neighboring negative cases: docs/BRIGADE_RULES.md and tests/test_textbook_context.py.
+
+
 **Версия документа:** 2026-11-16  
 **Основание:** `docs/BRIGADE_RULES.md`, `docs/MATH_MODEL.md`, `docs/brigade_rules.json`, `backend/api.py`, `src/harmony/pipeline.py`, [.redteam/HANDOFF.md](.redteam/HANDOFF.md)
 

@@ -146,6 +146,9 @@ class ViterbiSolver:
                 is_pb = (measure % 4 == 0 and metric.get("is_downbeat", False)) or (i > 0 and (i % 4 == 0 or i == n // 2))
                 phrase_boundaries.append(bool(is_pb))
 
+        strengths = [m.get("metric_strength", metric.get("metric_strength")) if isinstance(m, dict)
+                     else metric.get("metric_strength") for m, metric in zip(melody, metric_structure)]
+
         parsed_chords: list[Chord] = []
         for c in chords:
             if isinstance(c, Chord):
@@ -207,6 +210,7 @@ class ViterbiSolver:
                     key=parsed_key,
                     allow_extended_ranges=allow_extended_ranges,
                     prev_chord=parsed_chords[t - 1] if t > 0 else None,
+                    next_chord=parsed_chords[t + 1] if t + 1 < n else None,
                     prev_soprano=prev_s,
                     next_soprano=next_s,
                     is_downbeat=is_db,
@@ -262,6 +266,9 @@ class ViterbiSolver:
                     self.rule_engine.allow_extended_ranges,
                     bool(allow_adjacent_unisons),
                     bool(relax_hard_gates),
+                    strengths[0], strengths[1] if n > 1 else None,
+                    parsed_chords[1].function if n > 1 else None,
+                    melody_pitches[1] if n > 1 else None,
                 )
                 if cache_key_0 in initial_cache:
                     cost, viol_ids = initial_cache[cache_key_0]
@@ -275,6 +282,9 @@ class ViterbiSolver:
                         is_downbeat=downbeats[0],
                         is_final_chord=(n == 1),
                         phrase_boundary=phrase_boundaries[0],
+                        next_chord=parsed_chords[1] if n > 1 else None,
+                        next_soprano_pitch=melody_pitches[1] if n > 1 else None,
+                        metric_strength=strengths[0], next_metric_strength=strengths[1] if n > 1 else None,
                     )
                     hard_viols = [
                         viol for viol in res.violations
@@ -323,6 +333,10 @@ class ViterbiSolver:
                 TransitionLayer(
                     self.rule_engine, parsed_chords[t - 1], parsed_chords[t], parsed_key,
                     is_downbeat=downbeats[t], is_final=(t == n - 1), phrase_boundary=phrase_boundaries[t],
+                    prev2_chord=parsed_chords[t - 2] if t >= 2 else None,
+                    next_chord=parsed_chords[t + 1] if t + 1 < n else None,
+                    next_soprano_pitch=melody_pitches[t + 1] if t + 1 < n else None,
+                    metric_strength=strengths[t], next_metric_strength=strengths[t + 1] if t + 1 < n else None,
                     relax_soprano_intervals=relax_soprano_intervals,
                     allow_adjacent_unisons=allow_adjacent_unisons, relax_hard_gates=relax_hard_gates,
                 )

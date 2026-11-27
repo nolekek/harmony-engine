@@ -31,6 +31,7 @@ class AnalysisContext:
     auto_extended_ranges: bool
     phrase_spans: tuple[tuple[int, int], ...] = ()
     cadence_windows: tuple[tuple[int, int], ...] = ()
+    section_spans: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -42,5 +43,20 @@ class HarmonicPlan:
     """
 
     chords: tuple[Chord, ...]
-    provenance: Literal["grammar_beam", "cadence_template", "explicit", "injected"]
+    provenance: Literal["grammar_beam", "cadence_template", "explicit", "injected", "diagnostic_revision"]
     grammar_score: float | None = None
+
+
+@dataclass(frozen=True)
+class RevisionRequest:
+    """A concrete failed event and requested revision, with immutable provenance."""
+    step: int
+    rule_ids: tuple[str, ...]
+    action: Literal["change_functions", "split_phrase", "merge_phrase", "input_constraint"]
+    explanation: str
+    failed_chords: tuple[str, ...] = ()
+    source: str = "notes"
+
+    def as_dict(self) -> dict[str, Any]:
+        return {"step": self.step, "rule_ids": list(self.rule_ids), "action": self.action,
+                "explanation": self.explanation, "failed_chords": list(self.failed_chords), "source": self.source}

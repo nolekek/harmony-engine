@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "sections": [
+    {
+      "start": 0,
+      "end": 6,
+      "kind": "open_section",
+      "evidence": [
+        "remaining_material"
+      ]
+    }
+  ],
+  "trace_steps": 137,
+  "page_errors": [],
+  "musicxml_bytes": 17727
+}

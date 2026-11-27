@@ -349,6 +349,11 @@ def grade_satb_solution(
             is_downbeat=is_downbeat,
             is_final_chord=is_final,
             next_voicing=next_v,
+            prev2_voicing=voicings[i - 2] if i >= 2 else None,
+            prev2_chord=chord_list[i - 2] if i >= 2 and i - 2 < len(chord_list) else None,
+            next_chord=chord_list[i + 1] if i + 1 < len(chord_list) else None,
+            metric_strength=metric_info[i]["metric_strength"],
+            next_metric_strength=metric_info[i + 1]["metric_strength"] if i + 1 < len(metric_info) else None,
         )
 
         for viol in res_trans.violations:

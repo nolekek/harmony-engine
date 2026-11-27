@@ -1,0 +1,45 @@
+.........F...............................................                [100%]
+================================== FAILURES ===================================
+_________________________ test_repro_cadence_c_major __________________________
+
+    def test_repro_cadence_c_major():
+        """
+        (1) Melody [60,62,64,65,67,69] (C4, D4, E4, F4, G4, A4) in C Major:
+        Must NOT end in T -> VI (pseudo-deceptive cadence).
+        Must yield a legal harmonization ending in III -> VI (or D -> VI).
+        """
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize([60, 62, 64, 65, 67, 69], key="C Major")
+        assert res.is_success is True, f"Harmonization failed: {res.message}"
+        assert res.best_solution is not None
+    
+        chords = [c.function for c in res.best_solution.chords]
+        assert chords[-1] in ("VI", "vi"), f"Final chord should be VI, got: {chords}"
+        assert chords[-2] not in ("T", "t", "T6", "t6", "T53", "t53"), (
+            f"Final VI cannot be preceded by Tonic: {chords}"
+        )
+        assert chords[-2] in ("III", "iii", "D", "D7", "VII7"), (
+            f"Final VI must be preceded by legal dominant/mediant, got {chords[-2]} in {chords}"
+        )
+        assert chords == ["T", "II6", "T", "S6", "III", "VI"], f"Unexpected chord sequence: {chords}"
+        # The form-aware route selects a cheaper legal path; retain the original
+        # compatibility snapshot separately rather than weakening the final-VI gate.
+        legacy = Harmonizer()._harmonize_legacy([60, 62, 64, 65, 67, 69], key="C Major")
+        assert [c.function for c in legacy.best_solution.chords] == ["T", "II6", "T", "S6", "III", "VI"]
+>       assert res.best_solution.cost < legacy.best_solution.cost
+E       AssertionError: assert 61.0 < 61.0
+E        +  where 61.0 = HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=4, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]).cost
+E        +    where HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=4, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]) = HarmonizationResult(is_success=True, solutions=[HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seve...m': 'notes', 'to': 'coordinator', 'reason': 'solved', 'evaluated_plans': 180}], search_status='solved', diagnostics=[]).best_solution
+E        +  and   61.0 = HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=4, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]).cost
+E        +    where HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=4, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]) = HarmonizationResult(is_success=True, solutions=[HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seve...relaxed_rule_ids=[], auto_extended_ranges=False, analysis={}, module_trace=[], search_status='unknown', diagnostics=[]).best_solution
+
+tests\test_final_vi_and_false_relation.py:52: AssertionError
+============================== warnings summary ===============================
+D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_final_vi_and_false_relation.py::test_repro_cadence_c_major
+1 failed, 56 passed, 1 warning in 4.70s

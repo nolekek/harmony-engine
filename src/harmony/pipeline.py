@@ -289,6 +289,7 @@ class Harmonizer:
         allow_adjacent_unisons: bool = False,
         relax_hard_gates: bool = False,
         auto_extended_ranges: bool = False,
+        attempt_stats: dict[str, int] | None = None,
     ) -> HarmonizationResult | None:
         """
         Bounded replanning engine: analyzes diagnostic failures from Viterbi,
@@ -535,6 +536,8 @@ class Harmonizer:
                             continue
                         seen_plans.add(t_fp)
                         attempts += 1
+                        if attempt_stats is not None:
+                            attempt_stats["solver_calls"] = attempts
 
                         candidate_chord_plan = [Chord(function=c_fn) for c_fn in fp]
                         sol_res = self.solver.solve(
@@ -582,6 +585,8 @@ class Harmonizer:
                 if attempts >= max_attempts or (time.perf_counter() - start_time) >= timeout_sec:
                     break
                 attempts += 1
+                if attempt_stats is not None:
+                    attempt_stats["solver_calls"] = attempts
                 sol_res = self.solver.solve(
                     melody=melody,
                     chords=plan,
