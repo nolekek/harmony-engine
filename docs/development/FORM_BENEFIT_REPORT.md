@@ -68,3 +68,13 @@
 Итог: критерии задачи выполнены, независимая проверка разрешила интеграцию. Старый verification/audit-current сохранён; старые рабочие папки и ветки не удалялись. Для обычной работы используется только D:/Harmony.
 
 before.json/red.log и after.json/green.log — воспроизведение до/после первоначального исправления. baseline.json, hypothesis-probe.*, section-probe.json — промежуточные исследования, не доказательство окончательной сборки. Окончательный сравнительный источник — comparison.json с source-hashes.json. Старые аудиты сохранены.
+
+## Закрытие через Spec Kit, 29 ноября 2026
+
+Код этапа на f5ae64e переиспользован без изменений. Добавлены общая .specify
+(интеграция none, PowerShell) и specs/001-form-stage-closure/spec.md, plan.md,
+tasks.md. Эти артефакты фиксируют границы, цикл tasks/analyze/implement,
+актуальные проверки и ограничения; итоговый handoff и независимое review
+записаны в specs/001-form-stage-closure/tasks.md. Старый план миграции остаётся
+историческим предложением; текущая область определяется FORM_BENEFIT_TASK.md
+и последующими записями ARCHITECTURE/DECISIONS. Точный теневой DP не включался.
