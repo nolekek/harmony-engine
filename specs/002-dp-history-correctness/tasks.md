@@ -22,7 +22,7 @@ Independent acceptance: identical before/after inputs, wall-time/RSS, classified
 ## US3 — validation and integration (P1)
 - [x] T009 Run focused/full pytest, Ruff, Golden/API/determinism/performance and record actual results in specs/002-dp-history-correctness/tasks.md (FR-006).
 - [x] T010 Independent review of code and evidence with explicit reviewer-owned commands; resolve findings in owned search/tests files (FR-006).
-- [ ] T011 Update concise current architecture/issues pointers and this handoff; integrate into D:/Harmony and verify installed path without touching verification/audit-current/ (FR-006).
+- [x] T011 Update concise current architecture/issues pointers and this handoff; integrate into D:/Harmony and verify installed path without touching verification/audit-current/ (FR-006).
 
 Dependencies: T001→T002→T003; T004/T007 before T005; T005→T006/T008→T009→T010→T011.
 No parallel source editors. T004/T007 are independent but CPU-heavy checks are sequential.
@@ -125,3 +125,40 @@ Benchmark command: `D:/Harmony/.venv/Scripts/python.exe specs/002-dp-history-cor
 Greensleeves remains unresolved in the supplied bounded plan pool. Empty domains and independently reproduced hard-blocked frontiers are not fixed by changing DP recurrence. The new36-note run completes its bounded revision pool rather than expiring the4 s request deadline; neither result proves global infeasibility. No extra musical relaxation is authorized or introduced. No additional incorrect recurrence or cache behavior was demonstrated on these Greensleeves controls.
 
 Reviewer final verdict: **ACCEPT for integration** on the supplied corrected source and final gate evidence, no remaining source blockers. Successful reviewer commands: **0**; own filesystem attempts failed. The Orchestrator ran all listed checks. Rich-Chord figured-bass inconsistency is explicitly retained in KNOWN_ISSUES.md as separate existing behavior.
+
+
+## Installed integration / final handoff
+
+Integration: D:/Harmony main, fast-forward from8007444 to source commit fce9af3
+and evidence-hygiene commit b5d848f; no conflicts, old worktree preserved.
+`git diff 8007444..HEAD --check` passed after stripping trailing whitespace from
+captured failure logs; machine JSON compacted without changing values.
+
+In D:/Harmony, with its own .venv:
+- Spec Kit prerequisites -Json -RequireSpec -RequireTasks -IncludeTasks passed;
+  machine-local feature pointer selects specs/002-dp-history-correctness.
+- `python -m pytest -o addopts= -q tests/test_dp_history.py tests/test_backend_api.py tests/test_service.py`:
+  **28 passed**, one existing warning, 3.43 s (installed-tests.log).
+- The first raw-byte source check stopped before server launch because Git
+  checked out the new test with CRLF. A second check verified the audited source
+  raw hashes in the worktree, then exact byte equality after CRLF-to-LF conversion
+  for every installed source/corpus file. Only tests/test_dp_history.py differed
+  in line endings. Details: installed-hash-check.json. No executable source changed.
+- Real local HTTP: own Python run_app.py --host127.0.0.1 --port<free> --no-browser;
+  GET/api/health returned ok, POST/api/harmonize returned3 candidates, bestcost9.4.
+  Server terminated and waited successfully. installed-http.json / installed-http-server.log.
+
+Changed product files: solver/viterbi.py and solver/search.py only. Added18
+regression/oracle cases in tests/test_dp_history.py; .specify constitution scope,
+ARCHITECTURE/KNOWN_ISSUES pointers, and this feature/evidence. API signatures and
+response shapes, rule predicates, musical severities/penalties, Golden fixtures,
+time thresholds and dependencies remain unchanged. The wrong single-predecessor
+recurrence was removed, not retained as a production fallback.
+
+All11 tasks complete. Foreign verification/audit-current/ remains untouched and
+untracked. Remaining limitations: incomplete grammar/plan pool, candidate-domain
+policy and session/deadline approximations; long Greensleeves unresolved as
+reported, not declared impossible. Two resource-limited independent trees remain
+incomplete. Rich-Chord figured-bass inconsistency is separate; no silent musical
+rule fix. Review is independent source reasoning with zero successful reviewer
+commands due unavailable file runtimes; primary-agent gates are recorded above.
