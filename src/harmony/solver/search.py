@@ -7,7 +7,9 @@ from math import inf
 from sys import getsizeof
 from typing import Any, Callable, Sequence
 
-from src.harmony.core.types import Chord, Voicing
+from src.harmony.core.types import Chord, Voicing, parse_chord_symbol
+from src.harmony.rules.engine import RuleEngine
+from src.harmony.rules.voice_leading import check_melodic_intervals
 from src.harmony.solver.realization import TransitionLayer
 from src.harmony.solver.viterbi import SolverResult, SolverStepDiagnostic, ViterbiSolver, _sorted_rule_histogram
 
@@ -107,6 +109,9 @@ def _advance(
     lattice: list[list[Voicing]],
     t: int,
     evaluate: Callable[[Voicing | None, Voicing, Voicing], tuple[float, list[str]]],
+    *,
+    account_size: bool = True,
+    fixed_edge_cost: bool = False,
 ) -> _Frontier:
     costs: dict[Pair, float] = {}
     parents: dict[Pair, Parent] = {}
@@ -117,11 +122,16 @@ def _advance(
         prev2 = None if older == _START else lattice[t - 2][older]
         prev = lattice[t - 1][i]
         for j, curr in enumerate(lattice[t]):
+            pair = (i, j)
+            # Built-in strict costs depend on prev/curr and fixed plan context;
+            # older history changes admissibility only. Prefixes are sorted by
+            # cost, so the first admissible history already minimizes this pair.
+            if fixed_edge_cost and pair in costs:
+                continue
             local, ids = evaluate(prev2, prev, curr)
             if local == inf:
                 blocked.update(ids)
                 continue
-            pair = (i, j)
             total = prefix + local
             if total < costs.get(pair, inf):
                 costs[pair] = total
@@ -130,8 +140,8 @@ def _advance(
     # Charge shared ancestry on each entry so eviction leaves no unaccounted links.
     trace = _Trace(
         previous.trace, parents,
-        getsizeof(trace) + getsizeof(0) + _payload_size(parents)
-        + (previous.trace.retained_size if previous.trace else 0),
+        (getsizeof(trace) + getsizeof(0) + _payload_size(parents)
+         + (previous.trace.retained_size if previous.trace else 0)) if account_size else 0,
     )
     return _Frontier(costs, trace, len({j for _, j in costs}), blocked if not costs else Counter())
 
@@ -145,11 +155,19 @@ def _search_pairs(
     *,
     snapshots: _PrefixSnapshots | None = None,
     initial_context: tuple = (),
+    evaluation_cache: Callable | None = None,
 ) -> SolverResult:
     # M3 uses one standard engine with fixed range and unison settings during
     # this plan. TransitionLayer also keys the chords, meter and rule flags;
     # all three voicings are needed by the local factors.
-    cached_evaluate = lru_cache(maxsize=8192)(TransitionLayer.evaluate) if snapshots is not None else None
+    # Only the built-in, pure engine can share repeated factors. Injected engines
+    # and scorers may be stateful and must receive every actual evaluation.
+    pure = all(type(layer.engine) is RuleEngine and layer.engine.style_scorer is None
+               and not any(name in vars(layer.engine) for name in (
+                   "validate", "compute_soft_cost", "compute_functional_cost", "compute_initial_cost",
+               )) for layer in layers)
+    cached_evaluate = ((evaluation_cache or lru_cache(maxsize=8192)(TransitionLayer.evaluate))
+                       if pure else None)
     start_key = (initial_context, tuple(lattice[0]), tuple(initial_costs), tuple(map(tuple, initial_ids)))
     frontier = snapshots.get(start_key) if snapshots is not None else None
     if frontier is None:
@@ -172,7 +190,28 @@ def _search_pairs(
         current = snapshots.get(key) if snapshots is not None else None
         if current is None:
             evaluate = layer.evaluate if cached_evaluate is None else partial(cached_evaluate, layer)
-            current = _advance(frontier, lattice, t, evaluate)
+            # Outside passing D43, only melodic checks read prev2 in the built-in
+            # profile. With no history they allow a descending tritone; supplying
+            # history can only add a prohibition (including consecutive leaps).
+            # Factor expensive two-voicing checks once, then call the unchanged
+            # melodic predicate for each older history. Never use this factorization
+            # for relaxed/custom/scorer paths or the context-dependent D43 exception.
+            if (pure and not layer.relax_hard_gates and not layer.relax_soprano_intervals
+                    and parse_chord_symbol(layer.prev_chord).upper() != "D43"):
+                full = evaluate
+
+                def evaluate(prev2, prev, curr, *, layer=layer, full=full):
+                    base, ids = full(None, prev, curr)
+                    if base == inf or prev2 is None:
+                        return base, ids
+                    melodic = check_melodic_intervals(prev, curr, key=layer.key, prev2_voicing=prev2)
+                    hard = [v.rule_id for v in melodic if v.is_hard]
+                    return (inf, hard) if hard else (base, ids)
+
+            current = _advance(
+                frontier, lattice, t, evaluate, account_size=snapshots is not None,
+                fixed_edge_cost=pure and not layer.relax_hard_gates and not layer.relax_soprano_intervals,
+            )
             if snapshots is not None:
                 snapshots.save(key, current)
         frontier = current
@@ -218,6 +257,6 @@ def _finish(
     path.reverse()
     relaxed_ids.extend(initial_ids[first])
     unique_ids = list(dict.fromkeys(relaxed_ids))
-    message = ("Optimal SATB trajectory found with relaxed hard gates." if unique_ids
-               else "Optimal SATB trajectory found successfully.")
+    message = ("Minimum-cost trajectory in generated lattice with relaxed hard gates." if unique_ids
+               else "Minimum-cost trajectory in generated lattice found successfully.")
     return SolverResult(True, path, best_cost, [], message, steps, bool(unique_ids), unique_ids)

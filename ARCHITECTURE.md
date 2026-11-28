@@ -1,3 +1,5 @@
+> DP correction, 2026-11-29: the default fixed-plan solver now keeps the two last voicings; the incorrect single-predecessor recurrence is removed. Existing rule predicates and generated domains are retained. Standard strict factors are reused only with their full context; relaxed/custom engines retain full evaluation. Exactness is limited to a completed search on that generated fixed-plan lattice. Grammar beams, plan/session limits, deadlines and the solver/grader context profiles still limit end-to-end guarantees. Evidence and review: specs/002-dp-history-correctness/tasks.md.
+>
 > Update 2026-11-29: bounded form comparisons retain all original incumbents and their generating analysis. Up to two diagnostic-supported alternatives share the request budget; returned top-three solutions use only the winning form. See docs/development/FORM_BENEFIT_REPORT.md.
 
 # ARCHITECTURE.md — Brigade Harmony Engine
