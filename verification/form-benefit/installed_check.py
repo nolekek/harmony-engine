@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto("http://127.0.0.1:8765")
     page.wait_for_load_state("networkidle")
-    page.get_by_role("button",name=c["meter"],exact=True).click()
+    page.get_by_role("group",name="Размер (метр)",exact=True).get_by_role("button",name=c["meter"],exact=True).click()
     page.get_by_placeholder("Ввод строкой:",exact=False).fill(text)
     with page.expect_response(lambda r:r.url.endswith("/api/parse-text")):
         page.get_by_role("button",name="Распознать",exact=True).click()

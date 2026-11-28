@@ -4,7 +4,7 @@ Date: 2026-11-27. Base: fe0d71b. Scope: `FORM_BENEFIT_TASK.md`, the current inte
 
 ## Final independent source finding
 
-No remaining source blocker identified in the inspected implementation, including the final length-dependent realization-slice amendment. Recommend integration once the Orchestrator's final full-suite, frozen-source counterfactual, lint/build and installed-copy checks pass. This is a source-review recommendation, not a claim that pending verification already passed.
+**Recommendation: ready for integration into D:/Harmony.** No remaining blocker identified in the inspected implementation, including the final length-dependent realization and planning bounds. Final full-suite, focused, frozen-source counterfactual, Ruff and frontend evidence has now been inspected. The Orchestrator must complete the planned installed-copy REST/browser validation after integration; this review does not claim that those subsequent checks have already run.
 
 ## Design and correctness checks
 
@@ -32,3 +32,12 @@ This reduces optional comparative work on longer inputs rather than raising a pe
 The subsequent planning-bound amendment was also inspected: `plans_for_analysis(plan_limit=None)` retains the original request limit by default; only alternative forms pass `max(1, max_plans * min(16, n) // n)`. For positive input lengths this is between one and the original limit. It leaves the 50-plan/13-note case unchanged, and reduces a 60-plan/32-note alternative to a 30-plan generation request before applying its seven-realization slice. The alternative branch requires an actual supported revision, so normal empty input does not reach the division. Explicit chord plans do not enter form comparison. No request schema, musical predicate, incumbent ownership or global budget is changed. Narrowing the alternative grammar pool can change the quality/order of an explored alternative; this is an explicit bounded-search policy, not an equivalence or optimality claim. Profiling and final runtime checks remain the Orchestrator's evidence; this reviewer did not rerun them. `git diff --check` remained clean.
 
 The added closing-anticipation regression preserves a positive explicit-plan solver/grader case. The earlier concern about the Ode guard was checked against the pre-existing lower repeated-tonic `t_cands` filter and is not an outstanding blocker. `git diff --check` produced no errors during this final source inspection. No source/test edits or benchmarks were performed by the reviewer.
+
+## Final gate evidence inspected
+
+- `verification/form-benefit/pytest-final.log`: **952 passed**, one warning, 496.39 seconds. The earlier failing speed run is retained as diagnostic history, not counted as a gate.
+- `final-focused.log`: **40 passed**, one warning, 33.98 seconds.
+- `ruff.log`: **All checks passed**. `frontend-build.log`: production build completed in 1.67 seconds with the existing large-chunk warning. `frontend-lint.log`: oxlint completed without reported errors; successful exit is recorded by the Orchestrator.
+- `comparison.json`: **60 actual searches** inspected. No recorded hard violations in successful output checks. Both orders show Ode-30 at **123.35**. Noel-13 frozen-form/functions-only is **72.4** with boundaries **[3,7,10]**; full comparison is **70.4**, selects revision 1 and boundaries **[3,10]**, in both orders. This is a real selected analysis alternative, not a new label attached to an old incumbent. The native regression also validates all returned candidates with their selected contextual boundaries.
+
+The comparison establishes the requested case-specific benefit and restores the Ode threshold under current rules/settings. It does not establish that every form revision helps, that the chosen parse is a certified textbook analysis, or that the full method universally outperforms a wider blind pool. The final handoff should use the actual installed-before control under the same current deadline, rather than attributing all historical cross-session cost changes to this patch. The reviewer read logs/results and edited this report only; searches, builds and installation were performed by the Orchestrator.

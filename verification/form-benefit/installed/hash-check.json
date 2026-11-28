@@ -1,0 +1,18 @@
+{
+  "source": {
+    "src/harmony/workflow.py": true,
+    "src/harmony/solver/viterbi.py": true,
+    "src/harmony/syntax/grammar.py": true,
+    "frontend/src/App.tsx": true,
+    "tests/test_form_benefit.py": true
+  },
+  "assets": {
+    "favicon.svg": true,
+    "icons.svg": true,
+    "index.html": true,
+    "assets/index-CzjSncOP.css": true,
+    "assets/index-DC_WWc8W.js": true,
+    "assets/osmd-CKJRD5RV.js": true,
+    "assets/ScoreDisplay-DD-Ti5zM.js": true
+  }
+}

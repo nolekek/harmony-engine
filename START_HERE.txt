@@ -26,3 +26,4 @@ src/harmony/workflow.py связывает их и ограничивает во
 Последняя проверка пересмотров и «Оды»: docs/development/FORM_BENEFIT_REPORT.md.
 Проверка четырёх правил учебника: docs/development/TEXTBOOK_FEEDBACK_REPORT.md.
 Примеры до/после в MIDI: verification/fix-feedback/midi.
+Примеры пересмотра разметки в MIDI: verification/form-benefit/midi.

@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "D:\Harmony\verification\form-benefit\installed_check.py", line 40, in <module>
+    page.get_by_role("button",name=c["meter"],exact=True).click()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\sync_api\_generated.py", line 11045, in click
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.click(
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\uv\cache\archive-v0\sgDa5hCPxETIl2me\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role("button", name="3/4", exact=True) resolved to 2 elements:
+    1) <button type="button" aria-pressed="false" title="���������� � ������" class="px-2 py-0.5 rounded text-xs font-mono font-medium border transition-colors cursor-pointer focus-ring bg-surface-panel border-border text-text-secondary hover:text-text-primary hover:border-border-strong">3/4</button> aka get_by_role("button", name="/4", description="���������� � ������")
+    2) <button type="button" aria-pressed="false" class="flex-1 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-ring bg-surface-elevated/80 hover:bg-surface-elevated border-border text-text-secondary">3/4</button> aka get_by_role("group", name="������ (����)").get_by_role("button", name="3/4")
+
+Call log:
+  - waiting for get_by_role("button", name="3/4", exact=True)
+
