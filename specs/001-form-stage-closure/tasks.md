@@ -25,7 +25,7 @@
 ## Завершение
 
 - [x] T009 Провести независимое read-only review .specify/ и specs/001-form-stage-closure/ и доказательств, записать вердикт здесь (FR-003, FR-005).
-- [ ] T010 Обновить handoff здесь и указатель docs/development/FORM_BENEFIT_REPORT.md; интегрировать собственный diff в D:/Harmony, повторить там prerequisites (FR-002, FR-005).
+- [x] T010 Обновить handoff здесь и указатель docs/development/FORM_BENEFIT_REPORT.md; интегрировать собственный diff в D:/Harmony, повторить там prerequisites (FR-002, FR-005).
 
 Зависимости: T001 → T002 → T003 → T004 → T005; затем T006–T008 → T009 → T010.
 Параллельных редакторов нет. T006/T008 логически независимы, но выполняются
@@ -94,3 +94,25 @@ Reviewer: review_stage_closure, без владения реализацией.
 ожидал разрешения и был прерван. Полный штатный scaffolding из 27 файлов
 независимо не проверен. Установку CLI, diff и проверки выполнил Orchestrator.
 T010 остаётся открытой до фактической интеграции и prerequisites в D:/Harmony.
+
+### Итоговый handoff / интеграция
+
+База: f5ae64ed6d2c35f7fbbd86978f3b1d3edf29a584.
+Реализация инфраструктуры: 9613cd6; запись review: 9af6257.
+Оба коммита перенесены в D:/Harmony (main) через git merge --ff-only без конфликтов.
+Там выполнены check-prerequisites.ps1 -Json -RequireSpec -RequireTasks -IncludeTasks
+с относительным SPECIFY_FEATURE_DIRECTORY и повтор без env: успешны;
+FEATURE_DIR=D:/Harmony/specs/001-form-stage-closure. Это проверяет новый machine-local
+pointer и не зависит от пути временного worktree. git diff f5ae64e..HEAD --check чистый.
+Все 10 задач завершены, extension hooks отсутствуют. Чужой untracked
+verification/audit-current/ сохранён, исходный код/публичные контракты/правила/
+пороги/зависимости не менялись. Итоговые файлы: .specify/, эта feature и 10 строк
+указателя в docs/development/FORM_BENEFIT_REPORT.md. Старые worktree сохранены.
+
+Этап полезного пересмотра формы был реализован до этой сессии; эта сессия
+закрыла инфраструктуру Spec Kit и подтвердила его готовность. Нового исправления
+solver не заявляется. Остаются ограничения: эвристическая форма, bounded search,
+нерешённые длинные Greensleeves, отсутствие гарантии точности legacy DP.
+Переход на точный поиск/следующий этап требует отдельной задачи и согласования.
+Review ограничен предоставленными материалами; свежий полный pytest/сборка/HTTP/UI
+не повторялись без изменений кода, использованы проверенные прежние evidence.
