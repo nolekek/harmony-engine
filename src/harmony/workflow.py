@@ -62,41 +62,92 @@ class ThreeModuleWorkflow:
                                          profile=profile, key=key)
         trace.append({"from": "analysis", "to": "functions", "reason": "analysis_ready", "revision": 0})
 
-        def plans_for_analysis():
-            return list(self.planner.iter_plans(analysis.context, key, max_plans=max_plans,
+        def plans_for_analysis(plan_limit=None):
+            return list(self.planner.iter_plans(analysis.context, key, max_plans=plan_limit or max_plans,
                                                chords=chords, allow_secondary_dominants=allow_secondary_dominants))
 
         queue = deque(plans_for_analysis())
+        initial_analysis = analysis
+        analyses_tested = [analysis]
         only_secondary = getattr(self.planner, "only_secondary_plans", False)
         seen = set()
         requests_seen = set()
         hypotheses_seen = {tuple(analysis.summary()["boundaries"])}
         failed = []
         solutions = []
-        pending_analysis = None
+        solution_contexts = {}
+        pending_analyses = {}
+        initial_tail_attempted = False
         evaluated = 0
         # The same solver-call ceiling applies to the feedback and ablation routes.
         evaluation_limit = max(len(queue), max_plans * 3)
         direct_limit = max(len(queue), max_plans * 2)
         patches_added = 0
         patch_limit = max_plans // 2
-        while (queue or pending_analysis) and evaluated < direct_limit and not expired():
+        def retain(items, context):
+            for item in items:
+                solutions.append(item)
+                solution_contexts[id(item)] = context
+
+        def tail_repair():
+            nonlocal evaluated
+            ctx = analysis.context
+            trace.append({"from": "notes", "to": "functions", "reason": "local_function_repair",
+                          "revision": analysis.revision,
+                          "request": self._feedback(failed[0][1], HarmonicPlan(tuple(failed[0][0]), "diagnostic_revision"), analysis).as_dict() if failed else None})
+            stats = {}
+            repaired = self.owner._replan(melody=ctx.melody, key=key, failed_plans=failed,
+                allow_extended_ranges=ctx.effective_extended_ranges, durations_list=ctx.durations,
+                time_signature=str(TimeSignature.parse(time_signature)), metric_info=ctx.metric_info,
+                timeout_sec=min(2.0, max(0.0, deadline - time.perf_counter())) if deadline is not None else 2.0,
+                allow_adjacent_unisons=allow_adjacent_unisons, relax_hard_gates=relax_hard_gates,
+                auto_extended_ranges=ctx.auto_extended_ranges, max_attempts=evaluation_limit - evaluated,
+                attempt_stats=stats)
+            evaluated += stats.get("solver_calls", 0)
+            if repaired:
+                retain(repaired.solutions, analysis)
+
+        def can_tail():
+            return (allow_replanning and allow_secondary_dominants and not chords
+                    and not expired() and evaluated < evaluation_limit)
+
+        while (queue or pending_analyses) and evaluated < direct_limit and not expired():
             if not queue:
-                if solutions or analysis.revision >= 2 or pending_analysis is None:
+                # Complete the original function-repair route before comparing
+                # form, so a replacement cannot discard its valid incumbent.
+                if (analysis is initial_analysis and not initial_tail_attempted and not solutions
+                        and can_tail() and not any(key[1] == "split_phrase" for key in pending_analyses)):
+                    initial_tail_attempted = True
+                    tail_repair()
+                if len(hypotheses_seen) >= 3 or not pending_analyses or evaluated >= direct_limit or expired():
                     break
-                updated = self.analyzer.revise(analysis, pending_analysis)
-                pending_analysis = None
-                if updated is None or tuple(updated.summary()["boundaries"]) in hypotheses_seen:
+                updated = None
+                for target, (support, request) in sorted(pending_analyses.items(),
+                        key=lambda item: (-item[1][0], item[0])):
+                    pending_analyses.pop(target)
+                    candidate = self.analyzer.revise(initial_analysis, request)
+                    if candidate is not None and tuple(candidate.summary()["boundaries"]) not in hypotheses_seen:
+                        updated = candidate
+                        break
+                if updated is None:
                     break
                 trace.append({"from": "functions", "to": "analysis", "reason": "diagnostic_form_revision",
-                              "request": updated.changes[-1]})
+                              "request": updated.changes[-1], "incumbent_cost": min((s.cost for s in solutions), default=None)})
                 analysis = updated
+                analyses_tested.append(analysis)
                 hypotheses_seen.add(tuple(analysis.summary()["boundaries"]))
                 failed = []
-                queue = deque(plans_for_analysis())
-                trace.append({"from": "analysis", "to": "functions", "reason": "analysis_ready", "revision": analysis.revision})
+                # Bound both planning and realization for long alternatives;
+                # the original analysis always receives the full search pool.
+                # Longer realizations cost more; reduce the alternative slice
+                # by length without spending the original incumbent's budget.
+                form_slice = max(1, max_plans // max(3, len(analysis.context.melody) // 4))
+                form_beam = max(1, max_plans * min(16, len(analysis.context.melody)) // len(analysis.context.melody))
+                queue = deque(plans_for_analysis(form_beam)[:form_slice])
+                trace.append({"from": "analysis", "to": "functions", "reason": "analysis_ready",
+                              "revision": analysis.revision, "boundaries": analysis.summary()["boundaries"]})
                 if not queue:
-                    break
+                    continue
             plan = queue.popleft()
             ctx = analysis.context
             signature = (tuple(analysis.summary()["boundaries"]), tuple(c.function for c in plan.chords))
@@ -118,6 +169,7 @@ class ThreeModuleWorkflow:
                     ascii_score=format_ascii_score(result.voicings, list(plan.chords), key=f"{key.tonic} {key.mode}"),
                     durations=ctx.durations, time_signature=str(TimeSignature.parse(time_signature)), metric_info=ctx.metric_info,
                     had_relaxed_violations=result.had_relaxed_violations, relaxed_rule_ids=list(result.relaxed_rule_ids)))
+                solution_contexts[id(solutions[-1])] = analysis
                 continue
             if not result.diagnostics and result.message.startswith("Early stopping:"):
                 trace.append({"from": "notes", "to": "functions", "reason": "plan_search_converged"})
@@ -129,7 +181,8 @@ class ThreeModuleWorkflow:
             if not allow_replanning or chords or request.action == "input_constraint" or expired():
                 continue
             request_key = (signature, request.step, request.rule_ids)
-            if plan.provenance != "diagnostic_revision" and request_key not in requests_seen and patches_added < patch_limit:
+            if (analysis is initial_analysis and plan.provenance != "diagnostic_revision"
+                    and request_key not in requests_seen and patches_added < patch_limit):
                 requests_seen.add(request_key)
                 alternatives = list(self.planner.revise(analysis, key, request,
                                     allow_secondary_dominants=allow_secondary_dominants, limit=min(4, patch_limit - patches_added)))
@@ -138,35 +191,43 @@ class ThreeModuleWorkflow:
                                   "request": request.as_dict(), "alternatives": len(alternatives)})
                     patches_added += len(alternatives)
                     queue.extend(alternatives)
+            if analysis is not initial_analysis:
+                continue
+            form_request = None
             if request.action == "split_phrase":
-                pending_analysis = request
+                form_request = request
             else:
-                # Only a nearby uncertain phrase boundary may be reconsidered.
                 nearby = [p.start for p in analysis.phrases if p.start and abs(p.start - request.step) <= 1
                           and p.start not in analysis.locked]
                 if nearby:
-                    target = min(nearby, key=lambda i: abs(i - request.step))
-                    pending_analysis = RevisionRequest(target, request.rule_ids, "merge_phrase",
+                    target = min(nearby, key=lambda i: (abs(i - request.step), i))
+                    form_request = RevisionRequest(target, request.rule_ids, "merge_phrase",
                         f"Конфликт около ноты №{request.step + 1}: проверить соседнюю предполагаемую границу №{target + 1}.",
                         request.failed_chords, "functions")
+            if form_request:
+                target = (form_request.step, form_request.action)
+                support, first_request = pending_analyses.get(target, (0, form_request))
+                pending_analyses[target] = (support + 1, first_request)
 
-        # Retain bounded tail repair when direct local alternatives were insufficient.
-        if (not solutions and allow_replanning and allow_secondary_dominants and not chords
-                and not expired() and evaluated < evaluation_limit):
-            ctx = analysis.context
-            trace.append({"from": "notes", "to": "functions", "reason": "local_function_repair",
-                          "request": self._feedback(failed[0][1], HarmonicPlan(tuple(failed[0][0]), "diagnostic_revision"), analysis).as_dict() if failed else None})
-            tail_stats = {}
-            repaired = self.owner._replan(melody=ctx.melody, key=key, failed_plans=failed,
-                allow_extended_ranges=ctx.effective_extended_ranges, durations_list=ctx.durations,
-                time_signature=str(TimeSignature.parse(time_signature)), metric_info=ctx.metric_info,
-                timeout_sec=min(2.0, max(0.0, deadline - time.perf_counter())) if deadline is not None else 2.0,
-                allow_adjacent_unisons=allow_adjacent_unisons, relax_hard_gates=relax_hard_gates,
-                auto_extended_ranges=ctx.auto_extended_ranges, max_attempts=evaluation_limit - evaluated,
-                attempt_stats=tail_stats)
-            evaluated += tail_stats.get("solver_calls", 0)
-            if repaired:
-                solutions = repaired.solutions
+        if not solutions and can_tail() and not (analysis is initial_analysis and initial_tail_attempted):
+            tail_repair()
+        if solutions:
+            # All returned candidates share the winning form. Never describe
+            # a retained solution using the last, possibly worse hypothesis.
+            winner = min(solutions, key=lambda s: s.cost)
+            analysis = solution_contexts[id(winner)]
+            chosen = tuple(analysis.summary()["boundaries"])
+            initial_cost = min((s.cost for s in solutions if solution_contexts[id(s)] is initial_analysis), default=None)
+            for context in analyses_tested:
+                if context is initial_analysis:
+                    continue
+                cost = min((s.cost for s in solutions if solution_contexts[id(s)] is context), default=None)
+                trace.append({"from": "analysis", "to": "coordinator",
+                              "reason": "form_revision_selected" if context is analysis else "form_revision_rejected",
+                              "boundaries": context.summary()["boundaries"], "cost": cost,
+                              "initial_cost": initial_cost, "request": context.changes[-1]})
+            solutions = [s for s in solutions if tuple(solution_contexts[id(s)].summary()["boundaries"]) == chosen]
+
         solutions.sort(key=lambda s: s.cost)
         # Keep distinct function/voice solutions rather than duplicate repaired plans.
         unique = []

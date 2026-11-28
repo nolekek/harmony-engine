@@ -1,0 +1,31 @@
+✓ Lockfile passes supply-chain policies (verified 18d ago)
+Lockfile is up to date, resolution step is skipped
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\Admin\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Update available! 12.16.1 → 12.23.0.
+Changelog: https://pnpm.io/v/12.23.0
+To update, run: pnpm self-update
+Progress: resolved 63, reused 63, downloaded 0, added 63
+Packages: +63
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 63, reused 63, downloaded 0, added 63, done
+
+dependencies:
++ lucide-react 1.70.0
++ opensheetmusicdisplay 2.3.0
++ react 19.3.1
++ react-dom 19.3.1
+
+devDependencies:
++ @tailwindcss/vite 4.3.5
++ @types/node 24.19.2
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ @vitejs/plugin-react 6.2.1
++ oxlint 1.92.0
++ tailwindcss 4.3.5
++ typescript 7.0.2
++ vite 8.3.6
+
+Done in 5.4s using pnpm v12.16.1

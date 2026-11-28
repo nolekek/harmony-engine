@@ -302,3 +302,12 @@ The user explicitly requested completion of melody/form analysis, functional pla
 - документы становятся навигируемыми;
 - Repomix body `PROJECT_MAP.md` остаётся историческим snapshot;
 - дальнейшие изменения кода требуют docs sync.
+
+
+## D-018. Compare bounded form hypotheses without losing incumbents
+
+Date: 2026-11-29. User-approved follow-up; YELLOW internal implementation, within the existing three-module architecture.
+
+Retain original solutions with their generating analysis. Compare up to two independently supported phrase-boundary alternatives, preserving explicit locks and request-wide limits. Accept only a better found solution; ties retain the incumbent. Return candidates from the winning context. Early-stop sessions include effective form and metric context. Apply the existing repeated-closing-tonic candidate policy consistently to the weak-held extension; the musical validator continues to permit legal anticipations. No normative predicate, threshold, request contract or architecture change.
+
+Alternatives: replacing the original context lost successful repairs; increasing a blind pool alone cannot demonstrate form feedback. Evidence and limitations: docs/development/FORM_BENEFIT_REPORT.md; independent source review: FORM_BENEFIT_REVIEW.md.

@@ -1,3 +1,5 @@
+> Update 2026-11-29: the Ode30 bounded-search regression and discarded form incumbent are addressed in FORM_BENEFIT_REPORT.md. Form analysis remains a heuristic; a lower solver cost is not independent certification of musical form. Longer Greensleeves failures remain in the corpus controls.
+
 # KNOWN_ISSUES.md — Brigade Harmony Engine
 
 > Update2026-11-27: four contextual textbook fixes and directed feedback are documented in docs/development/TEXTBOOK_FEEDBACK_REPORT.md. Older HEAD/test counts below are historical. Anticipation part of KI-005 is fixed with next-chord context; remaining NCT/form/search limitations are still open. New corpus evidence shows two functional-feedback gains, no demonstrated form-revision quality gain, and an Ode30 limited-search cost regression; do not interpret this partial audit as full textbook certification.

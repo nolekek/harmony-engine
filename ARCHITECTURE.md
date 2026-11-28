@@ -1,3 +1,5 @@
+> Update 2026-11-29: bounded form comparisons retain all original incumbents and their generating analysis. Up to two diagnostic-supported alternatives share the request budget; returned top-three solutions use only the winning form. See docs/development/FORM_BENEFIT_REPORT.md.
+
 # ARCHITECTURE.md — Brigade Harmony Engine
 
 > Update 2026-11-27: approved textbook context now travels through functional grammar, candidate generation, solver and grader. Form analysis records metric/melodic evidence and section hypotheses. Structured revision requests identify the failed event and blocking rules; original plans run before bounded local patches and supported form revision. See docs/development/TEXTBOOK_FEEDBACK_TASK.md and TEXTBOOK_FEEDBACK_REPORT.md.

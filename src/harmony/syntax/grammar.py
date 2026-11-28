@@ -588,7 +588,11 @@ class HarmonicGrammar:
             for score, path in beams:
                 local_cands = cands
                 held_ahead = i + 1 < n and notes[i + 1].pitch == notes[i].pitch
-                if path and ((notes[i].pitch % 12) not in scale_pcs or held_ahead) and not is_downbeat:
+                # Keep the existing closing repeated-tonic preference. Anticipation
+                # candidates must not bypass the penultimate cadence filter.
+                closes_on_repeated_tonic = i == n - 2 and held_ahead and notes[i].pitch % 12 in tonic_tones
+                if (path and ((notes[i].pitch % 12) not in scale_pcs or held_ahead)
+                        and not is_downbeat and not closes_on_repeated_tonic):
                     prev_fn_nct = path[-1]
                     if prev_fn_nct not in cands:
                         local_cands = cands + [prev_fn_nct]

@@ -1,5 +1,7 @@
 # Module Contracts
 
+> Implementation update, 2026-11-29: the coordinator retains each solution with its generating analysis, compares at most two diagnostic-supported alternatives and returns candidates from the winning form. Worse alternatives do not discard incumbents; ties retain the earlier context. Extra planning/realization on long alternatives is bounded separately within the unchanged overall request ceilings. See `docs/development/FORM_BENEFIT_REPORT.md`.
+
 > Current implementation update, 2026-11-27: `RevisionRequest` carries step, rule IDs, requested action, explanation and failed chord plan. `AnalysisContext` carries phrase spans, cadence windows, section spans and relative metric rank. Explicit decisions stay locked. Missing initial plans alone do not justify inventing a boundary revision. See `docs/development/TEXTBOOK_FEEDBACK_TASK.md`.
 
 

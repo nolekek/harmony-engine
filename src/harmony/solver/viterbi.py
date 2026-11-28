@@ -163,6 +163,7 @@ class ViterbiSolver:
         session_key = (
             n,
             tuple(melody_pitches),
+            tuple(downbeats), tuple(phrase_boundaries), tuple(strengths),
             parsed_key.tonic,
             parsed_key.mode,
             bool(allow_extended_ranges),
