@@ -28,10 +28,10 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021B9D7D6520>
             def __init__(self, value):
                 super().__init__()
                 self.value = value
-    
+
             def validate(self, **kwargs):
                 return ValidationResult(True, [], self.value)
-    
+
         monkeypatch.setattr(viterbi, "generate_candidate_voicings", lambda **_: [Voicing(64, 60, 55, 48)])
         clear_solver_cache()
         assert ViterbiSolver(InitialCost(1)).solve([64], [Chord("T")]).total_cost == 1

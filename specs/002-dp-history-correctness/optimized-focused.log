@@ -8,11 +8,11 @@ ______________________ test_16_note_scale_harmonization _______________________
         harmonizer = Harmonizer()
         # Warm-up run
         harmonizer.harmonize([60, 62, 64, 60], key="C Major")
-    
+
         t_start = time.perf_counter()
         res = harmonizer.harmonize(mel, key="C Major")
         elapsed_ms = (time.perf_counter() - t_start) * 1000.0
-    
+
         assert res.is_success is True, f"Harmonization failed: {res.message}"
         assert len(res.solutions) > 0, "No solutions returned"
         assert res.best_solution is not None
