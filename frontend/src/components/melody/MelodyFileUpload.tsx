@@ -38,10 +38,8 @@ export const MelodyFileUpload: React.FC<MelodyFileUploadProps> = ({
       // accept both shapes (array or {melody: [...]}) defensively.
       const notes = Array.isArray(data) ? data : data?.melody;
       if (resp.ok && Array.isArray(notes) && notes.length > 0) {
-        const loadedTs =
-          !Array.isArray(data) && typeof data?.time_signature === "string"
-            ? data.time_signature
-            : timeSignature;
+        const parsedMeter = Array.isArray(data) ? notes[0]?.time_signature : data?.time_signature;
+        const loadedTs = typeof parsedMeter === "string" ? parsedMeter : timeSignature;
         onMelodyLoaded(notes, loadedTs, !Array.isArray(data) ? data?.key : undefined);
         setStatusMessage(`Загружено нот: ${notes.length}`);
         setTextInput("");
@@ -97,30 +95,6 @@ export const MelodyFileUpload: React.FC<MelodyFileUploadProps> = ({
 
   return (
     <div className="space-y-3 pt-2">
-      {/* Text string input */}
-      <div className="flex gap-2 items-start">
-        <input
-          type="text"
-          value={textInput}
-          onChange={(e) => setTextInput(e.target.value)}
-          placeholder="Ввод строкой: C4:half, D4:quarter, E4:dotted_half или 64, 65, 67, 60..."
-          aria-label="Ввод нот строкой"
-          className="flex-1 bg-surface-panel border border-border rounded-lg px-3 py-1.5 text-xs text-text-primary placeholder:text-text-muted focus-ring transition-colors hover:border-border-strong"
-          onKeyDown={(e) => {
-            if (e.key === "Enter") handleParseText();
-          }}
-        />
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={handleParseText}
-          disabled={isParsingText || !textInput.trim()}
-          icon={<FileCode className="w-3.5 h-3.5" />}
-        >
-          {isParsingText ? "..." : "Распознать"}
-        </Button>
-      </div>
-
       {/* File Upload / Dropzone */}
       <div className="flex items-center gap-3">
         <input
@@ -137,14 +111,40 @@ export const MelodyFileUpload: React.FC<MelodyFileUploadProps> = ({
         <Button
           variant="outline"
           size="sm"
-          className="w-full border-dashed"
+          className="w-full"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploadingFile}
           icon={<Upload className="w-3.5 h-3.5" />}
         >
-          {isUploadingFile ? "Загрузка партитуры..." : "Импорт файла (.musicxml / .mid)"}
+          {isUploadingFile ? "Читаю файл…" : "Открыть MusicXML или MIDI"}
         </Button>
       </div>
+
+      <details className="text-xs text-text-secondary">
+        <summary className="focus-ring w-fit cursor-pointer rounded">Ввести ноты текстом</summary>
+        <div className="mt-2 flex flex-wrap items-start gap-2">
+          <input
+            type="text"
+            value={textInput}
+            onChange={(e) => setTextInput(e.target.value)}
+            placeholder="C4:quarter D4:quarter. E4:eighth"
+            aria-label="Ввод нот строкой"
+            className="min-w-[9rem] flex-1 bg-surface-panel border border-border rounded-lg px-3 py-1.5 text-xs text-text-primary placeholder:text-text-muted focus-ring transition-colors hover:border-border-strong"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleParseText();
+            }}
+          />
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleParseText}
+            disabled={isParsingText || !textInput.trim()}
+            icon={<FileCode className="w-3.5 h-3.5" />}
+          >
+            {isParsingText ? "Читаю…" : "Добавить"}
+          </Button>
+        </div>
+      </details>
 
       {statusMessage && (
         <div

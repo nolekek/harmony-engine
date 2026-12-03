@@ -46,7 +46,7 @@ def allows_leading_tone_candidate(function: str, pitch: int, tonic_pc: int) -> b
 
 def is_secondary_dominant(symbol: str) -> bool:
     normalized = symbol.upper().replace("/", "")
-    return normalized.startswith("DD") or normalized in {"DIV", "D7IV"}
+    return normalized.startswith("DD") or normalized in {"DIV", "D7IV", "DIII", "DVI", "D7VI", "DII", "D7II"}
 NEAPOLITAN_GROUP = {"N", "N6"}
 CHROMATIC_SUBMEDIANT_GROUP = {"bVI", "bVI6"}
 
@@ -244,6 +244,14 @@ class HarmonicGrammar:
                 and pc == (tonic_pc + 4) % 12 and next_pitch == pitch + 1):
             compatible.append(_SUBDOMINANT_DOMINANT)
 
+        # Raised II/raised V stepping to the mediant/submediant give a
+        # local leading-tone cue in major; not a blanket chromatic candidate.
+        if (not is_minor and not is_final_cadence and not is_penultimate
+                and next_pitch == pitch + 1):
+            applied = {(tonic_pc + 3) % 12: "D/III", (tonic_pc + 8) % 12: "D/VI"}.get(pc)
+            if applied is not None:
+                compatible.insert(0, applied)
+
         return compatible
 
     def is_valid_syntax_transition(
@@ -255,6 +263,8 @@ class HarmonicGrammar:
         metric_strength: float | None = None,
         next_metric_strength: float | None = None,
         next_chord: str | None = None,
+        *,
+        rearticulation: bool = False,
     ) -> bool:
         return self._cached_is_valid_syntax_transition(
             prev_fn=prev_fn,
@@ -264,6 +274,7 @@ class HarmonicGrammar:
             metric_strength=metric_strength,
             next_metric_strength=next_metric_strength,
             next_chord=next_chord,
+            rearticulation=rearticulation,
         )
 
     @staticmethod
@@ -276,6 +287,8 @@ class HarmonicGrammar:
         metric_strength: float | None = None,
         next_metric_strength: float | None = None,
         next_chord: str | None = None,
+        *,
+        rearticulation: bool = False,
     ) -> bool:
         """
         Validates syntactic progression rules using unified RuleEngine check_syntax_rules:
@@ -298,6 +311,7 @@ class HarmonicGrammar:
             metric_strength=metric_strength,
             next_metric_strength=next_metric_strength,
             next_chord=next_chord,
+            rearticulation=rearticulation,
         )
         if any(v.is_hard for v in syntax_violations):
             return False
@@ -334,10 +348,6 @@ class HarmonicGrammar:
         if prev_upper in ("III", "III6"):
             if curr_upper == "K64" or curr_upper in SECONDARY_DOMINANT_GROUP or curr_upper in ("VII", "VII6", "VII7"):
                 return False
-
-        # Consecutive mediant chords (III6 -> III6, etc.) strictly forbidden
-        if prev_upper in ("III", "III6") and curr_upper in ("III", "III6"):
-            return False
 
         # Root-position diminished VII triad (VII, VII53) is strictly forbidden in classical harmony
         if curr_upper in ("VII", "VII53"):
@@ -485,7 +495,10 @@ class HarmonicGrammar:
     def _is_generated_transition(self, previous: str, current: str, downbeat: bool, **context: Any) -> bool:
         # The inferred applied dominant is generated for a specific local target.
         # Keep validation of explicitly supplied progressions unchanged.
-        if previous == _SUBDOMINANT_DOMINANT and current.upper() not in {"S", "S6"}:
+        target = {
+            _SUBDOMINANT_DOMINANT: {"S", "S6"}, "D/III": {"III", "III6"}, "D/VI": {"VI"},
+        }.get(previous)
+        if target is not None and current.upper() not in target:
             return False
         return self.is_valid_syntax_transition(previous, current, downbeat, **context)
 
@@ -493,7 +506,8 @@ class HarmonicGrammar:
     def _metric_context(notes: list[MelodyNote], index: int, next_chord: str | None = "D") -> dict[str, Any]:
         return {"metric_strength": notes[index].metric_strength,
                 "next_metric_strength": notes[index + 1].metric_strength if index + 1 < len(notes) else None,
-                "next_chord": next_chord}
+                "next_chord": next_chord,
+                "rearticulation": index > 0 and notes[index - 1].pitch == notes[index].pitch}
 
     @staticmethod
     def _k64_metric_allowed(notes: list[MelodyNote], index: int) -> bool:

@@ -70,9 +70,9 @@ export const Tabs: React.FC<TabsProps> = ({
             }}
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all focus-ring cursor-pointer ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-ring cursor-pointer ${
               isActive
-                ? item.activeClass ?? "bg-brand text-white shadow-md shadow-brand/20"
+                ? item.activeClass ?? "bg-brand text-white"
                 : "text-text-muted hover:text-text-primary"
             }`}
           >

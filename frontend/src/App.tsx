@@ -9,7 +9,7 @@ import type { GraderReportData, GraderMeta } from "./components/GraderPanel";
 import { ExportBar } from "./components/ExportBar";
 import { useHarmonizer } from "./hooks/useHarmonizer";
 import type { TabScoreState } from "./types/harmony";
-import type { MelodyNote } from "./utils/durationUtils";
+import { recalculateDownbeats, type MelodyNote } from "./utils/durationUtils";
 import type { SATBVoicing } from "./audio/synth";
 
 const ScoreDisplay = lazy(() =>
@@ -39,7 +39,7 @@ const INITIAL_GRADER_STATE: TabScoreState = {
   voicings: [],
   chords: [],
   asciiScore: "",
-  title: "Консерваторский инспектор",
+  title: "Проверка голосоведения",
   problemMeasures: [],
   durations: [],
   key: { tonic: "C", mode: "Major" },
@@ -86,30 +86,37 @@ export function App() {
 
   const [graderScore, setGraderScore] = useState<TabScoreState>(INITIAL_GRADER_STATE);
 
-  // Clearing the melody must also clear the stale score/candidates in the right panel.
   const handleMelodyChange = (next: MelodyNote[]) => {
+    clearHarmonizationResult();
     setMelody(next);
-    if (next.length === 0) {
-      clearHarmonizationResult();
-    }
+  };
+
+  const handleMelodyImport = (notes: MelodyNote[], meter?: string, key?: { tonic: string; mode: string }) => {
+    const nextMeter = meter || timeSignature;
+    if (nextMeter !== timeSignature) setTimeSignature(nextMeter);
+    if (key?.tonic && key.mode) setSelectedKey({ tonic: key.tonic, mode: key.mode });
+    const computed = recalculateDownbeats(notes, nextMeter);
+    handleMelodyChange(computed.map((note, index) => ({
+      ...note,
+      is_downbeat: typeof notes[index].is_downbeat === "boolean"
+        ? notes[index].is_downbeat : note.is_downbeat,
+    })));
   };
 
   const initialHarmonizeRef = useRef(false);
   useEffect(() => {
-    if (!initialHarmonizeRef.current) {
+    if (initialHarmonizeRef.current) return;
+    // Run after the development-mode effect setup/cleanup replay.
+    const timer = window.setTimeout(() => {
       initialHarmonizeRef.current = true;
-      handleHarmonize();
-    }
-    // Capture the ref value in the effect body (react-hooks/exhaustive-deps):
-    // handleHarmonize sets abortControllerRef.current synchronously before its
-    // first await, so this snapshot is the in-flight request to abort on cleanup.
-    const controller = abortControllerRef.current;
-    return () => {
-      if (controller) {
-        controller.abort();
-      }
-    };
-  }, [handleHarmonize, abortControllerRef]);
+      void handleHarmonize();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [handleHarmonize]);
+
+  useEffect(() => () => {
+    abortControllerRef.current?.abort();
+  }, [abortControllerRef]);
 
   const handleGradeComplete = (
     report: GraderReportData,
@@ -124,7 +131,7 @@ export function App() {
       chords: meta?.chords ?? prev.chords,
       asciiScore: meta?.asciiScore ?? prev.asciiScore,
       problemMeasures: report.problem_measures,
-      title: `Инспектор: ${report.grade}`,
+      title: `Оценка: ${report.grade}`,
       key: meta?.key ?? selectedKey,
       timeSignature: meta?.timeSignature ?? timeSignature,
       durations: meta?.durations ?? voicings.map((v) => v.duration || "half"),
@@ -143,17 +150,17 @@ export function App() {
     <div className="min-h-screen bg-surface-subtle text-text-primary flex flex-col font-sans transition-colors">
       <Header activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-6 space-y-4">
+      <main className="flex-1 w-full max-w-[1480px] mx-auto px-4 py-5 lg:px-7 lg:py-6 space-y-4">
         {errorMessage && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-500/50 bg-rose-950/40 p-4 text-rose-200 shadow-lg backdrop-blur"
+            className="rounded-xl border border-rose-600/30 bg-rose-500/10 p-4 text-rose-900 dark:text-rose-100"
           >
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-rose-300">Ошибка гармонизации</h3>
+                  <h3 className="text-sm font-semibold text-rose-800 dark:text-rose-200">Гармонизация не получилась</h3>
                   <button
                     type="button"
                     onClick={() => {
@@ -165,13 +172,13 @@ export function App() {
                     ✕ Закрыть
                   </button>
                 </div>
-                <p className="mt-1 text-sm text-rose-200 break-words">{errorMessage}</p>
+                <p className="mt-1 text-sm break-words">{errorMessage}</p>
                 {errorDiagnostics.length > 0 && (
                   <div className="mt-3 border-t border-rose-900/60 pt-2.5">
                     <span className="text-xs font-semibold uppercase tracking-wider text-rose-400">
                       Диагностика голосоведения:
                     </span>
-                    <ul className="mt-1.5 space-y-1 list-disc list-inside text-xs text-rose-300/90 font-mono">
+                    <ul className="mt-1.5 space-y-1 list-disc list-inside text-xs text-rose-800 dark:text-rose-200 font-mono">
                       {errorDiagnostics.map((diag, idx) => (
                         <li key={idx}>{diag}</li>
                       ))}
@@ -188,13 +195,13 @@ export function App() {
             id="panel-harmonizer"
             role="tabpanel"
             aria-labelledby="tab-harmonizer"
-            className="flex flex-col lg:flex-row gap-6 items-start"
+            className="grid grid-cols-1 gap-5 items-start lg:grid-cols-[minmax(340px,400px)_minmax(0,1fr)]"
           >
-            <div className="w-full lg:w-[420px] shrink-0 space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+            <div className="min-w-0 space-y-4">
               <MelodyInput
                 melody={melody}
                 onChange={handleMelodyChange}
-                onAutoDetectKey={handleAutoDetectKey}
+                onImport={handleMelodyImport}
                 timeSignature={timeSignature}
               />
               <ControlPanel
@@ -222,9 +229,36 @@ export function App() {
               />
             </div>
 
-            <div className="flex-1 min-w-0 space-y-5">
-              {moduleReport && <section className="rounded-xl border border-border bg-surface-elevated p-5 text-sm space-y-3">
-                <h2 className="font-semibold">Мелодия → функции → ноты</h2>
+            <div className="min-w-0 space-y-4">
+              <Suspense fallback={ScoreFallback}>
+                <ScoreDisplay
+                  musicxml={harmonizerScore.musicxml}
+                  currentChordIndex={harmonizerScore.currentPlaybackIndex}
+                  problemMeasures={harmonizerScore.problemMeasures}
+                  title={harmonizerScore.musicxml ? harmonizerScore.title : undefined}
+                />
+              </Suspense>
+
+              <AudioControls
+                voicings={harmonizerScore.voicings}
+                durations={harmonizerScore.durations}
+                currentChordIndex={harmonizerScore.currentPlaybackIndex}
+                onStepChange={(idx) =>
+                  setHarmonizerScore((prev) => ({ ...prev, currentPlaybackIndex: idx }))
+                }
+              />
+
+              <ExportBar
+                voicings={harmonizerScore.voicings}
+                chords={harmonizerScore.chords}
+                keyObj={harmonizerScore.key}
+                timeSignature={harmonizerScore.timeSignature}
+                asciiScore={harmonizerScore.asciiScore}
+                durations={harmonizerScore.durations}
+              />
+              {moduleReport && <details className="rounded-xl border border-border bg-surface-panel px-4 py-3 text-sm">
+                <summary className="focus-ring cursor-pointer rounded font-medium">Анализ и ход поиска</summary>
+                <div className="pt-3 space-y-3 text-text-secondary">
                 <p>Предполагаемые фразы (номера нот): {moduleReport.analysis?.phrases?.map((p) => `${p.start + 1}–${p.end}${p.reason === "explicit" ? " (задано вами)" : " (предположение)"}`).join("; ") || "не определены"}.</p>
                 {moduleReport.analysis?.sections && moduleReport.analysis.sections.length > 0 && <div>
                   <h3 className="font-medium">Крупные разделы мелодии</h3>
@@ -289,32 +323,7 @@ export function App() {
                     </li>;
                   })}</ol>
                 </details>
-              </section>}
-              <Suspense fallback={ScoreFallback}>
-                <ScoreDisplay
-                  musicxml={harmonizerScore.musicxml}
-                  currentChordIndex={harmonizerScore.currentPlaybackIndex}
-                  problemMeasures={harmonizerScore.problemMeasures}
-                  title={harmonizerScore.title}
-                />
-              </Suspense>
-
-              <AudioControls
-                voicings={harmonizerScore.voicings}
-                currentChordIndex={harmonizerScore.currentPlaybackIndex}
-                onStepChange={(idx) =>
-                  setHarmonizerScore((prev) => ({ ...prev, currentPlaybackIndex: idx }))
-                }
-              />
-
-              <ExportBar
-                voicings={harmonizerScore.voicings}
-                chords={harmonizerScore.chords}
-                keyObj={harmonizerScore.key}
-                timeSignature={harmonizerScore.timeSignature}
-                asciiScore={harmonizerScore.asciiScore}
-                durations={harmonizerScore.durations}
-              />
+              </div></details>}
             </div>
           </div>
         ) : (
@@ -340,12 +349,13 @@ export function App() {
                   musicxml={graderScore.musicxml}
                   currentChordIndex={graderScore.currentPlaybackIndex}
                   problemMeasures={graderScore.problemMeasures}
-                  title={graderScore.title}
+                  title={graderScore.musicxml ? graderScore.title : undefined}
                 />
               </Suspense>
 
               <AudioControls
                 voicings={graderScore.voicings}
+                durations={graderScore.durations}
                 currentChordIndex={graderScore.currentPlaybackIndex}
                 onStepChange={(idx) =>
                   setGraderScore((prev) => ({ ...prev, currentPlaybackIndex: idx }))
@@ -366,7 +376,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-border bg-surface py-4 px-6 text-center text-xs text-text-muted">
-        Бригадный Гармонизатор · Строгое соблюдение канонов гармонии (И. Дубовский, С. Евсеев, И. В. Способин, В. Соколов) · Viterbi Algorithm &amp; Pure Python
+        Четырёхголосие · SATB
       </footer>
     </div>
   );

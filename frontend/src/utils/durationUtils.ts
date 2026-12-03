@@ -7,23 +7,26 @@ export interface MelodyNote {
   name: string;
   duration: string; // "whole" | "dotted_half" | "half" | "dotted_quarter" | "quarter" | "dotted_eighth" | "eighth"
   is_downbeat: boolean;
+  manualDownbeat?: boolean;
 }
 
 export interface DurationOption {
   id: string;
   label: string;
   hint: string;
+  shortName: string;
   beats: number;
 }
 
 export const DURATIONS: DurationOption[] = [
-  { id: "whole", label: "1", hint: "Целая", beats: 4 },
-  { id: "dotted_half", label: "3/4", hint: "Половинная с точкой", beats: 3 },
-  { id: "half", label: "1/2", hint: "Половинная", beats: 2 },
-  { id: "dotted_quarter", label: "3/8", hint: "Четверть с точкой", beats: 1.5 },
-  { id: "quarter", label: "1/4", hint: "Четверть", beats: 1 },
-  { id: "dotted_eighth", label: "3/16", hint: "Восьмая с точкой", beats: 0.75 },
-  { id: "eighth", label: "1/8", hint: "Восьмая", beats: 0.5 },
+  { id: "whole", label: "1", hint: "Целая", shortName: "Целая", beats: 4 },
+  { id: "dotted_half", label: "3/4", hint: "Половинная с точкой", shortName: "Полов. с точкой", beats: 3 },
+  { id: "half", label: "1/2", hint: "Половинная", shortName: "Половинная", beats: 2 },
+  { id: "dotted_quarter", label: "3/8", hint: "Четверть с точкой", shortName: "Четв. с точкой", beats: 1.5 },
+  { id: "quarter", label: "1/4", hint: "Четверть", shortName: "Четверть", beats: 1 },
+  { id: "dotted_eighth", label: "3/16", hint: "Восьмая с точкой", shortName: "Восьм. с точкой", beats: 0.75 },
+  { id: "eighth", label: "1/8", hint: "Восьмая", shortName: "Восьмая", beats: 0.5 },
+  { id: "sixteenth", label: "1/16", hint: "Шестнадцатая", shortName: "Шестнадц.", beats: 0.25 },
 ];
 
 export const DURATION_BEATS_MAP: Record<string, number> = {
@@ -34,7 +37,16 @@ export const DURATION_BEATS_MAP: Record<string, number> = {
   quarter: 1,
   dotted_eighth: 0.75,
   eighth: 0.5,
+  sixteenth: 0.25,
+  dotted_whole: 6,
 };
+
+export function quarterBeats(duration?: string): number {
+  const value = duration?.trim().toLowerCase();
+  if (!value) return 2;
+  const beats = DURATION_BEATS_MAP[value] ?? Number(value);
+  return Number.isFinite(beats) && beats > 0 ? beats : 2;
+}
 
 /**
  * Recalculates downbeats according to current time signature and accumulated beat offsets.
@@ -62,12 +74,12 @@ export function recalculateDownbeats(
     // stay unaccented so passing tones can serve as NCTs.
     const isDownbeat = Math.abs(currentOffset) < 1e-4;
 
-    const dur = DURATION_BEATS_MAP[note.duration] ?? 2;
+    const dur = quarterBeats(note.duration);
     currentOffset += dur;
 
     return {
       ...note,
-      is_downbeat: isDownbeat,
+      is_downbeat: note.manualDownbeat ?? isDownbeat,
     };
   });
 }

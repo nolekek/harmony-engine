@@ -371,6 +371,8 @@ class Harmonizer:
                             fn,
                             is_downbeat=is_db,
                             phrase_boundary=bool(melody[target_step].get("phrase_boundary", False)),
+                            metric_strength=melody[target_step].get("metric_strength"),
+                            rearticulation=melody[target_step - 1]["pitch"] == target_pitch,
                         )
                     ]
                 else:
@@ -510,6 +512,8 @@ class Harmonizer:
                                         cand_c,
                                         is_downbeat=k_db,
                                         phrase_boundary=bool(melody[k].get("phrase_boundary", False)),
+                                        metric_strength=melody[k].get("metric_strength"),
+                                        rearticulation=melody[k - 1]["pitch"] == k_p,
                                     ):
                                         continue
                                     if k_final and cand_c in ("VI", "vi") and last_c not in allowed_deceptive_preds:

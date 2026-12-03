@@ -435,7 +435,8 @@ def check_secondary_dominant_resolution(
     ):
         return []
 
-    tonic_pc, _ = parse_key(key) if key is not None else (0, "MAJOR")
+    tonic_pc, mode = parse_key(key) if key is not None else (0, "MAJOR")
+    require_tonicization = prev_sym == "DIII" or (prev_sym == "DVI" and "MINOR" not in mode.upper())
 
     # Determine secondary leading tone and secondary seventh
     sec_leading_pc = None
@@ -445,6 +446,8 @@ def check_secondary_dominant_resolution(
         sec_leading_pc = (tonic_pc + 6) % 12
         if any(x in prev_sym for x in ("7", "65", "43", "2")):
             sec_seventh_pc = tonic_pc % 12
+    elif prev_sym == "DIII":
+        sec_leading_pc = (tonic_pc + (2 if "MINOR" in mode.upper() else 3)) % 12
     elif "II" in prev_sym:
         sec_leading_pc = (tonic_pc + 1) % 12
         if any(x in prev_sym for x in ("7", "65", "43", "2")):
@@ -475,6 +478,14 @@ def check_secondary_dominant_resolution(
                 )
             )
 
+    if require_tonicization:
+        target = {"DIII": {"III", "III6"}, "DVI": {"VI"}}[prev_sym]
+        if curr_sym not in target:
+            violations.append(RuleViolation(
+                rule_id="RESOLUTION_SECONDARY_DOMINANT", severity="hard_gate", penalty=100000.0,
+                description=f"{prev_sym} must resolve to one of {sorted(target)}, not {curr_sym}.",
+            ))
+
     for idx in range(4):
         p = prev_satb[idx] % 12
         delta = curr_satb[idx] - prev_satb[idx]
@@ -482,7 +493,7 @@ def check_secondary_dominant_resolution(
         # Check secondary leading tone resolution
         if sec_leading_pc is not None and p == sec_leading_pc:
             # Must step up by semitone (+1) or step down chromatically (-1)
-            if delta not in (1, -1):
+            if delta not in ((1,) if require_tonicization else (1, -1)):
                 violations.append(
                     RuleViolation(
                         rule_id="RESOLUTION_SECONDARY_DOMINANT",
@@ -490,7 +501,7 @@ def check_secondary_dominant_resolution(
                         penalty=100000.0,
                         description=(
                             f"Secondary leading tone (PC {sec_leading_pc}) in {VOICE_NAMES[idx]} "
-                            f"must resolve up by semitone (+1) or down chromatically (-1), moved {delta:+d}"
+                            f"has an invalid resolution ({delta:+d} semitones)"
                         ),
                         voices=(idx,),
                     )

@@ -4,6 +4,8 @@
  * individual Solo/Mute controls per voice (S, A, T, B), and timed score cursor playback.
  */
 
+import { quarterBeats } from "../utils/durationUtils";
+
 export type InstrumentPreset = "piano" | "choir" | "organ";
 
 export interface SATBVoicing {
@@ -211,7 +213,8 @@ export class AudioEngine {
     voicings: SATBVoicing[],
     bpm: number,
     onStep: (index: number) => void,
-    onFinish: () => void
+    onFinish: () => void,
+    durations: readonly string[] = [],
   ) {
     this.stop();
     if (!voicings.length) return;
@@ -220,9 +223,6 @@ export class AudioEngine {
     this.isPlaying = true;
 
     const beatDurationSec = 60 / bpm;
-    // Each chord in Brigade textbook is default half note = 2 beats
-    const chordDurationSec = beatDurationSec * 2;
-    const intervalMs = chordDurationSec * 1000;
 
     let currentIndex = 0;
 
@@ -236,11 +236,12 @@ export class AudioEngine {
       }
 
       const v = voicings[currentIndex];
+      const chordDurationSec = beatDurationSec * quarterBeats(durations[currentIndex] ?? v.duration);
       this.playChord(v, chordDurationSec * 0.95);
       onStep(currentIndex);
 
       currentIndex++;
-      this.playbackTimer = window.setTimeout(playNext, intervalMs);
+      this.playbackTimer = window.setTimeout(playNext, chordDurationSec * 1000);
     };
 
     playNext();

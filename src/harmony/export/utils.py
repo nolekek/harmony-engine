@@ -4,7 +4,9 @@ Internal normalization and pitch spelling utilities for score exporters.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Sequence
+
+from src.harmony.core.types import parse_key
 
 
 # Key signature fifths offset mapping
@@ -149,6 +151,55 @@ def extract_key_info(key: Any) -> tuple[str, str, int, bool, int]:
         fifths = _MAJOR_FIFTHS.get(norm_tonic, 0)
 
     return tonic_name, mode_name, tonic_pc, is_minor, fifths
+
+
+_STEP_PCS = dict(zip("CDEFGAB", (0, 2, 4, 5, 7, 9, 11), strict=True))
+_PRIMARY_LEADING_HARMONIES = frozenset({
+    "D", "D6", "D7", "D65", "D43", "D2", "VII", "VII6", "VII7",
+})
+_APPLIED_DOMINANTS = frozenset({"DD", "DD7", "DD65", "DD43", "DD2"})
+
+
+def contextual_leading_tone(
+    midi: int, tonic: str, mode: str, chord: str,
+) -> tuple[str, int, int] | None:
+    """Spell only chordal leading tones with an unambiguous harmonic target."""
+    symbol = chord.strip().upper()
+    if symbol in _APPLIED_DOMINANTS:
+        relative_pc, degree_offset = 6, 3  # Raised IV leads to V.
+    elif symbol in {"D/III", "D/VI"} and "MINOR" not in mode.upper():
+        relative_pc, degree_offset = (3, 1) if symbol == "D/III" else (8, 4)
+    elif symbol in _PRIMARY_LEADING_HARMONIES and "MINOR" in mode.upper():
+        relative_pc, degree_offset = 11, 6  # Raised VII leads to the tonic.
+    else:
+        return None
+    tonic_literal = tonic.strip().upper().replace("H", "B").replace("♯", "#").replace("♭", "B")
+    letters = tuple(_STEP_PCS)
+    if not tonic_literal or tonic_literal[0] not in _STEP_PCS:
+        return None
+    tonic_pc, _ = parse_key({"tonic": tonic_literal, "mode": mode})
+    if (midi - tonic_pc) % 12 != relative_pc:
+        return None
+    step = letters[(letters.index(tonic_literal[0]) + degree_offset) % len(letters)]
+    natural_pc = _STEP_PCS[step]
+    alter = (midi - natural_pc + 6) % 12 - 6
+    if abs(alter) > 2:
+        return None
+    octave = (midi - alter - natural_pc) // 12 - 1
+    return step, alter, octave
+
+
+def melodic_spelling_chord(
+    soprano: Sequence[int], i: int, tonic: str, mode: str, chord: str,
+) -> str:
+    """Spell a minor tonic's lower neighbor as raised VII, not lowered I."""
+    if ("MINOR" in mode.upper() and chord.upper() in {"T", "T6"}
+            and 0 < i < len(soprano) - 1
+            and soprano[i - 1] == soprano[i + 1] == soprano[i] + 1):
+        tonic_pc, _ = parse_key({"tonic": tonic, "mode": mode})
+        if soprano[i + 1] % 12 == tonic_pc:
+            return "D"  # Spelling context only; the rendered chord is unchanged.
+    return chord
 
 
 def midi_to_spelled_note(midi: int, fifths: int = 0, is_minor: bool = False) -> tuple[str, int, int, str]:

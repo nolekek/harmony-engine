@@ -11,10 +11,12 @@ from typing import Any, Sequence
 
 from .utils import (
     classify_voicing_spacing,
+    contextual_leading_tone,
     extract_chord_symbol,
     extract_key_info,
     extract_satb,
     midi_to_spelled_note,
+    melodic_spelling_chord,
 )
 
 
@@ -41,15 +43,22 @@ def format_ascii_score(
     chord_list = list(chords) if chords is not None else []
 
     parsed_rows: list[dict[str, Any]] = []
+    soprano = [extract_satb(v)[0] for v in voicings]
     for i, v in enumerate(voicings):
         s, a, t, b = extract_satb(v)
         c = chord_list[i] if i < len(chord_list) else ""
         c_sym = extract_chord_symbol(c)
 
-        _, _, _, s_name = midi_to_spelled_note(s, fifths, is_minor)
-        _, _, _, a_name = midi_to_spelled_note(a, fifths, is_minor)
-        _, _, _, t_name = midi_to_spelled_note(t, fifths, is_minor)
-        _, _, _, b_name = midi_to_spelled_note(b, fifths, is_minor)
+        def note_name(midi: int, symbol: str = c_sym) -> str:
+            leading = contextual_leading_tone(midi, tonic_name, mode_name, symbol)
+            if leading is None:
+                return midi_to_spelled_note(midi, fifths, is_minor)[3]
+            step, alter, octave = leading
+            accidental = "#" * alter if alter >= 0 else "b" * -alter
+            return f"{step}{accidental}{octave}"
+
+        s_name = note_name(s, melodic_spelling_chord(soprano, i, tonic_name, mode_name, c_sym))
+        a_name, t_name, b_name = map(note_name, (a, t, b))
 
         spacing = classify_voicing_spacing(s, a, t)
         sa_int = s - a

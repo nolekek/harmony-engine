@@ -186,12 +186,14 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
           key: selectedKey,
           timeSignature: timeSignature,
           currentPlaybackIndex: -1,
-          title: `Решение #${best.rank} · ${best.description} (Штраф: ${Math.abs(best.cost)})`,
+          title: `Вариант ${best.rank} · штраф ${Math.abs(best.cost)}`,
         }));
       } else {
         setCandidates([]);
         setSelectedCandidate(null);
-        const msg = data.error?.message ?? data.message ?? "Не найдено допустимого решения голосоведения.";
+        const msg = data.error?.code === "NO_FEASIBLE_PLAN"
+          ? "Не нашлось четырёхголосия, которое проходит действующие правила в пределах поиска."
+          : data.error?.message ?? data.message ?? "Не найдено допустимого решения голосоведения.";
         setErrorMessage(msg);
         if (data.error?.diagnostics && Array.isArray(data.error.diagnostics)) {
           setErrorDiagnostics(
@@ -231,8 +233,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
     }
   }, [melody, selectedKey, timeSignature, allowExtendedRanges, allowSecondaryDominants, allowAdjacentUnisons, relaxHardGates]);
 
-  // Clears the harmonization result (right panel) — used when the melody is
-  // emptied so a stale score is not shown for an empty input.
+  // Clear results and stop pending requests when the source melody changes.
   const clearHarmonizationResult = useCallback(() => {
     // An in-flight /api/harmonize response would otherwise repopulate the panel
     // with a score for the melody that has just been cleared.
@@ -244,6 +245,9 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
     setCandidates([]);
     setSelectedCandidate(null);
     setLatencyMs(null);
+    setModuleReport(null);
+    setErrorMessage(null);
+    setErrorDiagnostics([]);
     setHarmonizerScore((prev) => ({
       ...prev,
       musicxml: "",
@@ -297,7 +301,7 @@ export function useHarmonizer(initialMelody: MelodyNote[]) {
       key: selectedKey,
       timeSignature: timeSignature,
       currentPlaybackIndex: -1,
-      title: `Решение #${cand.rank} · ${cand.description} (Штраф: ${candCost})`,
+      title: `Вариант ${cand.rank} · штраф ${candCost}`,
     }));
   };
 

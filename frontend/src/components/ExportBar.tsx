@@ -110,11 +110,11 @@ export const ExportBar: React.FC<ExportBarProps> = ({
   };
 
   return (
-    <div className="bg-surface-card border border-border rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-surface-panel border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
         <Download className="w-4 h-4 text-brand" />
-        <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-          Экспорт решения (One-Click Export):
+        <span className="text-sm font-medium text-text-secondary">
+          Экспорт
         </span>
       </div>
 
@@ -156,7 +156,7 @@ export const ExportBar: React.FC<ExportBarProps> = ({
             )
           }
         >
-          {copied ? "Скопировано в буфер!" : "Копировать ASCII-таблицу"}
+          {copied ? "Скопировано" : "Копировать текст"}
         </Button>
       </div>
     </div>

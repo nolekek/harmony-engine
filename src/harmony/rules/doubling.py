@@ -20,7 +20,7 @@ from src.harmony.core.types import (
 # them, not just root-position triads: a dominant without its leading tone is
 # not a dominant, and a seventh chord without its third is not a chord at all.
 _TRIAD_RE = re.compile(
-    r"^(T|t|S|s|D|d|II|ii|III|iii|VI|vi|VII|vii|DD|dd|K64|N|n|bVI|bvi|BVI)(53|6|64)?$"
+    r"^(T|t|S|s|D|d|II|ii|III|iii|VI|vi|VII|vii|DD|dd|DIII|DVI|K64|N|n|bVI|bvi|BVI)(53|6|64)?$"
 )
 _SEVENTH_RE = re.compile(
     r"^(T|t|S|s|D|d|II|ii|III|iii|VI|vi|VII|vii|DD|dd)(7|65|43|2)$"
@@ -64,6 +64,11 @@ def get_triad_tones(symbol: str, tonic_pc: int, mode: str) -> tuple[int, int, in
         fifth = (tonic_pc + 9) % 12
         return root, third, fifth
 
+    if sym_upper.replace("/", "") == "DIII":
+        # Dominant of the major-mode mediant: e.g. D#–F𝄪–A# in E major.
+        target = (tonic_pc + (3 if is_minor else 4)) % 12
+        return (target + 7) % 12, (target - 1) % 12, (target + 2) % 12
+
     if "D7II" in sym_upper or "D/II" in sym_upper or "D7/II" in sym_upper:
         # Dominant to II: Root = VI degree, Third = raised I degree, Fifth = III degree
         root = (tonic_pc + 9) % 12
@@ -71,7 +76,7 @@ def get_triad_tones(symbol: str, tonic_pc: int, mode: str) -> tuple[int, int, in
         fifth = (tonic_pc + 4) % 12
         return root, third, fifth
 
-    if "D7VI" in sym_upper or "D/VI" in sym_upper or "D7/VI" in sym_upper:
+    if sym_upper.replace("/", "") in {"DVI", "D7VI"}:
         # Dominant to VI: Root = III degree in major, Third = raised V degree, Fifth = VII degree
         root = (tonic_pc + 4) % 12
         third = (tonic_pc + 8) % 12
@@ -567,7 +572,7 @@ def check_secondary_dominant_doubling(
     Doubling the third (secondary leading tone) is strictly forbidden!
     """
     sym = parse_chord_symbol(chord).strip().upper().replace("/", "")
-    if not (sym == "DD" or sym == "DV"):
+    if sym not in {"DD", "DV", "DIII", "DVI"}:
         return []
 
     tonic_pc, mode = parse_key(key) if key is not None else (0, "MAJOR")
@@ -587,7 +592,7 @@ def check_secondary_dominant_doubling(
                 severity="hard_gate",
                 penalty=100000.0,
                 description=(
-                    f"In DD triad, the third (secondary leading tone, PC {third}) "
+                    f"In applied dominant triad, the third (secondary leading tone, PC {third}) "
                     f"must NEVER be doubled (found {counts[third]} times)"
                 ),
             )
@@ -601,7 +606,7 @@ def check_secondary_dominant_doubling(
                 severity="hard_gate",
                 penalty=100000.0,
                 description=(
-                    f"In DD triad, the root (PC {root}) must strictly be doubled "
+                    f"In applied dominant triad, the root (PC {root}) must strictly be doubled "
                     f"(found {counts[root]} times)"
                 ),
             )

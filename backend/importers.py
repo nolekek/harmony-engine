@@ -122,9 +122,9 @@ def parse_text_melody(
             octave = int(oct_str) if oct_str is not None else 4
             pc = STEP_TO_PC.get(step, 0)
             if acc in ("#", "S"):
-                pc = (pc + 1) % 12
+                pc += 1
             elif acc in ("B", "b"):
-                pc = (pc - 1) % 12
+                pc -= 1
 
             pitch = (octave + 1) * 12 + pc
             raw_items.append({"pitch": pitch, "duration": dur_str})
@@ -205,8 +205,8 @@ def parse_musicxml_content(xml_text: str) -> dict[str, Any]:
         step = step_elem.text.strip().upper()
         octave = int(octave_elem.text.strip())
         alter = int(alter_elem.text.strip()) if alter_elem is not None and alter_elem.text else 0
-        pc = (STEP_TO_PC.get(step, 0) + alter) % 12
-        pitch = (octave + 1) * 12 + pc
+        # The written accidental can cross the C/B octave boundary.
+        pitch = (octave + 1) * 12 + STEP_TO_PC.get(step, 0) + alter
         voice_elem = note.find("voice")
         staff_elem = note.find("staff")
         voice_val = voice_elem.text.strip() if voice_elem is not None and voice_elem.text else "1"

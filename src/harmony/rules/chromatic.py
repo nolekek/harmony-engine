@@ -103,6 +103,17 @@ def check_false_relation(
         if p_sym in {"DIV", "D7IV"}:
             diatonic_pairs.add((raised_third, fourth))
 
+    # In major, raised 2 and raised 5 are the local leading tones of
+    # III and VI respectively. The target root is a different scale degree.
+    if "minor" not in mode.lower():
+        for symbol, degree in (("DIII", 4), ("DVI", 9)):
+            local = (tonic_pc + degree) % 12
+            leading = (local - 1) % 12
+            if c_sym == symbol:
+                diatonic_pairs.add((local, leading))
+            if p_sym == symbol:
+                diatonic_pairs.add((leading, local))
+
     for j, c_pc, c_pitch in c_pcs:
         for i, p_pc, p_pitch in p_pcs:
             # If both pitch classes are diatonic in the current key, this is a diatonic interval (e.g. E-F, B-C),

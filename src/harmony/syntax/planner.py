@@ -5,10 +5,14 @@ from typing import Protocol
 
 from src.harmony.contracts import AnalysisContext, HarmonicPlan
 from src.harmony.core.types import Chord, Key, parse_key
+from src.harmony.rules.non_chord_tones import classify_nct
 from src.harmony.syntax.grammar import (
     ALL_FUNCTIONS, _FORBIDDEN_INITIAL_FUNCTIONS, HarmonicGrammar,
     allows_leading_tone_candidate, is_secondary_dominant,
 )
+
+
+_BRIDGE_TRIADS = frozenset({"T", "T6", "S", "S6", "D", "D6", "II", "II6", "III", "III6", "VI"})
 
 
 class PlanProvider(Protocol):
@@ -101,7 +105,113 @@ class FunctionalHarmonyPlanner:
             options.append(tuple(
                 Chord(fn) for fn in functions if allows_leading_tone_candidate(fn, note["pitch"], tonic_pc)
             ))
+        # Permit a single declared triad to support both neighbors of a
+        # weak embellishment, including chromatic passing tones. Do not
+        # enlarge downbeat, phrase-opening or cadential domains here.
+        for i in range(1, len(melody) - 2):
+            prior, current, following = melody[i - 1:i + 2]
+            if (current["is_downbeat"] or current.get("phrase_boundary") or following.get("phrase_boundary")
+                    or current.get("metric_strength", 3) > 1):
+                continue
+            before, pitch, after = (note["pitch"] for note in (prior, current, following))
+            common = set(options[i + 1])
+            bridges = []
+            for chord in options[i - 1]:
+                if chord not in common or chord in options[i] or chord.function not in _BRIDGE_TRIADS:
+                    continue
+                pcs = grammar.get_chord_pitch_classes(chord.function, key)
+                if (before % 12 in pcs and after % 12 in pcs
+                        and classify_nct(before, pitch, after, pcs) in {"passing", "neighbor"}):
+                    bridges.append(chord)
+            options[i] = (*options[i], *bridges)
         return grammar, tuple(options)
+
+    @staticmethod
+    def ornamental_plan(analysis, key, chords):
+        """Keep an established triad through a weak diatonic return-note figure."""
+        grammar = HarmonicGrammar(key)
+        plan = list(chords)
+        protected = analysis.cadence_windows[-1][0] if analysis.cadence_windows else len(plan)
+        notes = analysis.melody
+        key_pcs = set(key.scale_pcs)
+        # Functional VII raised in minor can be a lower neighbor over T.
+        if "minor" in str(key.mode).lower():
+            key_pcs.add((key.tonic_pc + 11) % 12)
+        for i in range(1, protected - 1):
+            prior, event, following = notes[i - 1:i + 2]
+            if (event["is_downbeat"] or event.get("phrase_boundary") or following.get("phrase_boundary")
+                    or event.get("metric_strength", 3) > 1 or prior["pitch"] != following["pitch"]
+                    or event["pitch"] % 12 not in key_pcs or chords[i - 1] != chords[i + 1]
+                    or chords[i - 1] == chords[i] or is_secondary_dominant(chords[i].function)):
+                continue
+            held = chords[i - 1]
+            if held.function not in {"T", "T6", "S", "S6", "D", "D6", "II6", "VI"}:
+                continue
+            pcs = grammar.get_chord_pitch_classes(held.function, key)
+            if prior["pitch"] % 12 in pcs and classify_nct(
+                    prior["pitch"], event["pitch"], following["pitch"], pcs) == "neighbor":
+                plan[i] = held
+        return tuple(plan)
+
+    @staticmethod
+    def sustained_color_plans(analysis, key, chords):
+        """Try VI under a sustained tonic figure when both anchors fit VI."""
+        grammar = HarmonicGrammar(key)
+        vi = grammar.get_chord_pitch_classes("VI", key)
+        notes = analysis.melody
+        protected = analysis.cadence_windows[-1][0] if analysis.cadence_windows else len(chords)
+        for i in range(2, protected - 1):
+            if any(ch.function != "T" for ch in chords[i - 1:i + 2]):
+                continue
+            left, middle, right = notes[i - 1:i + 2]
+            if (middle["is_downbeat"] or middle.get("phrase_boundary") or right.get("phrase_boundary")
+                    or middle.get("metric_strength", 3) > 1 or left["pitch"] != right["pitch"]
+                    or left["pitch"] % 12 not in vi
+                    or classify_nct(left["pitch"], middle["pitch"], right["pitch"], vi) != "neighbor"):
+                continue
+            yield i - 1, i + 2, Chord("VI")
+
+    @staticmethod
+    def cadential_options(analysis, key, seed_plans, *, allow_secondary_dominants):
+        """Propose a prepared close at a metrically articulated arrival on scale degree 1."""
+        notes = analysis.melody
+        n = len(notes)
+        if n < 4 or not analysis.cadence_windows or analysis.cadence_windows[-1] != (n - 3, n):
+            return None
+        first, leading, final = notes[-3:]
+        tonic, _ = parse_key(key)
+        strong, weak, arrival = (x.get("metric_strength") for x in (first, leading, final))
+        degrees = tuple((note["pitch"] - tonic) % 12 for note in (first, leading, final))
+        close = ((degrees == (0, 11, 0) and leading["pitch"] == final["pitch"] - 1
+                  and first["pitch"] == final["pitch"])
+                 or (degrees in ((3, 2, 0), (4, 2, 0)) and first["pitch"] > leading["pitch"] == final["pitch"] + 2))
+        if (not close or leading.get("phrase_boundary")
+                or final.get("phrase_boundary") or None in (strong, weak, arrival)
+                or not (strong > weak and arrival > weak)):
+            return None
+
+        grammar, raw = FunctionalHarmonyPlanner.recovery_options(analysis, key, seed_plans)
+        options = [tuple(c for c in row if allow_secondary_dominants or not is_secondary_dominant(c.function))
+                   for row in raw]
+        closing = (("K64",), ("D", "D7"), ("T",))
+        if not all(any(c.function in symbols for c in row) for row, symbols in zip(options[-3:], closing)):
+            return None
+        options[-3:] = [tuple(Chord(symbol) for symbol in symbols if Chord(symbol) in row)
+                        for row, symbols in zip(options[-3:], closing)]
+
+        # Favour a stable predominant across an accented attack and its
+        # weaker continuation if both soprano notes belong to it.
+        prep = ("II6", "S6", "S", "II65", "II7", "II")
+        if (n >= 5 and analysis.phrase_spans[-1][0] <= n - 5
+                and notes[-5]["is_downbeat"] and not notes[-4]["is_downbeat"]):
+            for fn in prep:
+                chord = Chord(fn)
+                pcs = grammar.get_chord_pitch_classes(fn, key)
+                if (all(x["pitch"] % 12 in pcs for x in notes[-5:-3])
+                        and all(chord in row for row in options[-5:-3])):
+                    prepared = tuple(options[:-5] + [(chord,), (chord,)] + options[-3:])
+                    return grammar, ((prepared, 5), (tuple(options), 3))
+        return grammar, ((tuple(options), 3),)
 
     def revise(self, analysis, key, request, *, allow_secondary_dominants=True, limit=6):
         """Build local alternatives at the diagnosed event, not another blind full pool."""

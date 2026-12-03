@@ -1,14 +1,15 @@
 import React from "react";
-import { Trash2, Volume2, Sparkles } from "lucide-react";
+import { Trash2, Volume2 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { audioEngine } from "../../audio/synth";
-import { DURATIONS } from "../../utils/durationUtils";
+import { DURATIONS, recalculateDownbeats } from "../../utils/durationUtils";
 import type { MelodyNote } from "../../utils/durationUtils";
 
 interface NoteListProps {
   melody: MelodyNote[];
   onChange: (newMelody: MelodyNote[]) => void;
   onClear: () => void;
+  timeSignature: string;
   onSelectSample: () => void;
 }
 
@@ -16,23 +17,24 @@ export const NoteList: React.FC<NoteListProps> = ({
   melody,
   onChange,
   onClear,
+  timeSignature,
   onSelectSample,
 }) => {
   const handleDurationChange = (index: number, newDur: string) => {
     const next = [...melody];
     next[index] = { ...next[index], duration: newDur };
-    onChange(next);
+    onChange(recalculateDownbeats(next, timeSignature));
   };
 
   const handleToggleDownbeat = (index: number) => {
     const next = [...melody];
-    next[index] = { ...next[index], is_downbeat: !next[index].is_downbeat };
+    next[index] = { ...next[index], is_downbeat: !next[index].is_downbeat, manualDownbeat: !next[index].is_downbeat };
     onChange(next);
   };
 
   const handleDelete = (index: number) => {
     const next = melody.filter((_, i) => i !== index);
-    onChange(next);
+    onChange(recalculateDownbeats(next, timeSignature));
   };
 
   const handlePlaySingle = (pitch: number) => {
@@ -42,15 +44,14 @@ export const NoteList: React.FC<NoteListProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-xs text-text-muted pb-1 border-b border-border-subtle">
-        <span className="font-semibold uppercase tracking-wider text-text-secondary">
-          Мелодия ({melody.length} {melody.length === 1 ? "нота" : melody.length < 5 ? "ноты" : "нот"})
+        <span className="font-medium text-text-secondary">
+          Ноты и акценты
         </span>
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="xs"
             onClick={onSelectSample}
-            icon={<Sparkles className="w-3 h-3 text-brand" />}
           >
             Пример
           </Button>
@@ -78,7 +79,7 @@ export const NoteList: React.FC<NoteListProps> = ({
           {melody.map((note, idx) => (
             <div
               key={`${idx}-${note.pitch}`}
-              className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-surface-panel/70 border border-border-subtle hover:border-border transition-colors text-xs"
+              className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-surface-panel/70 border border-border-subtle hover:border-border transition-colors text-xs"
             >
               {/* Note name & play button */}
               <div className="flex items-center gap-2">
@@ -94,29 +95,29 @@ export const NoteList: React.FC<NoteListProps> = ({
                   <Volume2 className="w-3 h-3 text-brand" />
                   <span>{note.name}</span>
                 </button>
-                <span className="text-[10px] text-text-muted font-mono">
-                  ({note.pitch})
-                </span>
+
               </div>
 
               {/* Duration selector & Downbeat switch */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <select
                   value={note.duration}
                   aria-label={`Длительность ноты ${note.name}`}
                   onChange={(e) => handleDurationChange(idx, e.target.value)}
-                  className="bg-surface-panel border border-border text-text-primary px-1.5 py-0.5 rounded text-[11px] font-mono focus-ring cursor-pointer"
+                  className="min-w-0 max-w-[9.5rem] bg-surface-panel border border-border text-text-primary px-1.5 py-1 rounded text-xs focus-ring cursor-pointer"
                 >
+                  {!DURATIONS.some((d) => d.id === note.duration) && <option value={note.duration}>{note.duration}</option>}
                   {DURATIONS.map((d) => (
                     <option key={d.id} value={d.id}>
-                      {d.label} ({d.hint})
+                      {d.hint}
                     </option>
                   ))}
                 </select>
 
                 <button
                   type="button"
-                  aria-label={note.is_downbeat ? "Сильная доля" : "Слабая доля"}
+                  aria-label={`Акцент ноты №${idx + 1}`}
+                  aria-pressed={note.is_downbeat}
                   onClick={() => handleToggleDownbeat(idx)}
                   className={`px-1.5 py-0.5 rounded text-[10px] font-mono border transition-colors cursor-pointer focus-ring ${
                     note.is_downbeat
@@ -125,7 +126,7 @@ export const NoteList: React.FC<NoteListProps> = ({
                   }`}
                   title={note.is_downbeat ? "Сильная доля (акцент)" : "Слабая доля"}
                 >
-                  {note.is_downbeat ? "СД" : "сл"}
+                  {note.is_downbeat ? "●" : "○"}
                 </button>
 
                 <button

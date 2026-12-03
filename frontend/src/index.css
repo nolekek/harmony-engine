@@ -5,24 +5,25 @@
 /* Raw theme variables — runtime-switchable via [data-theme] on <html>. */
 :root,
 [data-theme="dark"] {
-  --app-surface-base: #0a0e17;
-  --app-surface-subtle: #0d1322;
-  --app-surface-panel: #111827;
-  --app-surface-card: #172033;
-  --app-surface-elevated: #1e293b;
+  --app-surface-base: #141518;
+  --app-surface-subtle: #17181b;
+  --app-surface-panel: #1e2024;
+  --app-surface-card: #202226;
+  --app-surface-elevated: #292c31;
   --app-surface-overlay: rgba(10, 14, 23, 0.85);
 
-  --app-text-primary: #f8fafc;
-  --app-text-secondary: #cbd5e1;
+  --app-text-primary: #fafaf8;
+  --app-text-secondary: #d8d9df;
   --app-text-muted: #94a3b8;
 
-  --app-border-subtle: #1e293b;
-  --app-border-default: #334155;
-  --app-border-strong: #475569;
+  --app-border-subtle: #292c31;
+  --app-border-default: #35383f;
+  --app-border-strong: #545961;
 
-  --app-brand-primary: #6366f1;
-  --app-brand-hover: #4f46e5;
-  --app-brand-light: rgba(99, 102, 241, 0.15);
+  --app-brand-primary: #526bc3;
+  --app-accent-ink: #c4cfff;
+  --app-brand-hover: #465fac;
+  --app-brand-light: rgba(161, 182, 255, 0.14);
 
   --app-score-card-bg: #fbf9f4;
   --app-score-card-border: #2d3748;
@@ -31,27 +32,28 @@
 }
 
 [data-theme="light"] {
-  --app-surface-base: #f8fafc;
-  --app-surface-subtle: #f1f5f9;
+  --app-surface-base: #fafaf8;
+  --app-surface-subtle: #f6f5f2;
   --app-surface-panel: #ffffff;
-  --app-surface-card: #f1f5f9;
-  --app-surface-elevated: #e2e8f0;
+  --app-surface-card: #f6f5f2;
+  --app-surface-elevated: #eeedf0;
   --app-surface-overlay: rgba(255, 255, 255, 0.85);
 
   --app-text-primary: #0f172a;
-  --app-text-secondary: #334155;
+  --app-text-secondary: #35383f;
   --app-text-muted: #64748b;
 
-  --app-border-subtle: #e2e8f0;
-  --app-border-default: #cbd5e1;
+  --app-border-subtle: #eeedf0;
+  --app-border-default: #d8d9df;
   --app-border-strong: #94a3b8;
 
-  --app-brand-primary: #4f46e5;
-  --app-brand-hover: #4338ca;
-  --app-brand-light: rgba(79, 70, 229, 0.1);
+  --app-brand-primary: #3753a7;
+  --app-accent-ink: #304a95;
+  --app-brand-hover: #2b428a;
+  --app-brand-light: rgba(55, 83, 167, 0.10);
 
   --app-score-card-bg: #fcfbf9;
-  --app-score-card-border: #cbd5e1;
+  --app-score-card-border: #d8d9df;
 
   color-scheme: light;
 }
@@ -76,6 +78,7 @@
   --color-border-strong: var(--app-border-strong);
 
   --color-brand: var(--app-brand-primary);
+  --color-accent-ink: var(--app-accent-ink);
   --color-brand-hover: var(--app-brand-hover);
   --color-brand-light: var(--app-brand-light);
 

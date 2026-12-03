@@ -31,6 +31,26 @@ logger = logging.getLogger(__name__)
 
 DOMINANT_GROUP = {"D", "D7", "D6", "D65", "D43", "D2"}
 SUBDOMINANT_GROUP = {"S", "S6", "S64", "s", "s6", "s64", "II", "II6", "II65"}
+_MEDIANT_FUNCTIONS = frozenset({"III", "III6"})
+_CONSECUTIVE_MEDIANTS = "SYNTAX_NO_CONSECUTIVE_III6"
+
+
+def _continuing_mediant(
+    previous: str,
+    current: str,
+    *,
+    rearticulation: bool,
+    is_downbeat: bool,
+    phrase_boundary: bool,
+    metric_strength: float | None,
+) -> bool:
+    # MetricGrid ranks off-beats and weak beats 0 and 1. A caller supplying
+    # no metric evidence must not silently turn a new chord into a hold.
+    return (
+        rearticulation and previous == current and current.upper() in _MEDIANT_FUNCTIONS
+        and not is_downbeat and not phrase_boundary
+        and metric_strength in (0, 1)
+    )
 
 
 def check_syntax_rules(
@@ -41,6 +61,8 @@ def check_syntax_rules(
     metric_strength: float | None = None,
     next_metric_strength: float | None = None,
     next_chord: Any = None,
+    *,
+    rearticulation: bool = False,
 ) -> list[RuleViolation]:
     """
     Core Brigade syntax rules for harmonic functional progressions:
@@ -122,11 +144,18 @@ def check_syntax_rules(
             )
         )
 
-    # Consecutive mediant chords (III6 -> III6, etc.) strictly forbidden
-    if prev_sym in ("III", "iii", "III6", "iii6") and curr_sym in ("III", "iii", "III6", "iii6"):
+    # A weak re-attack of the exact same harmony is not a second harmony.
+    # The planner may provisionally match the soprano; realization/grading
+    # must prove every voice stayed put. Accented repeats and actual changes
+    # of voicing or inversion are still forbidden.
+    sustained_mediant = _continuing_mediant(
+        prev_sym, curr_sym, rearticulation=rearticulation, is_downbeat=is_downbeat,
+        phrase_boundary=phrase_boundary, metric_strength=metric_strength,
+    )
+    if prev_sym.upper() in _MEDIANT_FUNCTIONS and curr_sym.upper() in _MEDIANT_FUNCTIONS and not sustained_mediant:
         violations.append(
             RuleViolation(
-                rule_id="SYNTAX_NO_CONSECUTIVE_III6",
+                rule_id=_CONSECUTIVE_MEDIANTS,
                 severity="hard_gate",
                 penalty=100000.0,
                 description=f"Consecutive mediant chords ({prev_sym} -> {curr_sym}) are strictly forbidden",
@@ -552,15 +581,27 @@ class RuleEngine:
         )
 
         # 2. Macro syntax checks (metric placement & regression)
-        violations.extend(
-            self.check_syntax(
-                prev_chord,
-                curr_chord,
-                is_downbeat=is_downbeat,
-                phrase_boundary=phrase_boundary,
-                metric_strength=metric_strength, next_metric_strength=next_metric_strength, next_chord=next_chord,
-            )
+        syntax_violations = self.check_syntax(
+            prev_chord,
+            curr_chord,
+            is_downbeat=is_downbeat,
+            phrase_boundary=phrase_boundary,
+            metric_strength=metric_strength,
+            next_metric_strength=next_metric_strength,
+            next_chord=next_chord,
         )
+        if (
+            prev_voicing is not None
+            and any(v.rule_id == _CONSECUTIVE_MEDIANTS for v in syntax_violations)
+            and _continuing_mediant(
+                parse_chord_symbol(prev_chord), parse_chord_symbol(curr_chord),
+                rearticulation=to_satb(prev_voicing) == to_satb(curr_voicing),
+                is_downbeat=is_downbeat, phrase_boundary=phrase_boundary,
+                metric_strength=metric_strength,
+            )
+        ):
+            syntax_violations = [v for v in syntax_violations if v.rule_id != _CONSECUTIVE_MEDIANTS]
+        violations.extend(syntax_violations)
 
         # 3. Transition checks (if previous voicing is present)
         soft_cost = 0.0

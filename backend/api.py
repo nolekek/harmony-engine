@@ -114,7 +114,7 @@ _LEGACY_CHORD_FUNCTION_ALIASES = {
     "dd", "dd7", "dd65", "dd43", "dd2", "dd6", "dd-7",
     "D7V", "DV", "D7/V", "D/V", "d7v", "dv", "d7/v", "d/v",
     # Secondary dominants
-    "D7II", "D/II", "D7/II", "D7VI", "D/VI", "D7/VI", "D7IV", "D/IV", "D7/IV",
+    "D7II", "D/II", "D7/II", "D/III", "D7VI", "D/VI", "D7/VI", "D7IV", "D/IV", "D7/IV",
     # Neapolitan chord (bII)
     "N", "N6", "N53", "N64", "N-6",
     "n", "n6", "n53", "n64", "n-6",

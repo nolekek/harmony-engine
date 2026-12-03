@@ -85,17 +85,16 @@ class ThreeModuleWorkflow:
         seed_plans = tuple(queue)
         solver = self.owner.solver
         engine = getattr(solver, "rule_engine", None)
-        strict_default = (
-            # Preserve the established short-exercise route. The bounded
-            # fallback serves long HTTP-size requests where paths crowd out choices.
-            16 <= len(analysis.context.melody) <= 128
-            and allow_replanning and allow_secondary_dominants and not relax_hard_gates and not chords
+        native_strict = (
+            allow_replanning and not relax_hard_gates and not chords
             and not self.owner._grammar_injected and type(solver) is ViterbiSolver
             and not {"solve", "_solve_fixed_plan"} & vars(solver).keys()
             and type(engine) is RuleEngine and engine.style_scorer is None
             and not {"validate", "compute_initial_cost", "compute_soft_cost",
                      "compute_functional_cost"} & vars(engine).keys()
         )
+        # Legacy failure recovery remains restricted to its original route.
+        strict_default = native_strict and allow_secondary_dominants and 16 <= len(analysis.context.melody) <= 128
         exhausted_prefixes = {}
         skipped_prefixes = 0
         recovered = False
@@ -289,10 +288,56 @@ class ThreeModuleWorkflow:
         recover_reachable()
         if not solutions and can_tail() and not (analysis is initial_analysis and initial_tail_attempted):
             tail_repair()
+        cadential_choice = None
+        # Do not interpret synthesized durations for pitch-only input as
+        # evidence of where a cadence is metrically articulated.
+        scored_close = all(isinstance(note, dict) and note.get("duration") is not None for note in melody[-3:])
+        if (native_strict and scored_close and 4 <= len(initial_analysis.context.melody) <= 128
+                and max_plans >= 3 and not expired()):
+            context = solution_contexts[id(min(solutions, key=lambda s: s.cost))] if solutions else initial_analysis
+            ctx = context.context
+            if (proposal := self.planner.cadential_options(
+                    ctx, key, seed_plans, allow_secondary_dominants=allow_secondary_dominants)):
+                grammar, alternatives = proposal
+                stop = time.perf_counter() + 0.65
+                if deadline is not None:
+                    stop = min(stop, deadline)
+                cadential_engine = copy(engine)
+                for options, suffix_size in alternatives:
+                    if time.perf_counter() >= stop or evaluated >= evaluation_limit:
+                        break
+                    if existing := [s for s in solutions if solution_contexts[id(s)] is context
+                                    and all(chord in row for chord, row in zip(s.chords[-suffix_size:], options[-suffix_size:]))]:
+                        # A strictly realized cadential solution already exists.
+                        cadential_choice = min(existing, key=lambda s: s.cost)
+                        break
+                    # Leave part of the optional budget for fixed-plan verification.
+                    now = time.perf_counter()
+                    verify_reserve = min(0.20, (stop - now) / 3)
+                    plan = find_reachable_plan(ctx, key, grammar, options, engine=cadential_engine,
+                        allow_adjacent_unisons=allow_adjacent_unisons, deadline=stop - verify_reserve,
+                        max_states=max_plans * 32)
+                    if plan is None or time.perf_counter() >= stop - verify_reserve:
+                        continue
+                    result = ViterbiSolver(rule_engine=cadential_engine).solve(
+                        melody=ctx.melody, chords=plan.chords, key=key,
+                        allow_extended_ranges=ctx.effective_extended_ranges,
+                        allow_adjacent_unisons=allow_adjacent_unisons)
+                    evaluated += 1
+                    if result.is_success and result.voicings and not expired():
+                        cadential_choice = HarmonizationSolution(
+                            chords=list(plan.chords), voicings=result.voicings, cost=result.total_cost,
+                            ascii_score=format_ascii_score(result.voicings, list(plan.chords), key=f"{key.tonic} {key.mode}"),
+                            durations=ctx.durations, time_signature=str(TimeSignature.parse(time_signature)),
+                            metric_info=ctx.metric_info)
+                        retain([cadential_choice], context)
+                        break
+                trace.append({"from": "functions", "to": "notes", "reason": "closing_cadence",
+                              "found_plan": cadential_choice is not None})
         if solutions:
             # All returned candidates share the winning form. Never describe
             # a retained solution using the last, possibly worse hypothesis.
-            winner = min(solutions, key=lambda s: s.cost)
+            winner = cadential_choice or min(solutions, key=lambda s: s.cost)
             analysis = solution_contexts[id(winner)]
             chosen = tuple(analysis.summary()["boundaries"])
             initial_cost = min((s.cost for s in solutions if solution_contexts[id(s)] is initial_analysis), default=None)
@@ -306,7 +351,97 @@ class ThreeModuleWorkflow:
                               "initial_cost": initial_cost, "request": context.changes[-1]})
             solutions = [s for s in solutions if tuple(solution_contexts[id(s)].summary()["boundaries"]) == chosen]
 
-        solutions.sort(key=lambda s: s.cost)
+        flow_choice = None
+        if native_strict and scored_close and 12 <= len(analysis.context.melody) <= 128 and solutions and not expired():
+            ctx = analysis.context
+            base = cadential_choice or min(solutions, key=lambda s: s.cost)
+            engine_flow = copy(engine)
+            stop = min(deadline, time.perf_counter() + 0.5) if deadline is not None else time.perf_counter() + 0.5
+
+            def realize_flow(changed):
+                nonlocal evaluated
+                if evaluated >= evaluation_limit or time.perf_counter() + 0.055 >= stop:
+                    return None
+                r = ViterbiSolver(rule_engine=engine_flow).solve(
+                    ctx.melody, changed, key, allow_extended_ranges=ctx.effective_extended_ranges,
+                    allow_adjacent_unisons=allow_adjacent_unisons)
+                evaluated += 1
+                if not r.is_success or not r.voicings or time.perf_counter() >= stop:
+                    return None
+                ch = list(changed)
+                return HarmonizationSolution(
+                    chords=ch, voicings=r.voicings, cost=r.total_cost,
+                    ascii_score=format_ascii_score(r.voicings, ch, key=f"{key.tonic} {key.mode}"),
+                    durations=ctx.durations, time_signature=base.time_signature, metric_info=ctx.metric_info)
+
+            def motion(solution):
+                return sum(abs(y - x) + max(0, abs(y - x) - 4)
+                           for a, b in zip(solution.voicings, solution.voicings[1:])
+                           for x, y in ((a.a, b.a), (a.t, b.t), (a.b, b.b)))
+
+            def soft_penalty(solution):
+                voices, chords = solution.voicings, solution.chords
+                return sum(
+                    v.penalty for i, current in enumerate(voices)
+                    for v in engine_flow.validate(
+                        voices[i - 1] if i else None, current, chords[i - 1] if i else None, chords[i],
+                        key=key, is_downbeat=ctx.melody[i]["is_downbeat"], is_final_chord=i == len(voices) - 1,
+                        phrase_boundary=bool(ctx.melody[i].get("phrase_boundary")),
+                        prev2_voicing=voices[i - 2] if i >= 2 else None,
+                        prev2_chord=chords[i - 2] if i >= 2 else None,
+                        next_voicing=voices[i + 1] if i + 1 < len(voices) else None,
+                        next_chord=chords[i + 1] if i + 1 < len(voices) else None,
+                        metric_strength=ctx.melody[i].get("metric_strength"),
+                        next_metric_strength=ctx.melody[i + 1].get("metric_strength") if i + 1 < len(voices) else None,
+                    ).violations if not v.is_hard
+                )
+
+            ornaments = self.planner.ornamental_plan(ctx, key, base.chords)
+            if ornaments != tuple(base.chords) and (variant := realize_flow(ornaments)):
+                # Holding the harmony should not make the lower voices jerkier.
+                if motion(variant) <= motion(base) and soft_penalty(variant) <= soft_penalty(base):
+                    flow_choice = variant
+
+            if flow_choice is not None:
+                # A noncadential repeated root-position dominant can be
+                # inverted as a unit if it makes the bass/inner lines smoother.
+                start = 1
+                end = ctx.cadence_windows[-1][0] if ctx.cadence_windows else len(base.chords)
+                for _ in range(4):
+                    while start + 1 < end and not (
+                            flow_choice.chords[start].function == flow_choice.chords[start + 1].function == "D"
+                            and ctx.melody[start]["pitch"] == ctx.melody[start + 1]["pitch"]
+                            and not ctx.melody[start + 1].get("phrase_boundary")):
+                        start += 1
+                    if start + 1 >= end:
+                        break
+                    tail = start + 2
+                    while (tail < end and flow_choice.chords[tail].function == "D"
+                           and ctx.melody[tail]["pitch"] == ctx.melody[start]["pitch"]
+                           and not ctx.melody[tail].get("phrase_boundary")):
+                        tail += 1
+                    if tail < end and not ctx.melody[tail].get("phrase_boundary"):
+                        changed = flow_choice.chords[:]
+                        changed[start:tail] = [Chord("D6")] * (tail - start)
+                        if ((variant := realize_flow(changed)) and motion(variant) < motion(flow_choice)
+                                and soft_penalty(variant) <= soft_penalty(flow_choice)):
+                            flow_choice = variant
+                    start = tail
+                color = self.planner.sustained_color_plans(ctx, key, flow_choice.chords)
+                for _ in range(2):
+                    span = next(color, None)
+                    if span is None:
+                        break
+                    start, end, function = span
+                    changed = flow_choice.chords[:]
+                    changed[start:end] = [function] * (end - start)
+                    if ((variant := realize_flow(changed)) and motion(variant) < motion(flow_choice)
+                            and soft_penalty(variant) <= soft_penalty(flow_choice)):
+                        flow_choice = variant
+                retain([flow_choice], analysis)
+                trace.append({"from": "functions", "to": "notes", "reason": "harmonic_rhythm_preferred",
+                              "old_motion": motion(base), "new_motion": motion(flow_choice)})
+        solutions.sort(key=lambda s: (s is not flow_choice, s is not cadential_choice, s.cost))
         # Keep distinct function/voice solutions rather than duplicate repaired plans.
         unique = []
         fingerprints = set()

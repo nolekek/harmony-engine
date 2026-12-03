@@ -58,6 +58,7 @@ def find_reachable_plan(
             phrase_boundary=boundaries[i], metric_strength=strengths[i],
             next_metric_strength=strengths[i + 1],
             next_chord=following.function if following is not None else None,
+            rearticulation=i > 0 and notes[i - 1] == notes[i],
         )
 
     @lru_cache(maxsize=4096)

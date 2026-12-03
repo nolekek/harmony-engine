@@ -185,3 +185,18 @@ def test_import_file_unsupported_content_type_returns_400():
         headers={"Content-Type": "text/plain"},
     )
     _assert_400(res)
+
+
+def test_musicxml_accidentals_preserve_the_sounding_octave():
+    pitches = [("B", 1, 72), ("C", -1, 59), ("F", 2, 67)]
+    for step, alter, expected in pitches:
+        xml = VALID_XML.replace("<step>C</step>", f"<step>{step}</step><alter>{alter}</alter>")
+        res = client.post("/api/import-file", json={"filename": "score.musicxml", "xml_content": xml})
+        assert res.status_code == 200
+        assert res.json()["soprano_melody"][0]["pitch"] == expected
+
+
+def test_text_accidentals_preserve_the_sounding_octave():
+    from backend.importers import parse_text_melody
+
+    assert [n["pitch"] for n in parse_text_melody("B#4 Cb4")] == [72, 59]

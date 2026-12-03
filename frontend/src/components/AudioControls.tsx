@@ -16,20 +16,22 @@ import { Input } from "./ui/Input";
 
 interface AudioControlsProps {
   voicings: SATBVoicing[];
+  durations: readonly string[];
   currentChordIndex: number;
   onStepChange: (index: number) => void;
 }
 
 /* SATB voice identity colors (kept recognizable in both themes). */
 const VOICES = [
-  { index: 0, label: "Сопрано (S)", color: "border-blue-500/60 text-blue-700 dark:text-blue-400 bg-blue-500/10" },
-  { index: 1, label: "Альт (A)", color: "border-green-500/60 text-green-700 dark:text-green-400 bg-green-500/10" },
-  { index: 2, label: "Тенор (T)", color: "border-orange-500/60 text-orange-700 dark:text-orange-400 bg-orange-500/10" },
-  { index: 3, label: "Бас (B)", color: "border-red-500/60 text-red-700 dark:text-red-400 bg-red-500/10" },
+  { index: 0, label: "Сопрано (S)", color: "text-blue-700 dark:text-blue-400" },
+  { index: 1, label: "Альт (A)", color: "text-green-700 dark:text-green-400" },
+  { index: 2, label: "Тенор (T)", color: "text-orange-700 dark:text-orange-400" },
+  { index: 3, label: "Бас (B)", color: "text-red-700 dark:text-red-400" },
 ];
 
 export const AudioControls: React.FC<AudioControlsProps> = ({
   voicings,
+  durations,
   currentChordIndex,
   onStepChange,
 }) => {
@@ -67,7 +69,8 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
         () => {
           setIsPlaying(false);
           onStepChange(-1);
-        }
+        },
+        durations
       );
     }
   };
@@ -109,13 +112,13 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
   const hasVoicings = !!voicings && voicings.length > 0;
 
   return (
-    <div className="bg-surface-card border border-border rounded-xl p-4 shadow-lg space-y-4">
+    <div className="bg-surface-panel border border-border rounded-xl p-4 space-y-3">
       {/* Playback & Instrument bar */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Play/Stop + Step transport + BPM */}
         <div className="flex items-center gap-3 flex-wrap">
           <Button
-            variant={isPlaying ? "danger" : "success"}
+            variant={isPlaying ? "secondary" : "primary"}
             size="md"
             onClick={handlePlayToggle}
             disabled={!hasVoicings}
@@ -127,7 +130,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
               )
             }
           >
-            {isPlaying ? "Стоп" : "Слушать 4 голоса"}
+            {isPlaying ? "Стоп" : "Слушать"}
           </Button>
 
           <div className="flex items-center gap-1" role="group" aria-label="Пошаговый транспорт">
@@ -187,7 +190,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
                 selectedClass="border border-transparent bg-brand text-white shadow-sm"
               >
                 {p === "piano" && "Фортепиано"}
-                {p === "choir" && "Хоровой пад"}
+                {p === "choir" && "Хор"}
                 {p === "organ" && "Орган"}
               </Button>
             ))}
@@ -203,7 +206,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
           return (
             <div
               key={v.index}
-              className={`p-2.5 rounded-lg border flex flex-col justify-between gap-2 ${v.color} ${
+              className={`p-2 rounded-lg border border-border bg-surface-subtle flex flex-col justify-between gap-2 ${v.color} ${
                 isMuted ? "opacity-40 grayscale" : ""
               }`}
             >
@@ -211,7 +214,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
                 <span className="text-xs font-bold">{v.label}</span>
                 {isSoloed && (
                   <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.2 rounded bg-amber-500 text-slate-950">
-                    Solo
+                    Соло
                   </span>
                 )}
               </div>
@@ -225,6 +228,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
                   selected={isMuted}
                   selectedClass="border border-rose-600/60 bg-rose-600/20 text-rose-700 dark:text-rose-200"
                   className="flex-1"
+                  aria-label={`Заглушить: ${v.label}`}
                   title="Заглушить голос"
                   icon={
                     isMuted ? (
@@ -234,7 +238,6 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
                     )
                   }
                 >
-                  Mute
                 </Button>
 
                 <Button
@@ -245,10 +248,11 @@ export const AudioControls: React.FC<AudioControlsProps> = ({
                   selected={isSoloed}
                   selectedClass="border border-amber-400 bg-amber-500 text-slate-950"
                   className="flex-1"
+                  aria-label={`Соло: ${v.label}`}
                   title="Солировать голос"
                   icon={<Headphones className="w-3 h-3" />}
                 >
-                  Solo
+                  Соло
                 </Button>
               </div>
             </div>

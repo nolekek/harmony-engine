@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { audioEngine } from "../../audio/synth";
 import { midiToNoteName } from "../../utils/durationUtils";
 
@@ -7,148 +9,96 @@ interface PianoKeyboardProps {
   activePitch?: number | null;
 }
 
-/** Piano range C3–C6 (MIDI 48–84), as in the pre-redesign MelodyInput. */
-const START_PITCH = 48;
-const END_PITCH = 84;
+const WHITE = [0, 2, 4, 5, 7, 9, 11, 12];
+const BLACK = [[1, 1], [3, 2], [6, 4], [8, 5], [10, 6]];
 
-const BLACK_KEY_OFFSETS: Record<number, number> = {
-  1: 14, // C#
-  3: 42, // D#
-  6: 84, // F#
-  8: 112, // G#
-  10: 140, // A#
-};
+export function PianoKeyboard({ onNoteTrigger, activePitch }: PianoKeyboardProps) {
+  const [octave, setOctave] = useState(4);
+  const [focusedPitch, setFocusedPitch] = useState(60);
+  const base = (octave + 1) * 12;
+  const board = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<number | null>(null);
 
-export const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
-  onNoteTrigger,
-  activePitch,
-}) => {
-  const [focusedPitch, setFocusedPitch] = useState<number>(60);
-
-  const handleKeyClick = (pitch: number) => {
-    const noteName = midiToNoteName(pitch);
-    audioEngine.playNote(0, pitch, 0.4);
-    onNoteTrigger(pitch, noteName);
-  };
-
-  const focusPitch = (pitch: number) => {
-    const clamped = Math.min(END_PITCH, Math.max(START_PITCH, pitch));
-    setFocusedPitch(clamped);
-    const el = document.querySelector<HTMLButtonElement>(
-      `button[data-pitch="${clamped}"]`
-    );
-    el?.focus();
-  };
-
-  // Keyboard navigation: arrows move by semitone, Home/End jump to range edges.
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      focusPitch(focusedPitch + 1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      focusPitch(focusedPitch - 1);
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      focusPitch(START_PITCH);
-    } else if (e.key === "End") {
-      e.preventDefault();
-      focusPitch(END_PITCH);
+  useLayoutEffect(() => {
+    if (pendingFocus.current !== null) {
+      board.current?.querySelector<HTMLButtonElement>(`[data-pitch="${pendingFocus.current}"]`)?.focus();
+      pendingFocus.current = null;
     }
-  };
+  }, [octave, focusedPitch]);
 
-  const whiteKeyClass = (isPressed: boolean) =>
-    `w-7 h-28 border rounded-b-md transition-colors flex flex-col justify-end items-center pb-1 text-[10px] font-mono cursor-pointer focus-ring ${
-      isPressed
-        ? "bg-brand/30 border-brand text-brand"
-        : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
-    }`;
+  function changeOctave(delta: number) {
+    const next = octave + delta;
+    if (next < 3 || next > 5) return;
+    setOctave(next);
+    setFocusedPitch((next + 1) * 12);
+  }
 
-  const blackKeyClass = (isPressed: boolean) =>
-    `absolute top-0 w-4 h-16 rounded-b-sm border transition-colors cursor-pointer z-10 focus-ring ${
-      isPressed
-        ? "bg-brand border-brand shadow-md shadow-brand/50"
-        : "bg-slate-900 hover:bg-slate-800 border-slate-950"
-    }`;
+  function focusPitch(pitch: number) {
+    const next = Math.max(48, Math.min(84, pitch));
+    if (next === focusedPitch) return;
+    pendingFocus.current = next;
+    if (next < base || next > base + 12) setOctave(Math.min(5, Math.floor(next / 12) - 1));
+    setFocusedPitch(next);
+  }
 
-  const keyProps = (pitch: number) => ({
-    "data-pitch": pitch,
-    tabIndex: pitch === focusedPitch ? 0 : -1,
-    onFocus: () => setFocusedPitch(pitch),
-  });
+  function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
+    const dir = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    if (!dir && event.key !== "Home" && event.key !== "End") return;
+    event.preventDefault();
+    focusPitch(dir ? focusedPitch + dir : event.key === "Home" ? 48 : 84);
+  }
 
-  // Group into octaves for structured rendering (C3, C4, C5 + final C6)
-  const octaves = [3, 4, 5];
+  function keyProps(pitch: number) {
+    const name = midiToNoteName(pitch);
+    return {
+      "data-pitch": pitch,
+      "aria-label": `Клавиша ${name}`,
+      tabIndex: pitch === focusedPitch ? 0 : -1,
+      onFocus: () => setFocusedPitch(pitch),
+      onClick: () => {
+        audioEngine.playNote(0, pitch, 0.4);
+        onNoteTrigger(pitch, name);
+      },
+    };
+  }
 
   return (
-    <div
-      className="w-full select-none overflow-x-auto pb-2"
-      role="group"
-      aria-label="Пианино C3–C6: стрелки влево/вправо — выбор клавиши, Enter — добавить ноту"
-      onKeyDown={handleKeyDown}
-    >
-      <div className="flex items-start w-max mx-auto min-w-[580px] bg-surface-panel p-2 rounded-xl border border-border shadow-inner">
-        {octaves.map((octave) => {
-          const basePitch = (octave + 1) * 12; // C3=48, C4=60, C5=72
-          const whiteNotes = [0, 2, 4, 5, 7, 9, 11]; // C, D, E, F, G, A, B
-          const blackNotes = [1, 3, 6, 8, 10]; // C#, D#, F#, G#, A#
-
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-medium">Пианино</span>
+        <div className="flex items-center gap-1 text-xs text-text-secondary">
+          <button type="button" aria-label="Октава ниже" disabled={octave === 3} onClick={() => changeOctave(-1)}
+            className="focus-ring grid h-8 w-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-elevated disabled:cursor-default disabled:opacity-35">
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <span className="min-w-12 text-center font-mono" aria-live="polite">C{octave}–C{octave + 1}</span>
+          <button type="button" aria-label="Октава выше" disabled={octave === 5} onClick={() => changeOctave(1)}
+            className="focus-ring grid h-8 w-8 cursor-pointer place-items-center rounded-lg hover:bg-surface-elevated disabled:cursor-default disabled:opacity-35">
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div ref={board} onKeyDown={handleKeys} role="group" aria-label="Клавиши: стрелки выбирают ноту, Enter добавляет"
+        className="relative flex select-none gap-px rounded-b-lg bg-zinc-400">
+        {WHITE.map((offset) => {
+          const pitch = base + offset;
           return (
-            <div key={octave} className="relative flex">
-              {/* White keys */}
-              {whiteNotes.map((semitone) => {
-                const pitch = basePitch + semitone;
-                const isPressed = activePitch === pitch;
-                const noteName = midiToNoteName(pitch);
-
-                return (
-                  <button
-                    key={pitch}
-                    type="button"
-                    aria-label={`Клавиша ${noteName}`}
-                    onClick={() => handleKeyClick(pitch)}
-                    className={whiteKeyClass(isPressed)}
-                    {...keyProps(pitch)}
-                  >
-                    {semitone === 0 ? `C${octave}` : ""}
-                  </button>
-                );
-              })}
-
-              {/* Black keys */}
-              {blackNotes.map((semitone) => {
-                const pitch = basePitch + semitone;
-                const isPressed = activePitch === pitch;
-                const noteName = midiToNoteName(pitch);
-                const leftOffset = BLACK_KEY_OFFSETS[semitone] || 0;
-
-                return (
-                  <button
-                    key={pitch}
-                    type="button"
-                    aria-label={`Клавиша ${noteName}`}
-                    onClick={() => handleKeyClick(pitch)}
-                    style={{ left: `${leftOffset}px` }}
-                    className={blackKeyClass(isPressed)}
-                    {...keyProps(pitch)}
-                  />
-                );
-              })}
-            </div>
+            <button key={pitch} type="button" {...keyProps(pitch)}
+              className={`focus-ring flex h-[74px] min-w-0 flex-1 cursor-pointer items-end justify-center rounded-b-md pb-1.5 font-mono text-[10px] leading-none text-zinc-700 ${activePitch === pitch
+                ? "bg-indigo-200" : "bg-[#fbfaf7] hover:bg-indigo-50"}`}>
+              {offset === 0 || offset === 12 ? midiToNoteName(pitch) : ""}
+            </button>
           );
         })}
-
-        {/* Final C6 key */}
-        <button
-          type="button"
-          aria-label={`Клавиша C6`}
-          onClick={() => handleKeyClick(END_PITCH)}
-          className={whiteKeyClass(activePitch === END_PITCH)}
-          {...keyProps(END_PITCH)}
-        >
-          C6
-        </button>
+        {BLACK.map(([offset, position]) => {
+          const pitch = base + offset;
+          return (
+            <button key={pitch} type="button" {...keyProps(pitch)} style={{ left: `${position * 12.5}%` }}
+              className={`focus-ring absolute top-0 z-10 h-11 w-[8%] -translate-x-1/2 cursor-pointer rounded-b-md border border-zinc-900 ${activePitch === pitch
+                ? "bg-brand" : "bg-zinc-800 hover:bg-zinc-700"}`} />
+          );
+        })}
       </div>
     </div>
   );
-};
+}

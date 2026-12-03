@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { OpenSheetMusicDisplay } from "opensheetmusicdisplay";
 
 interface ScoreDisplayProps {
@@ -176,18 +176,18 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({
   }, [currentChordIndex, isRendered]);
 
   return (
-    <div className="relative bg-surface-card border border-border rounded-xl p-4 shadow-xl overflow-hidden">
+    <div className="relative bg-surface-panel border border-border rounded-xl p-4 overflow-hidden">
       {/* Legend & Indicators */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border-subtle mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-            Партитура SATB
+          <span className="text-sm font-semibold text-text-primary">
+            Партитура
           </span>
-          {title && <span className="text-xs text-text-muted font-mono">· {title}</span>}
+          {title && <span className="text-xs text-text-muted">· {title}</span>}
         </div>
 
         {/* Voice color legend */}
-        <div className="flex items-center gap-3 text-xs font-medium">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block shadow-sm"></span>
             <span className="text-text-secondary">Сопрано</span>
@@ -216,12 +216,9 @@ export const ScoreDisplay: React.FC<ScoreDisplayProps> = ({
       {/* Sheet Music Rendering Target: warm matte manuscript paper in a themed
           frame (token-driven). NO blanket SVG invert/hue-rotate: OSMD draws on
           the paper, error markers keep their #ef4444 identity in both themes. */}
-      <div className="w-full overflow-x-auto rounded-lg bg-score-card-bg border border-score-card-border shadow-inner py-3 px-2 flex justify-center min-h-[300px]">
-        <div
-          ref={containerRef}
-          id="osmd-container"
-          className="w-full flex justify-center"
-        />
+      <div className={`w-full overflow-x-auto rounded-lg border py-3 px-2 flex justify-center ${musicxml ? "bg-score-card-bg border-score-card-border min-h-32" : "bg-surface-subtle border-border min-h-32 items-center"}`}>
+        {!musicxml && <p className="px-4 text-center text-sm text-text-muted">Здесь появится нотная запись результата.</p>}
+        <div ref={containerRef} id="osmd-container" className={musicxml ? "w-full flex justify-center" : "hidden"} />
       </div>
     </div>
   );

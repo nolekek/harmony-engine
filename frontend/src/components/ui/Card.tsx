@@ -20,7 +20,7 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`rounded-xl border border-border bg-surface-card shadow-md backdrop-blur transition-all ${className}`}
+      className={`rounded-xl border border-border bg-surface-card transition-colors ${className}`}
       {...props}
     >
       {hasHeader && (

@@ -17,6 +17,7 @@ from src.harmony.core.types import (
     parse_duration_quarters,
     quarters_to_xml_type_and_dots,
 )
+from src.harmony.export.utils import contextual_leading_tone, melodic_spelling_chord
 
 SHARP_SPELLING = (
     ("C", 0),  # 0: C
@@ -76,6 +77,8 @@ def midi_to_pitch_element(
     fifths: int = 0,
     tonic: str = "C",
     mode: str = "Major",
+    *,
+    spelling_chord: str = "",
 ) -> ET.Element:
     pitch_elem = ET.Element("pitch")
     pc = midi_pitch % 12
@@ -93,7 +96,11 @@ def midi_to_pitch_element(
             use_flats = False
 
     spelling = FLAT_SPELLING if use_flats else SHARP_SPELLING
-    step, alter = spelling[pc]
+    spelled_leading = contextual_leading_tone(midi_pitch, tonic, mode, spelling_chord) if spelling_chord else None
+    if spelled_leading is None:
+        step, alter = spelling[pc]
+    else:
+        step, alter, octave = spelled_leading
 
     step_elem = ET.SubElement(pitch_elem, "step")
     step_elem.text = step
@@ -118,6 +125,7 @@ class NoteSlice:
     tie_start: bool
     tie_stop: bool
     is_rest: bool = False
+    soprano_spelling_chord: str = ""
 
 
 @dataclass
@@ -143,12 +151,16 @@ def make_note_element(
     fifths: int = 0,
     tonic: str = "C",
     mode: str = "Major",
+    *,
+    spelling_chord: str = "",
 ) -> ET.Element:
     note = ET.Element("note")
     if is_rest:
         ET.SubElement(note, "rest")
     else:
-        note.append(midi_to_pitch_element(pitch_num, fifths=fifths, tonic=tonic, mode=mode))
+        note.append(midi_to_pitch_element(
+            pitch_num, fifths=fifths, tonic=tonic, mode=mode, spelling_chord=spelling_chord,
+        ))
 
     dur_elem = ET.SubElement(note, "duration")
     dur_elem.text = str(dur_divs)
@@ -314,6 +326,7 @@ def export_to_musicxml(
         offset_in_measure_q = 0.0
         current_slices = []
 
+    soprano = [to_satb(v)[0] for v in voicings]
     for i, v in enumerate(voicings):
         dur_raw = durations[i] if durations and i < len(durations) else "half"
         if isinstance(dur_raw, dict):
@@ -360,6 +373,8 @@ def export_to_musicxml(
                     tie_start=will_continue,
                     tie_stop=is_continuation,
                     is_rest=False,
+                    soprano_spelling_chord=melodic_spelling_chord(
+                        soprano, i, tonic_str, mode_str, chord_sym or ""),
                 )
             )
 
@@ -429,6 +444,7 @@ def export_to_musicxml(
                 fifths=fifths_val,
                 tonic=tonic_str,
                 mode=mode_str,
+                spelling_chord=s.soprano_spelling_chord,
             )
             measure.append(note)
 
@@ -452,6 +468,7 @@ def export_to_musicxml(
                 fifths=fifths_val,
                 tonic=tonic_str,
                 mode=mode_str,
+                spelling_chord=s.chord_sym or "",
             )
             measure.append(note)
 
@@ -475,6 +492,7 @@ def export_to_musicxml(
                 fifths=fifths_val,
                 tonic=tonic_str,
                 mode=mode_str,
+                spelling_chord=s.chord_sym or "",
             )
             measure.append(note)
 
@@ -498,6 +516,7 @@ def export_to_musicxml(
                 fifths=fifths_val,
                 tonic=tonic_str,
                 mode=mode_str,
+                spelling_chord=s.chord_sym or "",
             )
             measure.append(note)
 
