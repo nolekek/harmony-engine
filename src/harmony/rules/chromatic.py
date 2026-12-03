@@ -92,6 +92,17 @@ def check_false_relation(
         diatonic_pairs.add(((tonic_pc + 7) % 12, (tonic_pc + 8) % 12))
         diatonic_pairs.add(((tonic_pc + 8) % 12, (tonic_pc + 7) % 12))
 
+    # Over the dominant of IV in minor, its third is raised III of the
+    # home key (the local leading tone). IV is a different scale degree,
+    # not a chromatic respelling of that third.
+    if "minor" in mode.lower():
+        raised_third = (tonic_pc + 4) % 12
+        fourth = (tonic_pc + 5) % 12
+        if c_sym in {"DIV", "D7IV"}:
+            diatonic_pairs.add((fourth, raised_third))
+        if p_sym in {"DIV", "D7IV"}:
+            diatonic_pairs.add((raised_third, fourth))
+
     for j, c_pc, c_pitch in c_pcs:
         for i, p_pc, p_pitch in p_pcs:
             # If both pitch classes are diatonic in the current key, this is a diatonic interval (e.g. E-F, B-C),

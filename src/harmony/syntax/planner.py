@@ -5,7 +5,7 @@ from typing import Protocol
 
 from src.harmony.contracts import AnalysisContext, HarmonicPlan
 from src.harmony.core.types import Chord, Key
-from src.harmony.syntax.grammar import HarmonicGrammar, ALL_FUNCTIONS
+from src.harmony.syntax.grammar import HarmonicGrammar, ALL_FUNCTIONS, is_secondary_dominant
 
 
 class PlanProvider(Protocol):
@@ -63,10 +63,10 @@ class FunctionalHarmonyPlanner:
                     cost += 2
             return cost
         self.only_secondary_plans = bool(plans) and not allow_secondary_dominants and all(
-            any(c.function.startswith("DD") for c in p.chords) for p in plans)
+            any(is_secondary_dominant(c.function) for c in p.chords) for p in plans)
         for plan in sorted(plans, key=form_cost):
             if not allow_secondary_dominants:
-                if any(chord.function.startswith("DD") for chord in plan.chords):
+                if any(is_secondary_dominant(chord.function) for chord in plan.chords):
                     continue
             yield plan
 
@@ -86,7 +86,7 @@ class FunctionalHarmonyPlanner:
             note = analysis.context.melody[step]
             allowed = []
             for fn in ALL_FUNCTIONS:
-                if fn == original[step] or (not allow_secondary_dominants and fn.startswith("DD")):
+                if fn == original[step] or (not allow_secondary_dominants and is_secondary_dominant(fn)):
                     continue
                 if step == 0 and fn not in {"T", "t", "T6", "t6"}:
                     continue

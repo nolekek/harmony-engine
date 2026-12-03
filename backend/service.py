@@ -17,7 +17,7 @@ from typing import Any
 from src.harmony.core.types import Key, TimeSignature
 from src.harmony.analysis import analyze_melody
 from src.harmony.orchestration import _ShadowOrchestrator
-from src.harmony.syntax.grammar import HarmonicGrammar
+from src.harmony.syntax.grammar import HarmonicGrammar, is_secondary_dominant
 from src.harmony.solver.viterbi import ViterbiSolver
 from src.harmony.rules.engine import RuleEngine
 from src.harmony.pipeline import Harmonizer
@@ -366,7 +366,7 @@ class HarmonizationService:
             filtered_plans = []
             for plan in all_plans:
                 fns = [c.function for c in plan]
-                if not any(f.startswith("DD") for f in fns):
+                if not any(is_secondary_dominant(f) for f in fns):
                     filtered_plans.append(plan)
             plans_to_try = filtered_plans
             if not plans_to_try:
