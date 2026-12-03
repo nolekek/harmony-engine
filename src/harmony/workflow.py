@@ -438,6 +438,29 @@ class ThreeModuleWorkflow:
                     if ((variant := realize_flow(changed)) and motion(variant) < motion(flow_choice)
                             and soft_penalty(variant) <= soft_penalty(flow_choice)):
                         flow_choice = variant
+            # Compare a short chromatic passage against its applied reading,
+            # without dropping the actual local goals or the original candidate.
+            incumbent = flow_choice or base
+            removed = []
+            for index, alternatives in self.planner.brief_applied_passages(ctx, key, incumbent.chords):
+                if len(removed) >= 3 or time.perf_counter() + 0.055 >= stop:
+                    break
+                best = None
+                old_motion, old_soft = motion(incumbent), soft_penalty(incumbent)
+                for chord in alternatives:
+                    changed = incumbent.chords[:]
+                    changed[index] = chord
+                    if (variant := realize_flow(changed)) and motion(variant) <= old_motion and soft_penalty(variant) <= old_soft:
+                        if best is None or (motion(variant), variant.cost) < (motion(best), best.cost):
+                            best = variant
+                if best is not None:
+                    removed.append({"event": index + 1, "from": incumbent.chords[index].function,
+                                    "to": best.chords[index].function})
+                    incumbent = flow_choice = best
+            if removed:
+                trace.append({"from": "functions", "to": "notes", "reason": "brief_chromatic_passing",
+                              "changes": removed})
+            if flow_choice is not None:
                 retain([flow_choice], analysis)
                 trace.append({"from": "functions", "to": "notes", "reason": "harmonic_rhythm_preferred",
                               "old_motion": motion(base), "new_motion": motion(flow_choice)})

@@ -192,13 +192,21 @@ def contextual_leading_tone(
 def melodic_spelling_chord(
     soprano: Sequence[int], i: int, tonic: str, mode: str, chord: str,
 ) -> str:
-    """Spell a minor tonic's lower neighbor as raised VII, not lowered I."""
-    if ("MINOR" in mode.upper() and chord.upper() in {"T", "T6"}
-            and 0 < i < len(soprano) - 1
-            and soprano[i - 1] == soprano[i + 1] == soprano[i] + 1):
+    """Spelling context only: the rendered function is unchanged."""
+    if not 0 < i < len(soprano) - 1:
+        return chord
+    left, middle, right = soprano[i - 1:i + 2]
+    region = mode.upper()
+    if "MINOR" in region and chord.upper() in {"T", "T6"} and left == right == middle + 1:
         tonic_pc, _ = parse_key({"tonic": tonic, "mode": mode})
-        if soprano[i + 1] % 12 == tonic_pc:
-            return "D"  # Spelling context only; the rendered chord is unchanged.
+        if right % 12 == tonic_pc:
+            return "D"
+    if ("MAJOR" in region and left + 1 == middle == right - 1
+            and chord.upper() in {"T", "T6", "S", "S6", "D", "D6", "II", "II6", "III", "III6", "VI"}):
+        tonic_pc, _ = parse_key({"tonic": tonic, "mode": mode})
+        # Raised II/raised V lead upward in the written melody even
+        # when the event itself is a chromatic passing note.
+        return {3: "D/III", 8: "D/VI"}.get((middle - tonic_pc) % 12, chord)
     return chord
 
 

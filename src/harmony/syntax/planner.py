@@ -4,7 +4,7 @@ from collections.abc import Iterator, Sequence
 from typing import Protocol
 
 from src.harmony.contracts import AnalysisContext, HarmonicPlan
-from src.harmony.core.types import Chord, Key, parse_key
+from src.harmony.core.types import Chord, Key, parse_duration_quarters, parse_key
 from src.harmony.rules.non_chord_tones import classify_nct
 from src.harmony.syntax.grammar import (
     ALL_FUNCTIONS, _FORBIDDEN_INITIAL_FUNCTIONS, HarmonicGrammar,
@@ -170,6 +170,41 @@ class FunctionalHarmonyPlanner:
                     or classify_nct(left["pitch"], middle["pitch"], right["pitch"], vi) != "neighbor"):
                 continue
             yield i - 1, i + 2, Chord("VI")
+
+    @staticmethod
+    def brief_applied_passages(analysis, key, chords):
+        """Try hearing a weak chromatic walk as motion between chordal anchors.
+
+        A local goal that gains duration, begins a phrase, or is repeated
+        remains an independent harmonic event. This is a preference pass,
+        not an exclusion of secondary dominants from the search.
+        """
+        _, mode = parse_key(key)
+        if "MAJOR" not in mode.upper():
+            return
+        melody = analysis.melody
+        grammar = HarmonicGrammar(key)
+        limit = analysis.cadence_windows[-1][0] if analysis.cadence_windows else len(chords)
+        for i in range(1, min(len(chords) - 2, limit - 1)):
+            if chords[i].function not in {"D/III", "D/VI"}:
+                continue
+            left, middle, right, onward = melody[i - 1:i + 3]
+            if (middle["is_downbeat"] or right.get("metric_strength") == 3 or middle.get("metric_strength", 3) > 1
+                    or any(note.get("phrase_boundary") for note in (middle, right, onward))
+                    or not (left["pitch"] + 1 == middle["pitch"] == right["pitch"] - 1)
+                    or not 1 <= abs(onward["pitch"] - right["pitch"]) <= 2
+                    or parse_duration_quarters(right["duration"]) > parse_duration_quarters(middle["duration"])):
+                continue
+            if (left["pitch"] % 12 not in grammar.get_chord_pitch_classes(chords[i - 1].function, key)
+                    or right["pitch"] % 12 not in grammar.get_chord_pitch_classes(chords[i + 1].function, key)):
+                continue
+            eligible = {}
+            for anchor in (chords[i + 1], chords[i - 1]):
+                for fn in (anchor.function, anchor.function.removesuffix("6"), anchor.function + "6"):
+                    if fn in _BRIDGE_TRIADS and middle["pitch"] % 12 not in grammar.get_chord_pitch_classes(fn, key):
+                        eligible.setdefault(fn, Chord(fn))
+            if eligible:
+                yield i, tuple(eligible.values())
 
     @staticmethod
     def cadential_options(analysis, key, seed_plans, *, allow_secondary_dominants):
