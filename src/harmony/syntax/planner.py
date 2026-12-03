@@ -4,8 +4,11 @@ from collections.abc import Iterator, Sequence
 from typing import Protocol
 
 from src.harmony.contracts import AnalysisContext, HarmonicPlan
-from src.harmony.core.types import Chord, Key
-from src.harmony.syntax.grammar import HarmonicGrammar, ALL_FUNCTIONS, is_secondary_dominant
+from src.harmony.core.types import Chord, Key, parse_key
+from src.harmony.syntax.grammar import (
+    ALL_FUNCTIONS, _FORBIDDEN_INITIAL_FUNCTIONS, HarmonicGrammar,
+    allows_leading_tone_candidate, is_secondary_dominant,
+)
 
 
 class PlanProvider(Protocol):
@@ -70,6 +73,35 @@ class FunctionalHarmonyPlanner:
                     continue
             yield plan
 
+
+    @staticmethod
+    def recovery_options(analysis, key, seed_plans):
+        """Generate ordered local function options without fixing a full plan."""
+        grammar = HarmonicGrammar(key)
+        melody = analysis.melody
+        tonic = grammar.get_chord_pitch_classes("T", key)
+        tonic_pc, _ = parse_key(key)
+        options = []
+        for i, note in enumerate(melody):
+            following = melody[i + 1] if i + 1 < len(melody) else None
+            allowed = grammar.get_compatible_chords_for_pitch(
+                note["pitch"], key, is_downbeat=note["is_downbeat"],
+                is_final_cadence=following is None, is_penultimate=i == len(melody) - 2,
+                next_pitch=following["pitch"] if following is not None else None,
+                metric_strength=note.get("metric_strength"),
+                next_metric_strength=following.get("metric_strength") if following is not None else None,
+            )
+            # Keep contextual passing and cadence alternatives already proposed
+            # by the same planner. The strict solver proves actual admissibility.
+            functions = dict.fromkeys(allowed + [plan.chords[i].function for plan in seed_plans])
+            if i == 0:
+                functions = {fn: None for fn in functions if fn not in _FORBIDDEN_INITIAL_FUNCTIONS}
+                if note["pitch"] % 12 in tonic:
+                    functions = {fn: None for fn in functions if fn in {"T", "t", "T6", "t6"}}
+            options.append(tuple(
+                Chord(fn) for fn in functions if allows_leading_tone_candidate(fn, note["pitch"], tonic_pc)
+            ))
+        return grammar, tuple(options)
 
     def revise(self, analysis, key, request, *, allow_secondary_dominants=True, limit=6):
         """Build local alternatives at the diagnosed event, not another blind full pool."""

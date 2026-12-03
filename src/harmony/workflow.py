@@ -1,12 +1,26 @@
 """Bounded request-local analysis, functional planning and note realization."""
 
 from collections import deque
+from copy import copy
 import time
 
 from src.harmony.contracts import HarmonicPlan, RevisionRequest
 from src.harmony.form import MelodyAnalyzer
 from src.harmony.core.types import Chord, Key, TimeSignature
+from src.harmony.rules.engine import RuleEngine
+from src.harmony.solver.reachable import find_reachable_plan
+from src.harmony.solver.viterbi import SolverResult, ViterbiSolver
 from src.harmony.syntax.planner import FunctionalHarmonyPlanner
+
+
+def _proven_failed_prefix(result: SolverResult, plan: HarmonicPlan) -> tuple[Chord, ...] | None:
+    """Summarize an exact strict fixed-plan failure, including its lookahead."""
+    if result.is_success or not result.step_diagnostics:
+        return None
+    steps = (diag.get("step") for diag in result.diagnostics if isinstance(diag, dict))
+    stop = min((i for i in steps if isinstance(i, int) and 0 <= i < len(result.step_diagnostics)), default=None)
+    # Anticipation and cadential gates read the following function.
+    return None if stop is None else plan.chords[:stop + 2]
 
 
 class ThreeModuleWorkflow:
@@ -68,6 +82,23 @@ class ThreeModuleWorkflow:
 
         queue = deque(plans_for_analysis())
         initial_analysis = analysis
+        seed_plans = tuple(queue)
+        solver = self.owner.solver
+        engine = getattr(solver, "rule_engine", None)
+        strict_default = (
+            # Preserve the established short-exercise route. The bounded
+            # fallback serves long HTTP-size requests where paths crowd out choices.
+            16 <= len(analysis.context.melody) <= 128
+            and allow_replanning and allow_secondary_dominants and not relax_hard_gates and not chords
+            and not self.owner._grammar_injected and type(solver) is ViterbiSolver
+            and not {"solve", "_solve_fixed_plan"} & vars(solver).keys()
+            and type(engine) is RuleEngine and engine.style_scorer is None
+            and not {"validate", "compute_initial_cost", "compute_soft_cost",
+                     "compute_functional_cost"} & vars(engine).keys()
+        )
+        exhausted_prefixes = {}
+        skipped_prefixes = 0
+        recovered = False
         analyses_tested = [analysis]
         only_secondary = getattr(self.planner, "only_secondary_plans", False)
         seen = set()
@@ -107,12 +138,50 @@ class ThreeModuleWorkflow:
             if repaired:
                 retain(repaired.solutions, analysis)
 
+        def recover_reachable():
+            nonlocal evaluated, recovered
+            if (recovered or not strict_default or not skipped_prefixes
+                    or analysis is not initial_analysis or solutions or expired() or evaluated >= evaluation_limit):
+                return
+            recovered = True
+            ctx = analysis.context
+            grammar, options = self.planner.recovery_options(ctx, key, seed_plans)
+            stop = time.perf_counter() + 1.5
+            if deadline is not None:
+                stop = min(stop, deadline)
+            # The REST service's engine can be shared among concurrent requests.
+            # Keep range and unison settings isolated during this recovery search.
+            recovery_engine = copy(engine)
+            plan = find_reachable_plan(
+                ctx, key, grammar, options, engine=recovery_engine,
+                allow_adjacent_unisons=allow_adjacent_unisons,
+                deadline=stop, max_states=max_plans * 32,
+            )
+            trace.append({"from": "notes", "to": "functions", "reason": "reachable_prefix_search",
+                          "found_plan": plan is not None})
+            if plan is None or expired():
+                return
+            result = ViterbiSolver(rule_engine=recovery_engine).solve(
+                melody=ctx.melody, chords=plan.chords, key=key,
+                allow_extended_ranges=ctx.effective_extended_ranges,
+                allow_adjacent_unisons=allow_adjacent_unisons,
+            )
+            evaluated += 1
+            if result.is_success and result.voicings:
+                retain([HarmonizationSolution(
+                    chords=list(plan.chords), voicings=result.voicings, cost=result.total_cost,
+                    ascii_score=format_ascii_score(result.voicings, list(plan.chords), key=f"{key.tonic} {key.mode}"),
+                    durations=ctx.durations, time_signature=str(TimeSignature.parse(time_signature)),
+                    metric_info=ctx.metric_info,
+                )], analysis)
+
         def can_tail():
             return (allow_replanning and allow_secondary_dominants and not chords
                     and not expired() and evaluated < evaluation_limit)
 
         while (queue or pending_analyses) and evaluated < direct_limit and not expired():
             if not queue:
+                recover_reachable()
                 # Complete the original function-repair route before comparing
                 # form, so a replacement cannot discard its valid incumbent.
                 if (analysis is initial_analysis and not initial_tail_attempted and not solutions
@@ -154,6 +223,10 @@ class ThreeModuleWorkflow:
             if signature in seen:
                 continue
             seen.add(signature)
+            prefix_cache = exhausted_prefixes.setdefault(id(analysis), set()) if strict_default else set()
+            if any(plan.chords[:len(prefix)] == prefix for prefix in prefix_cache):
+                skipped_prefixes += 1
+                continue
             trace.append({"from": "functions", "to": "notes", "reason": "plan_ready", "revision": analysis.revision,
                           "provenance": plan.provenance})
             result = self.owner.solver.solve(melody=ctx.melody, chords=list(plan.chords), key=key,
@@ -175,6 +248,10 @@ class ThreeModuleWorkflow:
                 trace.append({"from": "notes", "to": "functions", "reason": "plan_search_converged"})
                 continue
             failed.append((list(plan.chords), result))
+            if strict_default:
+                impossible = _proven_failed_prefix(result, plan)
+                if impossible is not None:
+                    prefix_cache.add(impossible)
             request = self._feedback(result, plan, analysis)
             trace.append({"from": "notes", "to": "functions", "reason": "plan_not_realizable",
                           "revision": analysis.revision, "request": request.as_dict()})
@@ -209,6 +286,7 @@ class ThreeModuleWorkflow:
                 support, first_request = pending_analyses.get(target, (0, form_request))
                 pending_analyses[target] = (support + 1, first_request)
 
+        recover_reachable()
         if not solutions and can_tail() and not (analysis is initial_analysis and initial_tail_attempted):
             tail_repair()
         if solutions:
@@ -239,6 +317,9 @@ class ThreeModuleWorkflow:
                 unique.append(sol)
         solutions = unique[:3]
         status = "solved" if solutions else "budget_exhausted" if expired() else "secondary_dominants_disabled" if only_secondary else "revision_limit"
+        if skipped_prefixes:
+            trace.append({"from": "notes", "to": "functions", "reason": "known_unreachable_prefix",
+                          "skipped_plans": skipped_prefixes})
         trace.append({"from": "notes", "to": "coordinator", "reason": status, "evaluated_plans": evaluated})
         return HarmonizationResult(bool(solutions), solutions, solutions[0] if solutions else None,
             message=f"Found {len(solutions)} solutions." if solutions else "Search budget exhausted." if expired() else "No solution found among the evaluated plans within the search limits.",

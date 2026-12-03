@@ -33,6 +33,15 @@ LEADING_TONE_GROUP = {"VII", "VII6", "VII7"}
 SUBDOMINANT_GROUP = {"S", "S6", "S64", "II", "II6", "II65", "II7"}
 SECONDARY_DOMINANT_GROUP = {"DD", "DD7", "DD65", "DD43", "DD2"}
 _SUBDOMINANT_DOMINANT = "D/IV"
+_FORBIDDEN_INITIAL_FUNCTIONS = frozenset({
+    "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
+    "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
+})
+
+
+def allows_leading_tone_candidate(function: str, pitch: int, tonic_pc: int) -> bool:
+    return function != "VII7" or pitch % 12 != (tonic_pc + 11) % 12
+
 
 
 def is_secondary_dominant(symbol: str) -> bool:
@@ -538,9 +547,7 @@ class HarmonicGrammar:
                 ]
             if is_final and not cands and (note.pitch % 12) not in tonic_tones:
                 cands = [fn for fn in ("S", "s", "II", "ii") if (note.pitch % 12) in self.get_chord_pitch_classes(fn, k)]
-            lead_pc = (tonic_pc + 11) % 12
-            if (note.pitch % 12) == lead_pc:
-                cands = [fn for fn in cands if fn != "VII7"]
+            cands = [fn for fn in cands if allows_leading_tone_candidate(fn, note.pitch, tonic_pc)]
 
             # Canon requirement: Initial chord must be T or T6 if soprano is in tonic tones
             if i == 0 and (note.pitch % 12) in tonic_tones:
@@ -861,10 +868,7 @@ class HarmonicGrammar:
                         if (notes[i].pitch % 12) not in scale_pcs and not is_downbeat and cand == prev_fn:
                             trans_score += 4.0
                     else:
-                        if cand in (
-                            "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                            "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                        ):
+                        if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                             continue
                         if (notes[0].pitch % 12) in tonic_tones:
                             if cand in ("T", "t"):
@@ -908,10 +912,7 @@ class HarmonicGrammar:
                                 continue
                             new_beams.append((score - 10.0, path + [cand]))
                         else:
-                            if cand in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[0].pitch % 12) in tonic_tones and cand not in ("T", "t", "T6", "t6"):
                                 continue
@@ -940,10 +941,7 @@ class HarmonicGrammar:
                     else:
                         allowed_finals = _final_fallback_chords(notes[i].pitch, None) if is_final_step else ()
                         for fn in ALL_FUNCTIONS:
-                            if fn in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if fn in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[0].pitch % 12) in tonic_tones and fn not in ("T", "t", "T6", "t6"):
                                 continue
@@ -1089,10 +1087,7 @@ class HarmonicGrammar:
                 for score, path in beams:
                     for cand in cands:
                         if not path:
-                            if cand in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[i].pitch % 12) in tonic_tones:
                                 if cand not in ("T", "t", "T6", "t6"):
