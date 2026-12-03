@@ -499,6 +499,8 @@ def check_deceptive_vi_doubling(
     prev_chord: Any,
     curr_chord: Any,
     key: Any = None,
+    prev_voicing: Any = None,
+    defer_deceptive_doubling: bool = False,
 ) -> list[RuleViolation]:
     """
     In deceptive cadence (D -> VI or D7 -> VI), the third of the VI triad
@@ -516,7 +518,20 @@ def check_deceptive_vi_doubling(
     if not (is_dominant and is_vi):
         return []
 
-    tonic_pc, _ = parse_key(key) if key is not None else (0, "MAJOR")
+    tonic_pc, mode = parse_key(key) if key is not None else (0, "MAJOR")
+    counts = Counter(p % 12 for p in to_satb(curr_voicing))
+    complete_root_doubled = counts == Counter({(tonic_pc + 9) % 12: 2, tonic_pc: 1, (tonic_pc + 4) % 12: 1})
+    # Printed p.120: major D->VI with an inner leading tone need not double I.
+    if prev_sym == "D" and curr_sym == "VI" and "MINOR" not in mode.upper():
+        if defer_deceptive_doubling:
+            return []  # Candidate generation defers only this contextual decision.
+        if prev_voicing is not None and complete_root_doubled:
+            previous = to_satb(prev_voicing)
+            leading = (tonic_pc + 11) % 12
+            if any(previous[i] % 12 == leading for i in (1, 2)) and not any(
+                previous[i] % 12 == leading for i in (0, 3)
+            ):
+                return []
     satb = to_satb(curr_voicing)
     pcs = [p % 12 for p in satb]
     counts = Counter(pcs)
@@ -1025,6 +1040,8 @@ def check_doubling(
     key: Any = None,
     prev_chord: Any = None,
     is_final_chord: bool = False,
+    prev_voicing: Any = None,
+    defer_deceptive_doubling: bool = False,
 ) -> list[RuleViolation]:
     """
     Runs all doubling validation checks relevant to the given chord and context.
@@ -1040,5 +1057,7 @@ def check_doubling(
     violations.extend(check_secondary_dominant_doubling(voicing, chord, key=key))
     violations.extend(check_seventh_chord_doubling(voicing, chord, key=key))
     if prev_chord is not None:
-        violations.extend(check_deceptive_vi_doubling(voicing, prev_chord, chord, key=key))
+        violations.extend(check_deceptive_vi_doubling(voicing, prev_chord, chord, key=key,
+                                                          prev_voicing=prev_voicing,
+                                                          defer_deceptive_doubling=defer_deceptive_doubling))
     return violations

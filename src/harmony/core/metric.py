@@ -59,6 +59,20 @@ def _is_metric_downbeat(
     return False
 
 
+def metric_strength(time_signature: Any, offset: float) -> int:
+    """Relative metrical rank: retain the second/third beat distinction in triple meter."""
+    ts = TimeSignature.parse(time_signature)
+    beat_duration = 4.0 / ts.beat_type
+    beat_float = offset / beat_duration
+    beat = round(beat_float)
+    if abs(beat_float - beat) > 1e-6:
+        return 0
+    patterns = {(3, 4): (3, 2, 1), (3, 8): (3, 2, 1),
+                (4, 4): (3, 1, 2, 1), (4, 2): (3, 1, 2, 1), (6, 8): (3, 1, 1, 2, 1, 1)}
+    pattern = patterns.get((ts.beats, ts.beat_type))
+    return pattern[beat % len(pattern)] if pattern else 3 if beat == 0 else 1
+
+
 class MetricGrid:
     """
     Authoritative Metric Grid representation for melody note sequences and chord slices.
@@ -162,6 +176,7 @@ class MetricGrid:
                 "offset": round(curr_offset, 4),
                 "offset_in_measure": round(curr_offset, 4),
                 "is_downbeat": is_db,
+                "metric_strength": metric_strength(curr_time_sig, curr_offset),
                 "time_signature": curr_time_sig,
                 "time_sig_changed": time_sig_changed,
             })

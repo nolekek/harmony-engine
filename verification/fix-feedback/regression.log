@@ -1,0 +1,164 @@
+...............................................................F........ [ 63%]
+........F....F....F.F....................                                [100%]
+================================== FAILURES ===================================
+_________________________ test_repro_cadence_c_major __________________________
+
+    def test_repro_cadence_c_major():
+        """
+        (1) Melody [60,62,64,65,67,69] (C4, D4, E4, F4, G4, A4) in C Major:
+        Must NOT end in T -> VI (pseudo-deceptive cadence).
+        Must yield a legal harmonization ending in III -> VI (or D -> VI).
+        """
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize([60, 62, 64, 65, 67, 69], key="C Major")
+        assert res.is_success is True, f"Harmonization failed: {res.message}"
+        assert res.best_solution is not None
+    
+        chords = [c.function for c in res.best_solution.chords]
+        assert chords[-1] in ("VI", "vi"), f"Final chord should be VI, got: {chords}"
+        assert chords[-2] not in ("T", "t", "T6", "t6", "T53", "t53"), (
+            f"Final VI cannot be preceded by Tonic: {chords}"
+        )
+        assert chords[-2] in ("III", "iii", "D", "D7", "VII7"), (
+            f"Final VI must be preceded by legal dominant/mediant, got {chords[-2]} in {chords}"
+        )
+>       assert chords == ["T", "II6", "VI", "S6", "III", "VI"], f"Unexpected chord sequence: {chords}"
+E       AssertionError: Unexpected chord sequence: ['T', 'II6', 'T', 'S6', 'III', 'VI']
+E       assert ['T', 'II6', ..., 'III', 'VI'] == ['T', 'II6', ..., 'III', 'VI']
+E         
+E         At index 2 diff: 'T' != 'VI'
+E         Use -v to get more diff
+
+tests\test_final_vi_and_false_relation.py:47: AssertionError
+____________________ test_default_control_melody_identical ____________________
+
+    def test_default_control_melody_identical():
+        """Default harmonization of control melody [64,65,67,64,62,60] must match baseline exactly."""
+        melody = [64, 65, 67, 64, 62, 60]
+        h = Harmonizer()
+        res = h.harmonize(melody, key="C Major")
+        assert res.is_success is True
+        best = res.best_solution
+        assert best is not None
+    
+        expected_chords = ["T", "S6", "D6", "T", "D", "T"]
+        expected_cost = 23.4
+        chords = [c.function for c in best.chords]
+>       assert chords == expected_chords
+E       AssertionError: assert ['T', 'S6', '...I', 'D6', 'T'] == ['T', 'S6', '...'T', 'D', 'T']
+E         
+E         At index 2 diff: 'D' != 'D6'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:78: AssertionError
+________________ test_api_harmonize_default_response_contract _________________
+
+api_client = <starlette.testclient.TestClient object at 0x000001A9D1F7DE50>
+
+    def test_api_harmonize_default_response_contract(api_client):
+        """Default API response must not contain relaxed fields or change baseline results."""
+        payload = {
+            "melody": [{"pitch": p} for p in [64, 65, 67, 64, 62, 60]],
+            "key": {"tonic": "C", "mode": "Major"},
+        }
+        resp = api_client.post("/api/harmonize", json=payload)
+        assert resp.status_code == 200
+        data = resp.json()
+    
+        assert data["is_success"] is True
+        assert "relaxed" not in data
+        top1 = data["candidates"][0]
+        assert "relaxed_violations" not in top1
+>       assert top1["chords"] == ["T", "S6", "D6", "T", "D", "T"]
+E       AssertionError: assert ['T', 'S6', '...I', 'D6', 'T'] == ['T', 'S6', '...'T', 'D', 'T']
+E         
+E         At index 2 diff: 'D' != 'D6'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:186: AssertionError
+__________________ test_golden_reference_identities[c_maj_8] __________________
+
+benchmark = {'name': 'c_maj_8', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S6', 'T', 'S6', 'T', 'II6', ...], ['T', 'S', 'T', 'S', 'T', 'II6', ...], ['T', 'S6', 'T', 'II6', 'T', 'II6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+        assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+    
+        # Verify best solution cost matches
+        assert pytest.approx(res.best_solution.cost, abs=1e-4) == benchmark["expected_best_cost"], (
+            f"Cost mismatch in {benchmark['name']}: "
+            f"got {res.best_solution.cost} vs expected {benchmark['expected_best_cost']}"
+        )
+    
+        # Verify top-3 chord progressions match
+        for idx in range(min(len(actual_top_chords), len(expected_top_chords))):
+>           assert actual_top_chords[idx] == expected_top_chords[idx], (
+                f"Rank {idx+1} chord mismatch in {benchmark['name']}: "
+                f"got {actual_top_chords[idx]} vs expected {expected_top_chords[idx]}"
+            )
+E           AssertionError: Rank 3 chord mismatch in c_maj_8: got ['T', 'S6', 'T', 'S6', 'T', 'II6', 'II6', 'T'] vs expected ['T', 'S6', 'T', 'II6', 'T', 'II6', 'D7', 'T']
+E           assert ['T', 'S6', '...', 'II6', ...] == ['T', 'S6', '...', 'II6', ...]
+E             
+E             At index 3 diff: 'S6' != 'II6'
+E             Use -v to get more diff
+
+tests\test_performance.py:135: AssertionError
+__________________ test_golden_reference_identities[g_maj_7] __________________
+
+benchmark = {'name': 'g_maj_7', 'melody': [71, 69, 71, 72, 71, 69, ...], 'key': 'G Major', 'expected_top_chords': [['T', 'II6', 'T', 'S6', 'T', 'D6', ...], ['T', 'D6', 'T', 'S6', 'T', 'D6', ...], ['T', 'II6', 'T', 'D65', 'T', 'D6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in g_maj_7: got ['T', 'II6', 'T6', 'D43', 'T6', 'D6', 'T'] vs expected ['T', 'II6', 'T', 'S6', 'T', 'D6', 'T']
+E       assert ['T', 'II6', ...6', 'D6', ...] == ['T', 'II6', ...T', 'D6', ...]
+E         
+E         At index 2 diff: 'T6' != 'T'
+E         Use -v to get more diff
+
+tests\test_performance.py:122: AssertionError
+============================== warnings summary ===============================
+D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_final_vi_and_false_relation.py::test_repro_cadence_c_major
+FAILED tests/test_relaxed_modes.py::test_default_control_melody_identical - A...
+FAILED tests/test_relaxed_modes.py::test_api_harmonize_default_response_contract
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_8]
+FAILED tests/test_performance.py::test_golden_reference_identities[g_maj_7]
+5 failed, 108 passed, 1 warning in 26.32s

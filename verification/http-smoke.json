@@ -1,0 +1,1234 @@
+{
+  "is_success": true,
+  "candidates": [
+    {
+      "id": "cand_1",
+      "rank": 1,
+      "cost": 23.4,
+      "chords": [
+        "T",
+        "S6",
+        "D6",
+        "T",
+        "D",
+        "T"
+      ],
+      "progression_preview": "T → S6 → D6 → T → D → T",
+      "description": "Гармонизация в трёх модулях",
+      "time_signature": "4/4",
+      "durations": [
+        "half",
+        "half",
+        "half",
+        "half",
+        "half",
+        "half"
+      ],
+      "voicings": [
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 65,
+          "alto": 60,
+          "tenor": 57,
+          "bass": 45
+        },
+        {
+          "soprano": 67,
+          "alto": 62,
+          "tenor": 55,
+          "bass": 47
+        },
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 62,
+          "alto": 59,
+          "tenor": 55,
+          "bass": 43
+        },
+        {
+          "soprano": 60,
+          "alto": 55,
+          "tenor": 52,
+          "bass": 48
+        }
+      ],
+      "musicxml": "<?xml version=\"1.0\" ?>\n<score-partwise version=\"3.1\">\n  \n  \n  <identification>\n    \n    \n    <creator type=\"composer\">Brigade Harmony Engine</creator>\n    \n  \n  </identification>\n  \n  \n  <part-list>\n    \n    \n    <score-part id=\"P1\">\n      \n      \n      <part-name>SATB Choir</part-name>\n      \n    \n    </score-part>\n    \n  \n  </part-list>\n  \n  \n  <part id=\"P1\">\n    \n    \n    <measure number=\"1\">\n      \n      \n      <attributes>\n        \n        \n        <divisions>4</divisions>\n        \n        \n        <key>\n          \n          \n          <fifths>0</fifths>\n          \n          \n          <mode>major</mode>\n          \n        \n        </key>\n        \n        \n        <time>\n          \n          \n          <beats>4</beats>\n          \n          \n          <beat-type>4</beat-type>\n          \n        \n        </time>\n        \n        \n        <staves>2</staves>\n        \n        \n        <clef number=\"1\">\n          \n          \n          <sign>G</sign>\n          \n          \n          <line>2</line>\n          \n        \n        </clef>\n        \n        \n        <clef number=\"2\">\n          \n          \n          <sign>F</sign>\n          \n          \n          <line>4</line>\n          \n        \n        </clef>\n        \n      \n      </attributes>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>S6</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"2\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D6</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"3\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n  \n  </part>\n  \n\n</score-partwise>\n",
+      "ascii_score": "=== SATB HARMONY SCORE [C Major] (6 chords) ===\n-----------------------------------------------\n#    Soprano (S)   Alto (A)      Tenor (T)     Bass (B)      Function   Spacing   Intervals     \n-------------------------------------------------------------------------------------\n1:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n2:   F4 (65)       C4 (60)       A3 (57)       A2 (45)       S6         Wide      SA:5 AT:3 TB:12\n3:   G4 (67)       D4 (62)       G3 (55)       B2 (47)       D6         Wide      SA:5 AT:7 TB:8\n4:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n5:   D4 (62)       B3 (59)       G3 (55)       G2 (43)       D          Close     SA:3 AT:4 TB:12\n6:   C4 (60)       G3 (55)       E3 (52)       C3 (48)       T          Wide      SA:5 AT:3 TB:4\n-------------------------------------------------------------------------------------\n\n--- Linear Voice Trajectories ---\n  [S] E4   | F4   | G4   | E4   | D4   | C4   |\n  [A] C4   | C4   | D4   | C4   | B3   | G3   |\n  [T] G3   | A3   | G3   | G3   | G3   | E3   |\n  [B] C3   | A2   | B2   | C3   | G2   | C3   |\n  --- -----+------+------+------+------+------+\n  [F] T    | S6   | D6   | T    | D    | T    |\n==============================================="
+    },
+    {
+      "id": "cand_2",
+      "rank": 2,
+      "cost": 23.4,
+      "chords": [
+        "T",
+        "S6",
+        "D6",
+        "T",
+        "D7",
+        "T"
+      ],
+      "progression_preview": "T → S6 → D6 → T → D7 → T",
+      "description": "Гармонизация в трёх модулях",
+      "time_signature": "4/4",
+      "durations": [
+        "half",
+        "half",
+        "half",
+        "half",
+        "half",
+        "half"
+      ],
+      "voicings": [
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 65,
+          "alto": 60,
+          "tenor": 57,
+          "bass": 45
+        },
+        {
+          "soprano": 67,
+          "alto": 62,
+          "tenor": 55,
+          "bass": 47
+        },
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 62,
+          "alto": 59,
+          "tenor": 53,
+          "bass": 43
+        },
+        {
+          "soprano": 60,
+          "alto": 55,
+          "tenor": 52,
+          "bass": 48
+        }
+      ],
+      "musicxml": "<?xml version=\"1.0\" ?>\n<score-partwise version=\"3.1\">\n  \n  \n  <identification>\n    \n    \n    <creator type=\"composer\">Brigade Harmony Engine</creator>\n    \n  \n  </identification>\n  \n  \n  <part-list>\n    \n    \n    <score-part id=\"P1\">\n      \n      \n      <part-name>SATB Choir</part-name>\n      \n    \n    </score-part>\n    \n  \n  </part-list>\n  \n  \n  <part id=\"P1\">\n    \n    \n    <measure number=\"1\">\n      \n      \n      <attributes>\n        \n        \n        <divisions>4</divisions>\n        \n        \n        <key>\n          \n          \n          <fifths>0</fifths>\n          \n          \n          <mode>major</mode>\n          \n        \n        </key>\n        \n        \n        <time>\n          \n          \n          <beats>4</beats>\n          \n          \n          <beat-type>4</beat-type>\n          \n        \n        </time>\n        \n        \n        <staves>2</staves>\n        \n        \n        <clef number=\"1\">\n          \n          \n          <sign>G</sign>\n          \n          \n          <line>2</line>\n          \n        \n        </clef>\n        \n        \n        <clef number=\"2\">\n          \n          \n          <sign>F</sign>\n          \n          \n          <line>4</line>\n          \n        \n        </clef>\n        \n      \n      </attributes>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>S6</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"2\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D6</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"3\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D7</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n  \n  </part>\n  \n\n</score-partwise>\n",
+      "ascii_score": "=== SATB HARMONY SCORE [C Major] (6 chords) ===\n-----------------------------------------------\n#    Soprano (S)   Alto (A)      Tenor (T)     Bass (B)      Function   Spacing   Intervals     \n-------------------------------------------------------------------------------------\n1:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n2:   F4 (65)       C4 (60)       A3 (57)       A2 (45)       S6         Wide      SA:5 AT:3 TB:12\n3:   G4 (67)       D4 (62)       G3 (55)       B2 (47)       D6         Wide      SA:5 AT:7 TB:8\n4:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n5:   D4 (62)       B3 (59)       F3 (53)       G2 (43)       D7         Wide      SA:3 AT:6 TB:10\n6:   C4 (60)       G3 (55)       E3 (52)       C3 (48)       T          Wide      SA:5 AT:3 TB:4\n-------------------------------------------------------------------------------------\n\n--- Linear Voice Trajectories ---\n  [S] E4   | F4   | G4   | E4   | D4   | C4   |\n  [A] C4   | C4   | D4   | C4   | B3   | G3   |\n  [T] G3   | A3   | G3   | G3   | F3   | E3   |\n  [B] C3   | A2   | B2   | C3   | G2   | C3   |\n  --- -----+------+------+------+------+------+\n  [F] T    | S6   | D6   | T    | D7   | T    |\n==============================================="
+    },
+    {
+      "id": "cand_3",
+      "rank": 3,
+      "cost": 23.4,
+      "chords": [
+        "T",
+        "S6",
+        "D6",
+        "T",
+        "D65",
+        "T"
+      ],
+      "progression_preview": "T → S6 → D6 → T → D65 → T",
+      "description": "Гармонизация в трёх модулях",
+      "time_signature": "4/4",
+      "durations": [
+        "half",
+        "half",
+        "half",
+        "half",
+        "half",
+        "half"
+      ],
+      "voicings": [
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 65,
+          "alto": 60,
+          "tenor": 57,
+          "bass": 45
+        },
+        {
+          "soprano": 67,
+          "alto": 62,
+          "tenor": 55,
+          "bass": 47
+        },
+        {
+          "soprano": 64,
+          "alto": 60,
+          "tenor": 55,
+          "bass": 48
+        },
+        {
+          "soprano": 62,
+          "alto": 55,
+          "tenor": 53,
+          "bass": 47
+        },
+        {
+          "soprano": 60,
+          "alto": 55,
+          "tenor": 52,
+          "bass": 48
+        }
+      ],
+      "musicxml": "<?xml version=\"1.0\" ?>\n<score-partwise version=\"3.1\">\n  \n  \n  <identification>\n    \n    \n    <creator type=\"composer\">Brigade Harmony Engine</creator>\n    \n  \n  </identification>\n  \n  \n  <part-list>\n    \n    \n    <score-part id=\"P1\">\n      \n      \n      <part-name>SATB Choir</part-name>\n      \n    \n    </score-part>\n    \n  \n  </part-list>\n  \n  \n  <part id=\"P1\">\n    \n    \n    <measure number=\"1\">\n      \n      \n      <attributes>\n        \n        \n        <divisions>4</divisions>\n        \n        \n        <key>\n          \n          \n          <fifths>0</fifths>\n          \n          \n          <mode>major</mode>\n          \n        \n        </key>\n        \n        \n        <time>\n          \n          \n          <beats>4</beats>\n          \n          \n          <beat-type>4</beat-type>\n          \n        \n        </time>\n        \n        \n        <staves>2</staves>\n        \n        \n        <clef number=\"1\">\n          \n          \n          <sign>G</sign>\n          \n          \n          <line>2</line>\n          \n        \n        </clef>\n        \n        \n        <clef number=\"2\">\n          \n          \n          <sign>F</sign>\n          \n          \n          <line>4</line>\n          \n        \n        </clef>\n        \n      \n      </attributes>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>S6</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"2\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D6</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"3\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D65</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n  \n  </part>\n  \n\n</score-partwise>\n",
+      "ascii_score": "=== SATB HARMONY SCORE [C Major] (6 chords) ===\n-----------------------------------------------\n#    Soprano (S)   Alto (A)      Tenor (T)     Bass (B)      Function   Spacing   Intervals     \n-------------------------------------------------------------------------------------\n1:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n2:   F4 (65)       C4 (60)       A3 (57)       A2 (45)       S6         Wide      SA:5 AT:3 TB:12\n3:   G4 (67)       D4 (62)       G3 (55)       B2 (47)       D6         Wide      SA:5 AT:7 TB:8\n4:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n5:   D4 (62)       G3 (55)       F3 (53)       B2 (47)       D65        Wide      SA:7 AT:2 TB:6\n6:   C4 (60)       G3 (55)       E3 (52)       C3 (48)       T          Wide      SA:5 AT:3 TB:4\n-------------------------------------------------------------------------------------\n\n--- Linear Voice Trajectories ---\n  [S] E4   | F4   | G4   | E4   | D4   | C4   |\n  [A] C4   | C4   | D4   | C4   | G3   | G3   |\n  [T] G3   | A3   | G3   | G3   | F3   | E3   |\n  [B] C3   | A2   | B2   | C3   | B2   | C3   |\n  --- -----+------+------+------+------+------+\n  [F] T    | S6   | D6   | T    | D65  | T    |\n==============================================="
+    }
+  ],
+  "best_candidate": {
+    "id": "cand_1",
+    "rank": 1,
+    "cost": 23.4,
+    "chords": [
+      "T",
+      "S6",
+      "D6",
+      "T",
+      "D",
+      "T"
+    ],
+    "progression_preview": "T → S6 → D6 → T → D → T",
+    "description": "Гармонизация в трёх модулях",
+    "time_signature": "4/4",
+    "durations": [
+      "half",
+      "half",
+      "half",
+      "half",
+      "half",
+      "half"
+    ],
+    "voicings": [
+      {
+        "soprano": 64,
+        "alto": 60,
+        "tenor": 55,
+        "bass": 48
+      },
+      {
+        "soprano": 65,
+        "alto": 60,
+        "tenor": 57,
+        "bass": 45
+      },
+      {
+        "soprano": 67,
+        "alto": 62,
+        "tenor": 55,
+        "bass": 47
+      },
+      {
+        "soprano": 64,
+        "alto": 60,
+        "tenor": 55,
+        "bass": 48
+      },
+      {
+        "soprano": 62,
+        "alto": 59,
+        "tenor": 55,
+        "bass": 43
+      },
+      {
+        "soprano": 60,
+        "alto": 55,
+        "tenor": 52,
+        "bass": 48
+      }
+    ],
+    "musicxml": "<?xml version=\"1.0\" ?>\n<score-partwise version=\"3.1\">\n  \n  \n  <identification>\n    \n    \n    <creator type=\"composer\">Brigade Harmony Engine</creator>\n    \n  \n  </identification>\n  \n  \n  <part-list>\n    \n    \n    <score-part id=\"P1\">\n      \n      \n      <part-name>SATB Choir</part-name>\n      \n    \n    </score-part>\n    \n  \n  </part-list>\n  \n  \n  <part id=\"P1\">\n    \n    \n    <measure number=\"1\">\n      \n      \n      <attributes>\n        \n        \n        <divisions>4</divisions>\n        \n        \n        <key>\n          \n          \n          <fifths>0</fifths>\n          \n          \n          <mode>major</mode>\n          \n        \n        </key>\n        \n        \n        <time>\n          \n          \n          <beats>4</beats>\n          \n          \n          <beat-type>4</beat-type>\n          \n        \n        </time>\n        \n        \n        <staves>2</staves>\n        \n        \n        <clef number=\"1\">\n          \n          \n          <sign>G</sign>\n          \n          \n          <line>2</line>\n          \n        \n        </clef>\n        \n        \n        <clef number=\"2\">\n          \n          \n          <sign>F</sign>\n          \n          \n          <line>4</line>\n          \n        \n        </clef>\n        \n      \n      </attributes>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>F</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>A</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>S6</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"2\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D6</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n    \n    <measure number=\"3\">\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>D</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <note color=\"#2563eb\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>4</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>1</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n        \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>B</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#16a34a\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>2</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>1</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <note color=\"#ea580c\">\n        \n        \n        <pitch>\n          \n          \n          <step>E</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>3</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n      </note>\n      \n      \n      <backup>\n        \n        \n        <duration>16</duration>\n        \n      \n      </backup>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>G</step>\n          \n          \n          <octave>2</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>D</text>\n        </lyric>\n      </note>\n      \n      \n      <note color=\"#dc2626\">\n        \n        \n        <pitch>\n          \n          \n          <step>C</step>\n          \n          \n          <octave>3</octave>\n          \n        \n        </pitch>\n        \n        \n        <duration>8</duration>\n        \n        \n        <voice>4</voice>\n        \n        \n        <type>half</type>\n        \n        \n        <staff>2</staff>\n        \n      \n        <lyric number=\"1\">\n          <text>T</text>\n        </lyric>\n      </note>\n      \n    \n    </measure>\n    \n  \n  </part>\n  \n\n</score-partwise>\n",
+    "ascii_score": "=== SATB HARMONY SCORE [C Major] (6 chords) ===\n-----------------------------------------------\n#    Soprano (S)   Alto (A)      Tenor (T)     Bass (B)      Function   Spacing   Intervals     \n-------------------------------------------------------------------------------------\n1:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n2:   F4 (65)       C4 (60)       A3 (57)       A2 (45)       S6         Wide      SA:5 AT:3 TB:12\n3:   G4 (67)       D4 (62)       G3 (55)       B2 (47)       D6         Wide      SA:5 AT:7 TB:8\n4:   E4 (64)       C4 (60)       G3 (55)       C3 (48)       T          Wide      SA:4 AT:5 TB:7\n5:   D4 (62)       B3 (59)       G3 (55)       G2 (43)       D          Close     SA:3 AT:4 TB:12\n6:   C4 (60)       G3 (55)       E3 (52)       C3 (48)       T          Wide      SA:5 AT:3 TB:4\n-------------------------------------------------------------------------------------\n\n--- Linear Voice Trajectories ---\n  [S] E4   | F4   | G4   | E4   | D4   | C4   |\n  [A] C4   | C4   | D4   | C4   | B3   | G3   |\n  [T] G3   | A3   | G3   | G3   | G3   | E3   |\n  [B] C3   | A2   | B2   | C3   | G2   | C3   |\n  --- -----+------+------+------+------+------+\n  [F] T    | S6   | D6   | T    | D    | T    |\n==============================================="
+  },
+  "message": "Found 3 solutions.",
+  "error": null,
+  "latency_ms": 322.55,
+  "analysis": {
+    "revision": 0,
+    "phrases": [
+      {
+        "start": 0,
+        "end": 6,
+        "reason": "opening",
+        "confidence": "hypothesis"
+      }
+    ],
+    "sections": [
+      {
+        "start": 0,
+        "end": 6,
+        "kind": "phrase_group",
+        "confidence": "hypothesis"
+      }
+    ],
+    "cadence_windows": [
+      {
+        "start": 3,
+        "end": 6
+      }
+    ],
+    "boundaries": [],
+    "interpretation": "heuristic; explicit boundaries take precedence"
+  },
+  "module_trace": [
+    {
+      "from": "analysis",
+      "to": "functions",
+      "reason": "analysis_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 4,
+          "chord": "D43",
+          "blocked": 0,
+          "message": "Step 4 (D43): no candidate voicings found for soprano pitch 62"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 4,
+          "chord": "D43",
+          "blocked": 0,
+          "message": "Step 4 (D43): no candidate voicings found for soprano pitch 62"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 2,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "PARALLEL_DIM5_P5": 1,
+            "RESOLUTION_SEVENTH_DOWN": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 4,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 4,
+          "message": "Step 3 (T6): all 4 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 14,
+            "MELODIC_SEVENTH_LEAP": 9,
+            "VOICE_OVERLAPPING": 8,
+            "HIDDEN_FIFTHS_OCTAVES": 6,
+            "RESOLUTION_D43_TO_T6": 6,
+            "PARALLEL_DIM5_P5": 2
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 4,
+          "message": "Step 3 (T6): all 4 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "HIDDEN_FIFTHS_OCTAVES": 10,
+            "MELODIC_SEVENTH_LEAP": 7,
+            "VOICE_OVERLAPPING": 7,
+            "RESOLUTION_D2_TO_T6": 5,
+            "RESOLUTION_SEVENTH_DOWN": 5
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 2,
+          "chord": "D",
+          "blocked": 3,
+          "message": "Step 2 (D): all 3 candidates blocked by hard-rule violations from step 1.",
+          "blocking_rules": {
+            "PARALLEL_OCTAVES": 10,
+            "VOICE_OVERLAPPING": 7,
+            "MELODIC_SEVENTH_LEAP": 5,
+            "CONTRARY_OCTAVES": 2,
+            "MELODIC_AUGMENTED_INTERVAL": 2
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 2,
+          "chord": "D7",
+          "blocked": 3,
+          "message": "Step 2 (D7): all 3 candidates blocked by hard-rule violations from step 1.",
+          "blocking_rules": {
+            "PARALLEL_OCTAVES": 10,
+            "VOICE_OVERLAPPING": 6,
+            "MELODIC_SEVENTH_LEAP": 5,
+            "CONTRARY_OCTAVES": 2,
+            "MELODIC_AUGMENTED_INTERVAL": 2
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 2,
+            "VOICE_OVERLAPPING": 2,
+            "PARALLEL_DIM5_P5": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 4,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 4,
+          "message": "Step 3 (T6): all 4 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 14,
+            "MELODIC_SEVENTH_LEAP": 9,
+            "VOICE_OVERLAPPING": 8,
+            "HIDDEN_FIFTHS_OCTAVES": 6,
+            "RESOLUTION_D43_TO_T6": 6,
+            "PARALLEL_DIM5_P5": 2
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 4,
+          "message": "Step 3 (T6): all 4 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "HIDDEN_FIFTHS_OCTAVES": 10,
+            "MELODIC_SEVENTH_LEAP": 7,
+            "VOICE_OVERLAPPING": 7,
+            "RESOLUTION_D2_TO_T6": 5,
+            "RESOLUTION_SEVENTH_DOWN": 5
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 1,
+          "chord": "II7",
+          "blocked": 2,
+          "message": "Step 1 (II7): all 2 candidates blocked by hard-rule violations from step 0.",
+          "blocking_rules": {
+            "PARALLEL_FIFTHS": 1,
+            "PARALLEL_OCTAVES": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 1,
+          "chord": "II65",
+          "blocked": 0,
+          "message": "Step 1 (II65): no candidate voicings found for soprano pitch 65"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 0,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 0 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 0,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 0 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 5,
+          "chord": "T",
+          "blocked": 0,
+          "message": "Step 5 (T): no candidate voicings found for soprano pitch 60"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 5,
+          "chord": "T",
+          "blocked": 0,
+          "message": "Step 5 (T): no candidate voicings found for soprano pitch 60"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 4,
+          "chord": "D43",
+          "blocked": 0,
+          "message": "Step 4 (D43): no candidate voicings found for soprano pitch 62"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T6",
+          "blocked": 0,
+          "message": "Step 3 (T6): no candidate voicings found for soprano pitch 64"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 2,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 2,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 2,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 4,
+          "chord": "D43",
+          "blocked": 0,
+          "message": "Step 4 (D43): no candidate voicings found for soprano pitch 62"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "PARALLEL_DIM5_P5": 1,
+            "RESOLUTION_SEVENTH_DOWN": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "PARALLEL_DIM5_P5": 1,
+            "RESOLUTION_SEVENTH_DOWN": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "PARALLEL_DIM5_P5": 1,
+            "RESOLUTION_SEVENTH_DOWN": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 4,
+          "chord": "D43",
+          "blocked": 0,
+          "message": "Step 4 (D43): no candidate voicings found for soprano pitch 62"
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 4,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 4,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "functions",
+      "reason": "plan_not_realizable",
+      "revision": 0,
+      "diagnostics": [
+        {
+          "step": 3,
+          "chord": "T",
+          "blocked": 1,
+          "message": "Step 3 (T): all 1 candidates blocked by hard-rule violations from step 2.",
+          "blocking_rules": {
+            "RESOLUTION_SEVENTH_DOWN": 4,
+            "VOICE_OVERLAPPING": 1
+          }
+        }
+      ]
+    },
+    {
+      "from": "functions",
+      "to": "notes",
+      "reason": "plan_ready",
+      "revision": 0
+    },
+    {
+      "from": "notes",
+      "to": "coordinator",
+      "reason": "solved"
+    }
+  ],
+  "search_status": "solved"
+}

@@ -13,6 +13,8 @@ from src.harmony.rules.spacing import (
     check_voice_ranges as check_voice_ranges,
 )
 
+from src.harmony.rules.context import passing_d43_fifth_pair
+
 VOICE_NAMES = ("Soprano", "Alto", "Tenor", "Bass")
 VOICE_PAIRS = (
     (0, 1),  # S - A
@@ -29,6 +31,9 @@ def check_parallel_fifths_and_octaves(
     curr_voicing: Any,
     prev_chord: Any = None,
     curr_chord: Any = None,
+    prev2_voicing: Any = None,
+    prev2_chord: Any = None,
+    key: Any = None,
 ) -> list[RuleViolation]:
     """
     Checks for parallel pure fifths and pure octaves/unisons across all 6 voice pairs.
@@ -62,7 +67,10 @@ def check_parallel_fifths_and_octaves(
             int_curr = raw_curr % 12
 
             # Catch dim 5th -> perfect 5th in similar motion
-            if int_prev == 6 and int_curr == 7:
+            if int_prev == 6 and int_curr == 7 and not passing_d43_fifth_pair(
+                (v1, v2), prev2_voicing, prev_voicing, curr_voicing,
+                prev2_chord, prev_chord, curr_chord, key
+            ):
                 violations.append(
                     RuleViolation(
                         rule_id="PARALLEL_DIM5_P5",
@@ -584,6 +592,7 @@ def validate_voice_leading(
     curr_chord: Any = None,
     prev2_voicing: Any = None,
     next_voicing: Any = None,
+    prev2_chord: Any = None,
 ) -> list[RuleViolation]:
     """
     Runs full suite of horizontal voice-leading transition checks.
@@ -591,7 +600,8 @@ def validate_voice_leading(
     violations = []
     violations.extend(
         check_parallel_fifths_and_octaves(
-            prev_voicing, curr_voicing, prev_chord=prev_chord, curr_chord=curr_chord
+            prev_voicing, curr_voicing, prev_chord=prev_chord, curr_chord=curr_chord,
+            prev2_voicing=prev2_voicing, prev2_chord=prev2_chord, key=key
         )
     )
     violations.extend(

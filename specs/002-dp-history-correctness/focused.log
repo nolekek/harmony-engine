@@ -1,0 +1,42 @@
+..............................F..F.....                                  [100%]
+================================== FAILURES ===================================
+______________________ test_16_note_scale_harmonization _______________________
+
+    def test_16_note_scale_harmonization():
+        """16-note diatonic scale contour (�����) in C Major must successfully harmonize in < 2500 ms."""
+        mel = [60, 62, 64, 65, 67, 69, 71, 72, 71, 69, 67, 65, 64, 62, 60, 60]
+        harmonizer = Harmonizer()
+        # Warm-up run
+        harmonizer.harmonize([60, 62, 64, 60], key="C Major")
+
+        t_start = time.perf_counter()
+        res = harmonizer.harmonize(mel, key="C Major")
+        elapsed_ms = (time.perf_counter() - t_start) * 1000.0
+
+        assert res.is_success is True, f"Harmonization failed: {res.message}"
+        assert len(res.solutions) > 0, "No solutions returned"
+        assert res.best_solution is not None
+>       assert elapsed_ms < 2500.0, f"16-note scale took {elapsed_ms:.2f} ms (threshold: 2500 ms)"
+E       AssertionError: 16-note scale took 3747.88 ms (threshold: 2500 ms)
+E       assert 3747.8800999997475 < 2500.0
+
+tests\test_long_lines.py:44: AssertionError
+___ test_real_noel_form_revision_improves_actual_satb_and_keeps_its_context ___
+
+    def test_real_noel_form_revision_improves_actual_satb_and_keeps_its_context():
+        case=CASES["noel_13"]
+        original=run(case,form=False)
+        revised=run(case)
+        assert revised.is_success and original.is_success
+>       assert revised.best_solution.cost<original.best_solution.cost
+E       AssertionError: assert 72.4 < 72.4
+E        +  where 72.4 = HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=3, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]).cost
+E        +    where HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=3, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]) = HarmonizationResult(is_success=True, solutions=[HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seve...om': 'notes', 'to': 'coordinator', 'reason': 'solved', 'evaluated_plans': 84}], search_status='solved', diagnostics=[]).best_solution
+E        +  and   72.4 = HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=3, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]).cost
+E        +    where HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False), Chord(function='I...': TimeSignature(beats=3, beat_type=4), 'time_sig_changed': False}], had_relaxed_violations=False, relaxed_rule_ids=[]) = HarmonizationResult(is_success=True, solutions=[HarmonizationSolution(chords=[Chord(function='T', inversion=0, is_seve...om': 'notes', 'to': 'coordinator', 'reason': 'solved', 'evaluated_plans': 68}], search_status='solved', diagnostics=[]).best_solution
+
+tests\test_form_benefit.py:50: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_long_lines.py::test_16_note_scale_harmonization - Assertion...
+FAILED tests/test_form_benefit.py::test_real_noel_form_revision_improves_actual_satb_and_keeps_its_context
+2 failed, 37 passed in 35.86s

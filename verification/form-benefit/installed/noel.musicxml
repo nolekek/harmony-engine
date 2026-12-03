@@ -1,0 +1,1877 @@
+<?xml version="1.0" ?>
+<score-partwise version="3.1">
+  
+  
+  <work>
+    
+    
+    <work-title>Гармонизация в D Major</work-title>
+    
+  
+  </work>
+  
+  
+  <identification>
+    
+    
+    <creator type="composer">Brigade Harmony Engine</creator>
+    
+  
+  </identification>
+  
+  
+  <part-list>
+    
+    
+    <score-part id="P1">
+      
+      
+      <part-name>SATB Choir</part-name>
+      
+    
+    </score-part>
+    
+  
+  </part-list>
+  
+  
+  <part id="P1">
+    
+    
+    <measure number="1">
+      
+      
+      <attributes>
+        
+        
+        <divisions>4</divisions>
+        
+        
+        <key>
+          
+          
+          <fifths>2</fifths>
+          
+          
+          <mode>major</mode>
+          
+        
+        </key>
+        
+        
+        <time>
+          
+          
+          <beats>3</beats>
+          
+          
+          <beat-type>4</beat-type>
+          
+        
+        </time>
+        
+        
+        <staves>2</staves>
+        
+        
+        <clef number="1">
+          
+          
+          <sign>G</sign>
+          
+          
+          <line>2</line>
+          
+        
+        </clef>
+        
+        
+        <clef number="2">
+          
+          
+          <sign>F</sign>
+          
+          
+          <line>4</line>
+          
+        
+        </clef>
+        
+      
+      </attributes>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>E</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>6</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <dot/>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>E</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>6</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <dot/>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>6</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <dot/>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>E</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>T</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>II6</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>6</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <dot/>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>S6</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>C</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>D6</text>
+        </lyric>
+      </note>
+      
+    
+    </measure>
+    
+    
+    <measure number="2">
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>T</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>S6</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>T6</text>
+        </lyric>
+      </note>
+      
+    
+    </measure>
+    
+    
+    <measure number="3">
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>C</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>5</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>5</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>C</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>5</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>E</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>S6</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>2</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>eighth</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>D7</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>T</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>2</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>D</text>
+        </lyric>
+      </note>
+      
+    
+    </measure>
+    
+    
+    <measure number="4">
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>B</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <note color="#2563eb">
+        
+        
+        <pitch>
+          
+          
+          <step>A</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>1</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>1</staff>
+        
+        
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>E</step>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#16a34a">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>4</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>2</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>1</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>G</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <note color="#ea580c">
+        
+        
+        <pitch>
+          
+          
+          <step>F</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>3</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>2</staff>
+        
+      
+      </note>
+      
+      
+      <backup>
+        
+        
+        <duration>12</duration>
+        
+      
+      </backup>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>C</step>
+          
+          
+          <alter>1</alter>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>4</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>quarter</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>VII7</text>
+        </lyric>
+      </note>
+      
+      
+      <note color="#dc2626">
+        
+        
+        <pitch>
+          
+          
+          <step>D</step>
+          
+          
+          <octave>3</octave>
+          
+        
+        </pitch>
+        
+        
+        <duration>8</duration>
+        
+        
+        <voice>4</voice>
+        
+        
+        <type>half</type>
+        
+        
+        <staff>2</staff>
+        
+      
+        <lyric number="1">
+          <text>T</text>
+        </lyric>
+      </note>
+      
+    
+    </measure>
+    
+  
+  </part>
+  
+
+</score-partwise>

@@ -1,4 +1,13 @@
+> DP correction, 2026-11-29: confirmed loss of a feasible triple-history continuation and initial-cache contamination between injected engines are corrected; the default search keeps pairs. The two long Greensleeves controls still fail within the current generated plan pool: empty domains (notably D-natural soprano over the harmonic-minor dominant) and hard-blocked frontiers remain. This is neither a proof of musical impossibility nor a reason to weaken rules. Before/after evidence: specs/002-dp-history-correctness/tasks.md.
+>
+> Separate pre-existing representation issue: `parse_chord_symbol(Chord("D", inversion=2, is_seventh=True))` returns D43, while `required_bass_pc_for` reads the raw function and requires root-position bass. The cache/DP fix preserves the actual validator profile rather than silently changing this figured-bass rule helper. Canonical string/Chord("D43") and alias "D-43" are covered separately by the passing-resolution regression. Unifying rich-Chord figured-bass interpretation remains outside this search-only correction.
+>
+> Update 2026-11-29: the Ode30 bounded-search regression and discarded form incumbent are addressed in FORM_BENEFIT_REPORT.md. Form analysis remains a heuristic; a lower solver cost is not independent certification of musical form. Longer Greensleeves failures remain in the corpus controls.
+
 # KNOWN_ISSUES.md — Brigade Harmony Engine
+
+> Update2026-11-27: four contextual textbook fixes and directed feedback are documented in docs/development/TEXTBOOK_FEEDBACK_REPORT.md. Older HEAD/test counts below are historical. Anticipation part of KI-005 is fixed with next-chord context; remaining NCT/form/search limitations are still open. New corpus evidence shows two functional-feedback gains, no demonstrated form-revision quality gain, and an Ode30 limited-search cost regression; do not interpret this partial audit as full textbook certification.
+
 
 **Дата актуализации:** 2026-11-16  
 **HEAD:** `fe8f94285c48385ec6ff93cb3567652e44066f71`  

@@ -1,0 +1,23 @@
+E702 Multiple statements on one line (semicolon)
+  --> verification\fix-feedback\probe_form.py:19:23
+   |
+17 |  c=cases[name]
+18 |  for n in range(6,min(30,len(c['melody']))+1):
+19 |   clear_solver_cache();clear_candidate_cache()
+   |                       ^
+20 |   def run(form):
+21 |    w=ThreeModuleWorkflow(Harmonizer())
+   |
+
+E701 Multiple statements on one line (colon)
+  --> verification\fix-feedback\probe_form.py:22:15
+   |
+20 |   def run(form):
+21 |    w=ThreeModuleWorkflow(Harmonizer())
+22 |    if not form:w.analyzer.revise=lambda *_:None
+   |               ^
+23 |    return w.run(c['melody'][:n],c['key'],time_signature=c['meter'],max_plans=8,
+24 |     allow_extended_ranges=c.get('extended',False),deadline=time.perf_counter()+1,profile='rest')
+   |
+
+Found 3 errors (1 fixed, 2 remaining).

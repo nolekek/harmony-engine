@@ -1,4 +1,9 @@
+> Current follow-up 2026-11-29: docs/development/FORM_BENEFIT_TASK.md, FORM_BENEFIT_REPORT.md and independent FORM_BENEFIT_REVIEW.md cover comparative form revision and Ode recovery. Preserve earlier audit artifacts. Installed delivery is D:/Harmony.
+
 # HANDOFF — «Бригадное Ядро Гармонизации» (D:\aitraining)
+
+> Current2026-11-27 D:/Harmony task: docs/development/TEXTBOOK_FEEDBACK_TASK.md, TEXTBOOK_FEEDBACK_REPORT.md and independent TEXTBOOK_FEEDBACK_REVIEW.md supersede the historical completion claims below for this scope. Preserve verification/audit-current. Final source uses contextual four-rule corrections and diagnostic requests. Corpus gains/negative findings and actual final gates are recorded in that report.
+
 
 > Точка входа для следующей сессии. Обновлено 2026-11-14 после волны 5 (правила G1/G2 по внешнему аудиту партитуры).
 > Полный план рефакторинга и статусы волн — [REMEDIATION_PLAN.md](REMEDIATION_PLAN.md).

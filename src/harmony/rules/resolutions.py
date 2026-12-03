@@ -12,6 +12,8 @@ from src.harmony.core.types import (
     parse_chord_symbol,
 )
 
+from src.harmony.rules.context import passing_d43_upward_voices
+
 VOICE_NAMES = ("Soprano", "Alto", "Tenor", "Bass")
 DOMINANT_SEVENTH_CHORDS = {"D7", "D65", "D43", "D2"}
 DOMINANT_GROUP = {"D", "D7", "D6", "D65", "D43", "D2"}
@@ -24,6 +26,8 @@ def check_seventh_resolution(
     prev_chord: Any,
     curr_chord: Any = None,
     key: Any = None,
+    prev2_voicing: Any = None,
+    prev2_chord: Any = None,
 ) -> list[RuleViolation]:
     """
     In dominant seventh chords (D7, D65, D43, D2), the seventh (scale degree IV)
@@ -47,11 +51,15 @@ def check_seventh_resolution(
     prev_satb = to_satb(prev_voicing)
     curr_satb = to_satb(curr_voicing)
 
+    passing_upward = passing_d43_upward_voices(prev2_voicing, prev_voicing, curr_voicing,
+                                               prev2_chord, prev_chord, curr_chord, key)
     seventh_present_in_curr = any(curr_satb[v] % 12 == seventh_pc for v in range(4))
 
     violations: list[RuleViolation] = []
     for idx in range(4):
         if prev_satb[idx] % 12 == seventh_pc:
+            if idx in passing_upward:
+                continue
             delta = curr_satb[idx] - prev_satb[idx]
             # If transitioning within DOMINANT_GROUP: allow sustained 7th (delta 0) or transfer
             if is_curr_dominant and (delta == 0 or seventh_present_in_curr or delta in (-1, -2)):
@@ -81,6 +89,8 @@ def check_d43_resolution(
     prev_chord: Any,
     curr_chord: Any,
     key: Any = None,
+    prev2_voicing: Any = None,
+    prev2_chord: Any = None,
 ) -> list[RuleViolation]:
     """
     D43 has the fifth of dominant in the bass (scale degree II).
@@ -148,10 +158,14 @@ def check_d43_resolution(
                 )
             )
 
+    passing_upward = passing_d43_upward_voices(prev2_voicing, prev_voicing, curr_voicing,
+                                               prev2_chord, prev_chord, curr_chord, key)
     # Seventh resolution in upper voices (scale degree IV)
     tonic_pc, _ = parse_key(key) if key is not None else (0, "MAJOR")
     seventh_pc = (tonic_pc + 5) % 12  # Scale degree IV
     for idx in range(3):  # S, A, T
+        if idx in passing_upward:
+            continue
         if prev_satb[idx] % 12 == seventh_pc:
             delta = curr_satb[idx] - prev_satb[idx]
             if delta not in (-1, -2):
@@ -580,6 +594,8 @@ def validate_resolutions(
     prev_chord: Any,
     curr_chord: Any,
     key: Any = None,
+    prev2_voicing: Any = None,
+    prev2_chord: Any = None,
 ) -> list[RuleViolation]:
     """
     Runs all dissonance and tendency tone resolution checks.
@@ -587,12 +603,14 @@ def validate_resolutions(
     violations = []
     violations.extend(
         check_seventh_resolution(
-            prev_voicing, curr_voicing, prev_chord, curr_chord, key=key
+            prev_voicing, curr_voicing, prev_chord, curr_chord, key=key,
+            prev2_voicing=prev2_voicing, prev2_chord=prev2_chord
         )
     )
     violations.extend(
         check_d43_resolution(
-            prev_voicing, curr_voicing, prev_chord, curr_chord, key=key
+            prev_voicing, curr_voicing, prev_chord, curr_chord, key=key,
+            prev2_voicing=prev2_voicing, prev2_chord=prev2_chord
         )
     )
     violations.extend(

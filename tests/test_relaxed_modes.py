@@ -64,7 +64,7 @@ def test_state_generator_allow_adjacent_unisons():
 
 
 def test_default_control_melody_identical():
-    """Default harmonization of control melody [64,65,67,64,62,60] must match baseline exactly."""
+    """Default harmonization of control melody [64,65,67,64,62,60] retains the control snapshot."""
     melody = [64, 65, 67, 64, 62, 60]
     h = Harmonizer()
     res = h.harmonize(melody, key="C Major")

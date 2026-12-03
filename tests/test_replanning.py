@@ -65,12 +65,14 @@ class TestReplanning:
         key = Key("A", "MinorHarmonic")
         res_down = harmonizer.harmonize(m_down, key, allow_replanning=False)
         assert not res_down.is_success
-        assert "rejected by hard voice-leading constraints" in res_down.message
+        assert res_down.search_status == "revision_limit"
+        assert res_down.diagnostics
 
         m_up = [69, 71, 72, 74, 76, 77, 80, 81]
         res_up = harmonizer.harmonize(m_up, key, allow_replanning=False)
         assert not res_up.is_success
-        assert "rejected by hard voice-leading constraints" in res_up.message
+        assert res_up.search_status == "revision_limit"
+        assert res_up.diagnostics
 
     def test_replanning_rescues_stress_test_corner_cases(self, harmonizer):
         """Verifies replanning repairs dead-end progressions (e.g. C minor and G minor L1 melodies)."""

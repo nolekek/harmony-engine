@@ -166,6 +166,8 @@ class MelodyNoteItem(BaseModel):
     is_downbeat: bool | None = None
     duration: str = "half"
     name: str | None = None
+    phrase_boundary: bool | None = None
+    is_phrase_boundary: bool | None = None
 
     @field_validator("duration")
     @classmethod

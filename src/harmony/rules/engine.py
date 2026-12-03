@@ -38,6 +38,9 @@ def check_syntax_rules(
     curr_chord: Any | None,
     is_downbeat: bool = False,
     phrase_boundary: bool = False,
+    metric_strength: float | None = None,
+    next_metric_strength: float | None = None,
+    next_chord: Any = None,
 ) -> list[RuleViolation]:
     """
     Core Brigade syntax rules for harmonic functional progressions:
@@ -65,8 +68,11 @@ def check_syntax_rules(
             )
         )
 
-    # K64 must be on a downbeat
-    if curr_sym == "K64" and not is_downbeat:
+    # Printed p.56: K64 is metrically stronger than its following D/D7.
+    # Without relative context retain the legacy strong-beat requirement.
+    relative_context = metric_strength is not None and next_metric_strength is not None and next_chord is not None
+    metric_ok = (metric_strength > next_metric_strength and parse_chord_symbol(next_chord) in ("D", "D7")) if relative_context else is_downbeat
+    if curr_sym == "K64" and not metric_ok:
         violations.append(
             RuleViolation(
                 rule_id="CADENCE_K64_STRONG_BEAT",
@@ -174,6 +180,8 @@ def check_foreign_tones(
     prev_voicing: Any | None = None,
     next_voicing: Any | None = None,
     is_downbeat: bool = False,
+    next_chord: Any = None,
+    next_soprano_pitch: int | None = None,
 ) -> list[RuleViolation]:
     """
     Hard gate: every sounding pitch must belong to the declared chord unless the
@@ -183,7 +191,7 @@ def check_foreign_tones(
     requires both the previous and the next pitch of the voice; without full
     context the tone cannot be classified and is therefore not flagged.
     """
-    if curr_chord is None or prev_voicing is None or next_voicing is None:
+    if curr_chord is None or prev_voicing is None or (next_voicing is None and next_soprano_pitch is None):
         return []
     tonic_pc, mode = parse_key(key) if key is not None else (0, "MAJOR")
     allowed = chord_tone_pcs(curr_chord, tonic_pc, mode)
@@ -191,21 +199,26 @@ def check_foreign_tones(
         return []
     curr_satb = to_satb(curr_voicing)
     prev_satb = to_satb(prev_voicing)
-    next_satb = to_satb(next_voicing)
+    next_satb = to_satb(next_voicing) if next_voicing is not None else None
+    next_pcs = chord_tone_pcs(next_chord, tonic_pc, mode) if next_chord is not None else None
     sym = parse_chord_symbol(curr_chord)
     violations: list[RuleViolation] = []
     for idx in range(4):
         pitch = curr_satb[idx]
         if pitch % 12 in allowed:
             continue
+        next_pitch = next_satb[idx] if next_satb is not None else next_soprano_pitch if idx == 0 else None
+        if next_pitch is None:
+            continue  # Do not invent the unknown future lower voices.
         nct = classify_nct(
             prev_pitch=prev_satb[idx],
             curr_pitch=pitch,
-            next_pitch=next_satb[idx],
+            next_pitch=next_pitch,
             chord_pcs=allowed,
             is_downbeat=is_downbeat,
+            next_chord_pcs=next_pcs,
         )
-        if nct in ("passing", "neighbor", "suspension"):
+        if nct in ("passing", "neighbor", "suspension", "anticipation"):
             continue
         violations.append(
             RuleViolation(
@@ -281,6 +294,9 @@ class RuleEngine:
         curr_chord: Any | None,
         is_downbeat: bool = False,
         phrase_boundary: bool = False,
+        metric_strength: float | None = None,
+        next_metric_strength: float | None = None,
+        next_chord: Any = None,
     ) -> list[RuleViolation]:
         """
         Validates macro harmonic syntax using the unified check_syntax_rules predicate.
@@ -290,6 +306,7 @@ class RuleEngine:
             curr_chord=curr_chord,
             is_downbeat=is_downbeat,
             phrase_boundary=phrase_boundary,
+            metric_strength=metric_strength, next_metric_strength=next_metric_strength, next_chord=next_chord,
         )
 
     _OPENING_PENALTY: dict[str, float] = {
@@ -491,6 +508,11 @@ class RuleEngine:
         phrase_boundary: bool = False,
         prev2_voicing: Any | None = None,
         next_voicing: Any | None = None,
+        prev2_chord: Any | None = None,
+        next_chord: Any | None = None,
+        next_soprano_pitch: int | None = None,
+        metric_strength: float | None = None,
+        next_metric_strength: float | None = None,
     ) -> ValidationResult:
         """
         Validates transition from prev_voicing to curr_voicing or evaluates
@@ -511,6 +533,7 @@ class RuleEngine:
                 key=key,
                 prev_chord=prev_chord,
                 is_final_chord=is_final_chord,
+                prev_voicing=prev_voicing,
             )
         )
         violations.extend(
@@ -524,6 +547,7 @@ class RuleEngine:
                 prev_voicing=prev_voicing,
                 next_voicing=next_voicing,
                 is_downbeat=is_downbeat,
+                next_chord=next_chord, next_soprano_pitch=next_soprano_pitch,
             )
         )
 
@@ -534,6 +558,7 @@ class RuleEngine:
                 curr_chord,
                 is_downbeat=is_downbeat,
                 phrase_boundary=phrase_boundary,
+                metric_strength=metric_strength, next_metric_strength=next_metric_strength, next_chord=next_chord,
             )
         )
 
@@ -548,6 +573,7 @@ class RuleEngine:
                     prev_chord=prev_chord,
                     curr_chord=curr_chord,
                     prev2_voicing=prev2_voicing,
+                    prev2_chord=prev2_chord,
                 )
             )
             violations.extend(
@@ -557,6 +583,7 @@ class RuleEngine:
                     prev_chord,
                     curr_chord,
                     key=key,
+                    prev2_voicing=prev2_voicing, prev2_chord=prev2_chord,
                 )
             )
             violations.extend(

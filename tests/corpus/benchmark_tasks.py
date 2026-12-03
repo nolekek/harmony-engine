@@ -1,7 +1,8 @@
 """
-Эталонный тестовый корпус задач из Бригадного учебника гармонии
-(Дубовский, Евсеев, Способин, Соколов) с авторскими человеческими решениями.
-Все голосоведения верифицированы RuleEngine по строгим предикатам Бригады.
+Исторический учебный тестовый корпус проекта с фиксированными функциями и SATB.
+Это не проверенные буквальные транскрипции страниц учебника.
+Явный учебный ритм: шесть половинных и целая образуют четыре такта 4/4.
+Прежние числа 4/8 ошибочно читались как 4/8 четвертей на каждую ноту.
 """
 
 from typing import List, Dict, Any
@@ -13,13 +14,13 @@ BENCHMARK_TASKS: List[Dict[str, Any]] = [
         "key": {"tonic": "C", "mode": "Major"},
         "meter": [4, 4],
         "melody": [
-            {"pitch": 64, "duration": 4, "is_downbeat": True},   # E4 (I такт)
-            {"pitch": 65, "duration": 4, "is_downbeat": False},  # F4
-            {"pitch": 64, "duration": 4, "is_downbeat": True},   # E4 (II такт)
-            {"pitch": 65, "duration": 4, "is_downbeat": False},  # F4
-            {"pitch": 64, "duration": 4, "is_downbeat": True},   # E4 (III такт)
-            {"pitch": 62, "duration": 4, "is_downbeat": False},  # D4
-            {"pitch": 60, "duration": 8, "is_downbeat": True},   # C4 (IV такт, каденция)
+            {"pitch": 64, "duration": "half", "is_downbeat": True},   # E4 (I такт)
+            {"pitch": 65, "duration": "half", "is_downbeat": False},  # F4
+            {"pitch": 64, "duration": "half", "is_downbeat": True},   # E4 (II такт)
+            {"pitch": 65, "duration": "half", "is_downbeat": False},  # F4
+            {"pitch": 64, "duration": "half", "is_downbeat": True},   # E4 (III такт)
+            {"pitch": 62, "duration": "half", "is_downbeat": False},  # D4
+            {"pitch": 60, "duration": "whole", "is_downbeat": True},   # C4 (IV такт, каденция)
         ],
         "ground_truth_functions": ["T", "S", "T", "S", "T", "D", "T"],
         "ground_truth_satb": [
@@ -38,13 +39,13 @@ BENCHMARK_TASKS: List[Dict[str, Any]] = [
         "key": {"tonic": "G", "mode": "Major"},
         "meter": [4, 4],
         "melody": [
-            {"pitch": 71, "duration": 4, "is_downbeat": True},   # B4
-            {"pitch": 69, "duration": 4, "is_downbeat": False},  # A4
-            {"pitch": 71, "duration": 4, "is_downbeat": True},   # B4
-            {"pitch": 72, "duration": 4, "is_downbeat": False},  # C5
-            {"pitch": 71, "duration": 4, "is_downbeat": True},   # B4 (K64!)
-            {"pitch": 69, "duration": 4, "is_downbeat": False},  # A4 (D7)
-            {"pitch": 67, "duration": 8, "is_downbeat": True},   # G4 (T)
+            {"pitch": 71, "duration": "half", "is_downbeat": True},   # B4
+            {"pitch": 69, "duration": "half", "is_downbeat": False},  # A4
+            {"pitch": 71, "duration": "half", "is_downbeat": True},   # B4
+            {"pitch": 72, "duration": "half", "is_downbeat": False},  # C5
+            {"pitch": 71, "duration": "half", "is_downbeat": True},   # B4 (K64!)
+            {"pitch": 69, "duration": "half", "is_downbeat": False},  # A4 (D7)
+            {"pitch": 67, "duration": "whole", "is_downbeat": True},   # G4 (T)
         ],
         "ground_truth_functions": ["T", "D", "T", "S", "K64", "D7", "T"],
         "ground_truth_satb": [
@@ -63,13 +64,13 @@ BENCHMARK_TASKS: List[Dict[str, Any]] = [
         "key": {"tonic": "F", "mode": "Major"},
         "meter": [4, 4],
         "melody": [
-            {"pitch": 65, "duration": 4, "is_downbeat": True},   # F4 (T)
-            {"pitch": 67, "duration": 4, "is_downbeat": False},  # G4 (D2)
-            {"pitch": 69, "duration": 4, "is_downbeat": True},   # A4 (T6 - строгое разрешение D2!)
-            {"pitch": 70, "duration": 4, "is_downbeat": False},  # Bb4 (S6)
-            {"pitch": 69, "duration": 4, "is_downbeat": True},   # A4 (K64)
-            {"pitch": 67, "duration": 4, "is_downbeat": False},  # G4 (D7)
-            {"pitch": 65, "duration": 8, "is_downbeat": True},   # F4 (T)
+            {"pitch": 65, "duration": "half", "is_downbeat": True},   # F4 (T)
+            {"pitch": 67, "duration": "half", "is_downbeat": False},  # G4 (D2)
+            {"pitch": 69, "duration": "half", "is_downbeat": True},   # A4 (T6 - строгое разрешение D2!)
+            {"pitch": 70, "duration": "half", "is_downbeat": False},  # Bb4 (S6)
+            {"pitch": 69, "duration": "half", "is_downbeat": True},   # A4 (K64)
+            {"pitch": 67, "duration": "half", "is_downbeat": False},  # G4 (D7)
+            {"pitch": 65, "duration": "whole", "is_downbeat": True},   # F4 (T)
         ],
         "ground_truth_functions": ["T", "D2", "T6", "S6", "K64", "D7", "T"],
         "ground_truth_satb": [
@@ -88,13 +89,13 @@ BENCHMARK_TASKS: List[Dict[str, Any]] = [
         "key": {"tonic": "A", "mode": "MinorHarmonic"},
         "meter": [4, 4],
         "melody": [
-            {"pitch": 69, "duration": 4, "is_downbeat": True},   # A4 (t)
-            {"pitch": 71, "duration": 4, "is_downbeat": False},  # B4 (D)
-            {"pitch": 68, "duration": 4, "is_downbeat": True},   # G#4 (D7 - вводный тон!)
-            {"pitch": 69, "duration": 4, "is_downbeat": False},  # A4 (VI - терцовый тон!)
-            {"pitch": 69, "duration": 4, "is_downbeat": True},   # A4 (s6)
-            {"pitch": 68, "duration": 4, "is_downbeat": False},  # G#4 (D7)
-            {"pitch": 69, "duration": 8, "is_downbeat": True},   # A4 (t)
+            {"pitch": 69, "duration": "half", "is_downbeat": True},   # A4 (t)
+            {"pitch": 71, "duration": "half", "is_downbeat": False},  # B4 (D)
+            {"pitch": 68, "duration": "half", "is_downbeat": True},   # G#4 (D7 - вводный тон!)
+            {"pitch": 69, "duration": "half", "is_downbeat": False},  # A4 (VI - терцовый тон!)
+            {"pitch": 69, "duration": "half", "is_downbeat": True},   # A4 (s6)
+            {"pitch": 68, "duration": "half", "is_downbeat": False},  # G#4 (D7)
+            {"pitch": 69, "duration": "whole", "is_downbeat": True},   # A4 (t)
         ],
         "ground_truth_functions": ["t", "D", "D7", "VI", "s6", "D7", "t"],
         "ground_truth_satb": [

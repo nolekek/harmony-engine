@@ -1,0 +1,11 @@
+{
+  "source_lf_normalized_hashes_match": true,
+  "health": {
+    "status": "ok",
+    "service": "brigade-harmony-web",
+    "version": "1.0.0"
+  },
+  "candidate_count": 3,
+  "best_cost": 9.4,
+  "server_stopped": true
+}

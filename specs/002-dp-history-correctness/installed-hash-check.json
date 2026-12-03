@@ -1,0 +1,26 @@
+{
+  "src/harmony/solver/viterbi.py": {
+    "raw_match": true,
+    "lf_normalized_match": true
+  },
+  "src/harmony/solver/search.py": {
+    "raw_match": true,
+    "lf_normalized_match": true
+  },
+  "src/harmony/solver/realization.py": {
+    "raw_match": true,
+    "lf_normalized_match": true
+  },
+  "src/harmony/solver/state_generator.py": {
+    "raw_match": true,
+    "lf_normalized_match": true
+  },
+  "tests/test_dp_history.py": {
+    "raw_match": false,
+    "lf_normalized_match": true
+  },
+  "verification/fix-feedback/corpus.json": {
+    "raw_match": true,
+    "lf_normalized_match": true
+  }
+}

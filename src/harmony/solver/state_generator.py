@@ -7,7 +7,7 @@ pruning forbidden doublings and textural gaps before passing states to the DP gr
 from typing import Any
 from src.harmony.core.types import Voicing, parse_key
 from src.harmony.rules.spacing import STANDARD_VOICE_RANGES, EXTENDED_VOICE_RANGES
-from src.harmony.rules.doubling import get_triad_tones, check_doubling, required_bass_pc_for
+from src.harmony.rules.doubling import get_triad_tones, check_doubling, required_bass_pc_for, chord_tone_pcs
 from src.harmony.rules.non_chord_tones import classify_nct
 
 # Thread-safe global memoization caches for candidate voicings and static doubling checks
@@ -32,6 +32,7 @@ def generate_candidate_voicings(
     next_soprano: int | None = None,
     is_downbeat: bool = False,
     allow_adjacent_unisons: bool = False,
+    next_chord: Any = None,
 ) -> list[Voicing]:
     """
     Generates all statically valid SATB voicings for a given soprano pitch and chord.
@@ -78,6 +79,7 @@ def generate_candidate_voicings(
         next_soprano,
         bool(is_downbeat),
         bool(allow_adjacent_unisons),
+        str(next_chord),
     )
 
     if cache_key in _CANDIDATE_VOICINGS_CACHE:
@@ -137,8 +139,9 @@ def generate_candidate_voicings(
             next_pitch=next_soprano,
             chord_pcs=allowed_pcs,
             is_downbeat=is_downbeat,
+            next_chord_pcs=chord_tone_pcs(next_chord, tonic_pc, mode) if next_chord is not None else None,
         )
-        if nct_type in ("passing", "neighbor"):
+        if nct_type in ("passing", "neighbor", "anticipation"):
             is_nct = True
         else:
             return []
@@ -208,6 +211,7 @@ def generate_candidate_voicings(
                         key=key,
                         prev_chord=prev_chord,
                         is_final_chord=is_final_chord,
+                        defer_deceptive_doubling=True,
                     )
 
                 if any(viol.is_hard and not (allow_adjacent_unisons and viol.rule_id == "VOICE_UNISON") for viol in doubling_violations):

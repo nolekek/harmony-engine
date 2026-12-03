@@ -1,0 +1,91 @@
+FF.FF                                                                    [100%]
+================================== FAILURES ===================================
+__________ test_candidate_cache_distinguishes_core_chord_inversions ___________
+
+    def test_candidate_cache_distinguishes_core_chord_inversions():
+        from src.harmony.solver.state_generator import clear_candidate_cache, generate_candidate_voicings
+        clear_candidate_cache()
+        root = generate_candidate_voicings(64, Chord("T"), Key.parse("C Major"))
+        inverted = generate_candidate_voicings(64, Chord("T", inversion=1), Key.parse("C Major"))
+        assert root and inverted
+        assert all(v.b % 12 == 0 for v in root)
+>       assert all(v.b % 12 == 4 for v in inverted)
+E       assert False
+E        +  where False = all(<generator object test_candidate_cache_distinguishes_core_chord_inversions.<locals>.<genexpr> at 0x000002C231AEACF0>)
+
+tests\test_dp_history.py:130: AssertionError
+___________ test_initial_cache_distinguishes_rich_chord_inversions ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002C231C595B0>
+
+    def test_initial_cache_distinguishes_rich_chord_inversions(monkeypatch):
+        monkeypatch.setattr(viterbi, "generate_candidate_voicings", lambda **_: [Voicing(64, 60, 55, 48)])
+        clear_solver_cache()
+        solver = ViterbiSolver()
+        assert solver.solve([64], [Chord("T")]).is_success
+>       assert not solver.solve([64], [Chord("T", inversion=1)]).is_success
+E       AssertionError: assert not True
+E        +  where True = SolverResult(is_success=True, voicings=[Voicing(soprano=64, alto=60, tenor=55, bass=48)], total_cost=1.4, diagnostics=...oprano_pitch=64, candidates_count=1, reachable_candidates_count=1)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+E        +    where SolverResult(is_success=True, voicings=[Voicing(soprano=64, alto=60, tenor=55, bass=48)], total_cost=1.4, diagnostics=...oprano_pitch=64, candidates_count=1, reachable_candidates_count=1)], had_relaxed_violations=False, relaxed_rule_ids=[]) = solve([64], [Chord(function='T', inversion=1, is_seventh=False, is_downbeat=False)])
+E        +      where solve = <src.harmony.solver.viterbi.ViterbiSolver object at 0x000002C231BB2510>.solve
+
+tests\test_dp_history.py:138: AssertionError
+_____ test_passing_d43_factor_guard_uses_the_normalized_chord[dominant1] ______
+
+dominant = Chord(function='D', inversion=2, is_seventh=True, is_downbeat=False)
+
+    @pytest.mark.parametrize("dominant", [Chord("D43"), Chord("D", inversion=2, is_seventh=True), Chord("D-43")])
+    def test_passing_d43_factor_guard_uses_the_normalized_chord(dominant):
+        from src.harmony.solver.realization import TransitionLayer
+        from src.harmony.solver.search import _search_pairs
+        from src.harmony.solver.viterbi import SolverStepDiagnostic
+        key, tonic, tonic6 = Key.parse("C Major"), Chord("T"), Chord("T6")
+        lattice = [[Voicing(76, 72, 67, 48)], [Voicing(77, 71, 67, 50)], [Voicing(79, 72, 67, 52)]]
+        engine = RuleEngine()
+        layers = [TransitionLayer(engine, tonic, dominant, key, False, False, False, False, False, False),
+                  TransitionLayer(engine, dominant, tonic6, key, False, False, False, False, False, False,
+                                  prev2_chord=tonic)]
+        # This is the textbook's nonfinal T�D43�T6 passage, not a cadence on T6.
+        steps = [SolverStepDiagnostic(i, c.function, domain[0].s, 1, 1)
+                 for i, (c, domain) in enumerate(zip([tonic, dominant, tonic6], lattice))]
+        initial = [engine.compute_initial_cost(lattice[0][0], tonic, key)]
+        expected = exhaustive(lattice, layers, initial, [[]], steps)
+        actual = _search_pairs(lattice, layers, initial, [[]], steps)
+>       assert expected.is_success
+E       AssertionError: assert False
+E        +  where False = SolverResult(is_success=False, voicings=None, total_cost=inf, diagnostics=[], message='', step_diagnostics=[SolverStep...oprano_pitch=79, candidates_count=1, reachable_candidates_count=1)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+
+tests\test_dp_history.py:158: AssertionError
+_____ test_passing_d43_factor_guard_uses_the_normalized_chord[dominant2] ______
+
+dominant = Chord(function='D-43', inversion=0, is_seventh=False, is_downbeat=False)
+
+    @pytest.mark.parametrize("dominant", [Chord("D43"), Chord("D", inversion=2, is_seventh=True), Chord("D-43")])
+    def test_passing_d43_factor_guard_uses_the_normalized_chord(dominant):
+        from src.harmony.solver.realization import TransitionLayer
+        from src.harmony.solver.search import _search_pairs
+        from src.harmony.solver.viterbi import SolverStepDiagnostic
+        key, tonic, tonic6 = Key.parse("C Major"), Chord("T"), Chord("T6")
+        lattice = [[Voicing(76, 72, 67, 48)], [Voicing(77, 71, 67, 50)], [Voicing(79, 72, 67, 52)]]
+        engine = RuleEngine()
+        layers = [TransitionLayer(engine, tonic, dominant, key, False, False, False, False, False, False),
+                  TransitionLayer(engine, dominant, tonic6, key, False, False, False, False, False, False,
+                                  prev2_chord=tonic)]
+        # This is the textbook's nonfinal T�D43�T6 passage, not a cadence on T6.
+        steps = [SolverStepDiagnostic(i, c.function, domain[0].s, 1, 1)
+                 for i, (c, domain) in enumerate(zip([tonic, dominant, tonic6], lattice))]
+        initial = [engine.compute_initial_cost(lattice[0][0], tonic, key)]
+        expected = exhaustive(lattice, layers, initial, [[]], steps)
+        actual = _search_pairs(lattice, layers, initial, [[]], steps)
+        assert expected.is_success
+>       assert actual.is_success and actual.total_cost == pytest.approx(expected.total_cost)
+E       AssertionError: assert (False)
+E        +  where False = SolverResult(is_success=False, voicings=None, total_cost=inf, diagnostics=[{'step': 2, 'chord': 'T6', 'blocked': 1, 'm...oprano_pitch=79, candidates_count=1, reachable_candidates_count=0)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+
+tests\test_dp_history.py:159: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_dp_history.py::test_candidate_cache_distinguishes_core_chord_inversions
+FAILED tests/test_dp_history.py::test_initial_cache_distinguishes_rich_chord_inversions
+FAILED tests/test_dp_history.py::test_passing_d43_factor_guard_uses_the_normalized_chord[dominant1]
+FAILED tests/test_dp_history.py::test_passing_d43_factor_guard_uses_the_normalized_chord[dominant2]
+4 failed, 1 passed, 13 deselected in 0.49s

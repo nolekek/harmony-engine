@@ -1,0 +1,276 @@
+[
+  {
+    "case": "ode_15",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 63.85,
+    "ms": 368
+  },
+  {
+    "case": "ode_15",
+    "action": "split_phrase:4",
+    "boundaries": [
+      4
+    ],
+    "cost": 47.05,
+    "ms": 347
+  },
+  {
+    "case": "ode_15",
+    "action": "split_phrase:8",
+    "boundaries": [
+      8
+    ],
+    "cost": 63.85,
+    "ms": 355
+  },
+  {
+    "case": "noel_13",
+    "action": "initial",
+    "boundaries": [
+      3,
+      7,
+      10
+    ],
+    "cost": 76.4,
+    "ms": 114
+  },
+  {
+    "case": "noel_13",
+    "action": "merge_phrase:3",
+    "boundaries": [
+      7,
+      10
+    ],
+    "cost": 76.4,
+    "ms": 99
+  },
+  {
+    "case": "noel_13",
+    "action": "merge_phrase:7",
+    "boundaries": [
+      3,
+      10
+    ],
+    "cost": 70.4,
+    "ms": 124
+  },
+  {
+    "case": "noel_13",
+    "action": "merge_phrase:10",
+    "boundaries": [
+      3,
+      7
+    ],
+    "cost": 73.4,
+    "ms": 125
+  },
+  {
+    "case": "noel_25",
+    "action": "initial",
+    "boundaries": [
+      3,
+      7,
+      10,
+      13,
+      16
+    ],
+    "cost": 123.4,
+    "ms": 276
+  },
+  {
+    "case": "noel_25",
+    "action": "merge_phrase:3",
+    "boundaries": [
+      7,
+      10,
+      13,
+      16
+    ],
+    "cost": 123.4,
+    "ms": 259
+  },
+  {
+    "case": "noel_25",
+    "action": "merge_phrase:7",
+    "boundaries": [
+      3,
+      10,
+      13,
+      16
+    ],
+    "cost": 128.4,
+    "ms": 247
+  },
+  {
+    "case": "noel_25",
+    "action": "merge_phrase:10",
+    "boundaries": [
+      3,
+      7,
+      13,
+      16
+    ],
+    "cost": 123.4,
+    "ms": 260
+  },
+  {
+    "case": "noel_25",
+    "action": "merge_phrase:13",
+    "boundaries": [
+      3,
+      7,
+      10,
+      16
+    ],
+    "cost": 109.4,
+    "ms": 247
+  },
+  {
+    "case": "noel_25",
+    "action": "merge_phrase:16",
+    "boundaries": [
+      3,
+      7,
+      10,
+      13
+    ],
+    "cost": 123.4,
+    "ms": 259
+  },
+  {
+    "case": "noel_25",
+    "action": "split_phrase:23",
+    "boundaries": [
+      3,
+      7,
+      10,
+      13,
+      16,
+      23
+    ],
+    "cost": 123.4,
+    "ms": 268
+  },
+  {
+    "case": "greensleeves_18_extended",
+    "action": "initial",
+    "boundaries": [],
+    "cost": null,
+    "ms": 11
+  },
+  {
+    "case": "greensleeves_18_extended",
+    "action": "split_phrase:5",
+    "boundaries": [
+      5
+    ],
+    "cost": null,
+    "ms": 244
+  },
+  {
+    "case": "greensleeves_18_extended",
+    "action": "split_phrase:10",
+    "boundaries": [
+      10
+    ],
+    "cost": null,
+    "ms": 7
+  },
+  {
+    "case": "greensleeves_18_extended",
+    "action": "split_phrase:15",
+    "boundaries": [
+      15
+    ],
+    "cost": null,
+    "ms": 14
+  },
+  {
+    "case": "greensleeves_18_extended",
+    "action": "split_phrase:16",
+    "boundaries": [
+      16
+    ],
+    "cost": null,
+    "ms": 8
+  },
+  {
+    "case": "ode_15_closing2bars",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 24.0,
+    "ms": 115
+  },
+  {
+    "case": "ode_30_closing2bars",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 19.5,
+    "ms": 107
+  },
+  {
+    "case": "greensleeves_18_closing2bars",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 37.0,
+    "ms": 53
+  },
+  {
+    "case": "greensleeves_18_closing2bars",
+    "action": "split_phrase:5",
+    "boundaries": [
+      5
+    ],
+    "cost": 37.0,
+    "ms": 56
+  },
+  {
+    "case": "greensleeves_18_closing2bars",
+    "action": "split_phrase:6",
+    "boundaries": [
+      6
+    ],
+    "cost": 37.0,
+    "ms": 54
+  },
+  {
+    "case": "greensleeves_36_closing2bars",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 36.75,
+    "ms": 54
+  },
+  {
+    "case": "noel_13_closing2bars",
+    "action": "initial",
+    "boundaries": [
+      3
+    ],
+    "cost": 27.8,
+    "ms": 85
+  },
+  {
+    "case": "noel_13_closing2bars",
+    "action": "merge_phrase:3",
+    "boundaries": [],
+    "cost": 30.4,
+    "ms": 81
+  },
+  {
+    "case": "noel_25_closing2bars",
+    "action": "initial",
+    "boundaries": [],
+    "cost": 18.75,
+    "ms": 43
+  },
+  {
+    "case": "noel_25_closing2bars",
+    "action": "split_phrase:3",
+    "boundaries": [
+      3
+    ],
+    "cost": 20.75,
+    "ms": 50
+  }
+]

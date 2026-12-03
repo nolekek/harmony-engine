@@ -1,0 +1,12 @@
+Browser: sections, concrete requests, actual API solve and MusicXML download passed
+Starting server 1/1: D:/Harmony/.venv/Scripts/python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8766
+Waiting for server on port 8766...
+Server ready on port 8766
+
+All 1 server(s) ready
+Running: uv run --no-project --with playwright --python D:/Harmony/.venv/Scripts/python.exe python verification/fix-feedback/browser_check.py
+
+
+Stopping 1 server(s)...
+Server 1 stopped
+All servers stopped

@@ -1,4 +1,13 @@
+> DP correction, 2026-11-29: the default fixed-plan solver now keeps the two last voicings; the incorrect single-predecessor recurrence is removed. Existing rule predicates and generated domains are retained. Standard strict factors are reused only with their full context; relaxed/custom engines retain full evaluation. Exactness is limited to a completed search on that generated fixed-plan lattice. Grammar beams, plan/session limits, deadlines and the solver/grader context profiles still limit end-to-end guarantees. Evidence and review: specs/002-dp-history-correctness/tasks.md.
+>
+> Update 2026-11-29: bounded form comparisons retain all original incumbents and their generating analysis. Up to two diagnostic-supported alternatives share the request budget; returned top-three solutions use only the winning form. See docs/development/FORM_BENEFIT_REPORT.md.
+
 # ARCHITECTURE.md — Brigade Harmony Engine
+
+> Update 2026-11-27: approved textbook context now travels through functional grammar, candidate generation, solver and grader. Form analysis records metric/melodic evidence and section hypotheses. Structured revision requests identify the failed event and blocking rules; original plans run before bounded local patches and supported form revision. See docs/development/TEXTBOOK_FEEDBACK_TASK.md and TEXTBOOK_FEEDBACK_REPORT.md.
+
+
+> Working edition, 2026-11-26: the default REST/Python route now uses MelodyAnalyzer (`form.py`), FunctionalHarmonyPlanner (`syntax/planner.py`) and the SATB solver, coordinated by `workflow.py`. It supports bounded cross-module revision and exposes phrase hypotheses/cadence windows and trace. Explicit decisions are retained; musical validators are unchanged. The M4 exact shadow path remains opt-in. See `docs/development/THREE_MODULE_TASK.md` for the user-approved architectural scope and `THREE_MODULE_REPORT.md` in the same directory for evidence. Earlier counts/HEAD below are historical.
 
 **Проект:** `harmony` 0.1.0  
 **Ветка / HEAD на момент проверки:** `master` / `fe8f94285c48385ec6ff93cb3567652e44066f71`  

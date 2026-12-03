@@ -68,6 +68,7 @@ export function App() {
     setRelaxHardGates,
     isHarmonizing,
     latencyMs,
+    moduleReport,
     candidates,
     selectedCandidate,
     errorMessage,
@@ -222,6 +223,73 @@ export function App() {
             </div>
 
             <div className="flex-1 min-w-0 space-y-5">
+              {moduleReport && <section className="rounded-xl border border-border bg-surface-elevated p-5 text-sm space-y-3">
+                <h2 className="font-semibold">Мелодия → функции → ноты</h2>
+                <p>Предполагаемые фразы (номера нот): {moduleReport.analysis?.phrases?.map((p) => `${p.start + 1}–${p.end}${p.reason === "explicit" ? " (задано вами)" : " (предположение)"}`).join("; ") || "не определены"}.</p>
+                {moduleReport.analysis?.sections && moduleReport.analysis.sections.length > 0 && <div>
+                  <h3 className="font-medium">Крупные разделы мелодии</h3>
+                  <ul className="mt-1 space-y-1">
+                    {moduleReport.analysis.sections.map((section, i) => {
+                      const kinds: Record<string, string> = {
+                        period_candidate: "возможный период",
+                        closed_section_candidate: "возможный завершённый раздел",
+                        open_section: "открытый раздел",
+                      };
+                      const evidenceNames: Record<string, string> = {
+                        related_openings: "похожие начала фраз",
+                        dominant_then_tonic_close: "сначала доминантовое, затем тоническое завершение",
+                        tonic_close: "тоническое завершение",
+                        contrasting_next_opening: "следующая фраза начинается иначе",
+                        remaining_material: "оставшийся материал мелодии",
+                      };
+                      const evidence = section.evidence.map((item) => evidenceNames[item] || item).join("; ");
+                      return <li key={`${section.start}-${section.end}-${i}`}>
+                        Ноты {section.start + 1}–{section.end}: {kinds[section.kind] || section.kind}{evidence ? ` (${evidence})` : ""}.
+                      </li>;
+                    })}
+                  </ul>
+                </div>}
+                <p>{moduleReport.search_status === "solved" ? "Решение найдено." : "Поиск завершён без решения в заданных пределах."}</p>
+                <details><summary className="cursor-pointer">Как модули передавали задачу</summary>
+                  <ol className="mt-2 space-y-1">{moduleReport.module_trace?.map((step, i) => {
+                    const names: Record<string, string> = { analysis: "Анализ мелодии", functions: "Функции", notes: "Ноты", coordinator: "Общий процесс" };
+                    const reasons: Record<string, string> = { analysis_ready: "Разметка готова", plan_ready: "План функций передан для подбора нот", plan_realized: "План удалось разложить на четыре голоса", plan_search_converged: "Поиск остановлен после стабилизации найденных вариантов", plan_not_realizable: "Для этого плана ноты не сложились — нужен другой план", no_plan: "Не удалось составить план — пересмотр разметки", plans_not_realizable: "Планы не подошли — пересмотр разметки", local_function_repair: "Замена функций в проблемном месте", targeted_function_repair: "Подбор другой функции рядом с проблемной нотой", diagnostic_form_revision: "Проверяем другую границу фраз по найденной ошибке", form_revision_selected: "Новая разметка улучшила результат — оставляем её", form_revision_rejected: "Новая разметка не улучшила результат — оставляем прежнее решение", solved: "Готово", revision_limit: "Достигнут предел пересмотров", budget_exhausted: "Время поиска закончилось", explicit_relaxed_retry: "Повтор с явно разрешёнными послаблениями" };
+                    const request = step.request;
+                    const ruleNames: Record<string, string> = {
+                      NO_CANDIDATES: "для аккорда нет подходящего расположения голосов",
+                      SYNTAX_NO_D_TO_S: "доминанта переходит в субдоминанту внутри фразы",
+                      PARALLEL_OCTAVES: "параллельные октавы",
+                      PARALLEL_FIFTHS: "параллельные квинты",
+                      PARALLEL_DIM5_P5: "запрещённый переход из уменьшённой квинты в чистую",
+                      VOICE_OVERLAPPING: "голос заходит в область соседнего голоса",
+                      MELODIC_AUGMENTED_INTERVAL: "увеличенный интервал в одном из голосов",
+                      MELODIC_SEVENTH_LEAP: "скачок на септиму в одном из голосов",
+                      MELODIC_TWO_LEAPS_SAME_DIRECTION: "два скачка подряд в одну сторону",
+                      RESOLUTION_SEVENTH_DOWN: "септима предыдущего аккорда не разрешилась как требуется",
+                      CADENCE_K64_STRONG_BEAT: "K64 стоит недостаточно сильно относительно доминанты",
+                    };
+                    const explanation = request?.rule_ids?.reduce((text, rule) => text.replaceAll(rule, ruleNames[rule] || "ограничение голосоведения"), request.explanation || "") || request?.explanation;
+                    const actionNames: Record<string, string> = {
+                      change_functions: "изменить функции",
+                      split_phrase: "разделить фразу",
+                      merge_phrase: "объединить фразы",
+                      input_constraint: "проверить ограничение исходных данных",
+                    };
+                    return <li key={i}>
+                      {names[step.from] || step.from} → {names[step.to] || step.to}: {reasons[step.reason] || step.reason}
+                      {request && <div className="ml-4 text-text-muted">
+                        {request.step !== undefined && <span>Проблемная нота №{request.step + 1}. </span>}
+                        {request.action && <span>Действие: {actionNames[request.action] || request.action}. </span>}
+                        {explanation && <span>{explanation} </span>}
+                        {request.rule_ids && request.rule_ids.length > 0 && <details className="inline-block">
+                          <summary className="cursor-pointer inline">Правила: {request.rule_ids.length}</summary>
+                          <span className="ml-1 font-mono">{request.rule_ids.join(", ")}</span>
+                        </details>}
+                      </div>}
+                    </li>;
+                  })}</ol>
+                </details>
+              </section>}
               <Suspense fallback={ScoreFallback}>
                 <ScoreDisplay
                   musicxml={harmonizerScore.musicxml}

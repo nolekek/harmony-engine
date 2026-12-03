@@ -1,0 +1,72 @@
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:12:1
+   |
+10 | ROOT = Path(__file__).resolve().parents[2]
+11 | sys.path.insert(0, str(ROOT))
+12 | from src.harmony.pipeline import Harmonizer
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 | from src.harmony.rules.engine import RuleEngine
+14 | from src.harmony.solver.viterbi import clear_solver_cache
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:13:1
+   |
+11 | sys.path.insert(0, str(ROOT))
+12 | from src.harmony.pipeline import Harmonizer
+13 | from src.harmony.rules.engine import RuleEngine
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 | from src.harmony.solver.viterbi import clear_solver_cache
+15 | from src.harmony.solver.state_generator import clear_candidate_cache
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:14:1
+   |
+12 | from src.harmony.pipeline import Harmonizer
+13 | from src.harmony.rules.engine import RuleEngine
+14 | from src.harmony.solver.viterbi import clear_solver_cache
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | from src.harmony.solver.state_generator import clear_candidate_cache
+16 | from src.harmony.workflow import ThreeModuleWorkflow
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:15:1
+   |
+13 | from src.harmony.rules.engine import RuleEngine
+14 | from src.harmony.solver.viterbi import clear_solver_cache
+15 | from src.harmony.solver.state_generator import clear_candidate_cache
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 | from src.harmony.workflow import ThreeModuleWorkflow
+17 | from src.harmony.export.midi import export_to_midi
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:16:1
+   |
+14 | from src.harmony.solver.viterbi import clear_solver_cache
+15 | from src.harmony.solver.state_generator import clear_candidate_cache
+16 | from src.harmony.workflow import ThreeModuleWorkflow
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+17 | from src.harmony.export.midi import export_to_midi
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> verification\fix-feedback\compare_final.py:17:1
+   |
+15 | from src.harmony.solver.state_generator import clear_candidate_cache
+16 | from src.harmony.workflow import ThreeModuleWorkflow
+17 | from src.harmony.export.midi import export_to_midi
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |
+19 | OUT = Path(__file__).resolve().parent
+   |
+help: Move module level imports to top of file
+
+Found 6 errors.

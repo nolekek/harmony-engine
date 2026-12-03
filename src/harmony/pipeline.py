@@ -9,12 +9,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import time
 
+from src.harmony.analysis import analyze_melody
+from src.harmony.orchestration import _ShadowOrchestrator
 from src.harmony.core.types import (
     Voicing,
     Key,
     Chord,
     TimeSignature,
-    calculate_metric_structure,
     parse_key,
 )
 from src.harmony.rules.engine import RuleEngine
@@ -71,6 +72,9 @@ class HarmonizationResult:
     had_relaxed_violations: bool = False
     relaxed_rule_ids: list[str] = field(default_factory=list)
     auto_extended_ranges: bool = False
+    analysis: dict[str, Any] = field(default_factory=dict)
+    module_trace: list[dict[str, Any]] = field(default_factory=list)
+    search_status: str = "unknown"
     # Defect #8 (additive): solver diagnostics of failed plans on failure; empty on success.
     diagnostics: list[dict[str, Any]] = field(default_factory=list)
 
@@ -89,9 +93,29 @@ class Harmonizer:
     ):
         self.rule_engine = rule_engine or RuleEngine()
         self.solver = solver or ViterbiSolver(rule_engine=self.rule_engine)
+        self._grammar_injected = grammar is not None
         self.grammar = grammar or HarmonicGrammar()
+        self._shadow: _ShadowOrchestrator | None = None
 
     def harmonize(
+        self, melody, key, chords=None, time_signature="4/4", max_plans=60,
+        allow_extended_ranges=False, allow_replanning=True,
+        allow_adjacent_unisons=False, relax_hard_gates=False,
+        *, allow_secondary_dominants=True, deadline=None, profile="python",
+    ) -> HarmonizationResult:
+        from src.harmony.workflow import ThreeModuleWorkflow
+        if self._shadow is not None:
+            return self._harmonize_legacy(
+                melody, key, chords, time_signature, max_plans,
+                allow_extended_ranges, allow_replanning,
+                allow_adjacent_unisons, relax_hard_gates)
+        return ThreeModuleWorkflow(self).run(
+            melody, key, chords, time_signature, max_plans,
+            allow_extended_ranges, allow_replanning,
+            allow_adjacent_unisons, relax_hard_gates,
+            allow_secondary_dominants, deadline, profile)
+
+    def _harmonize_legacy(
         self,
         melody: Sequence[int | dict[str, Any]],
         key: Key | str,
@@ -132,43 +156,25 @@ class Harmonizer:
         parsed_key = Key.parse(key)
         parsed_ts = TimeSignature.parse(time_signature)
 
-        # Pre-process melody with exact metric structure and durations
-        metric_info = calculate_metric_structure(melody, default_time_signature=parsed_ts)
-        processed_melody = []
-        for i, info in enumerate(metric_info):
-            raw_item = melody[i]
-            explicit_db = None
-            if isinstance(raw_item, dict):
-                explicit_db = raw_item.get("is_downbeat")
-            if explicit_db is not None:
-                # The client declared the metric flag explicitly: respect it.
-                db = bool(explicit_db)
-            else:
-                # Auto mode (int notes, missing flag or explicit None): measure
-                # start (offset 0.0) defines the primary downbeat; secondary
-                # accents (offset > 0.0) are unaccented for NCT classification.
-                db = (info["offset_in_measure"] == 0.0)
-            processed_note = {
-                "pitch": info["pitch"],
-                "duration": info["duration"],
-                "is_downbeat": db,
-            }
-            if isinstance(raw_item, dict):
-                explicit_phrase_boundary = raw_item.get("phrase_boundary")
-                if explicit_phrase_boundary is None:
-                    explicit_phrase_boundary = raw_item.get("is_phrase_boundary")
-                if explicit_phrase_boundary is not None:
-                    processed_note["phrase_boundary"] = explicit_phrase_boundary
-            processed_melody.append(processed_note)
-        durations_list = [info["duration"] for info in metric_info]
-        melody_pitches = [m["pitch"] for m in processed_melody]
-        auto_extended = (not allow_extended_ranges) and any(p < 60 or p > 81 for p in melody_pitches)
-        effective_extended = allow_extended_ranges or auto_extended
+        analysis = analyze_melody(melody, parsed_ts, allow_extended_ranges, profile="python")
+        processed_melody = analysis.melody
+        metric_info = analysis.metric_info
+        durations_list = analysis.durations
+        auto_extended = analysis.auto_extended_ranges
+        effective_extended = analysis.effective_extended_ranges
 
         # 1. Determine functional plans to try
         plans_to_try: list[list[Chord]] = []
-        if chords is not None and len(chords) > 0:
-            parsed_chords = [c if isinstance(c, Chord) else Chord(function=str(c)) for c in chords]
+        parsed_chords = (
+            [c if isinstance(c, Chord) else Chord(function=str(c)) for c in chords]
+            if chords is not None and len(chords) > 0 else None
+        )
+        if self._shadow is not None:
+            plans_to_try = [
+                list(plan.chords)
+                for plan in self._shadow.plans(analysis, parsed_key, max_plans=max_plans, chords=parsed_chords)
+            ]
+        elif parsed_chords:
             plans_to_try.append(parsed_chords)
         else:
             grammar = self.grammar or HarmonicGrammar(key=parsed_key)
@@ -188,8 +194,9 @@ class Harmonizer:
         failed_plans: list[tuple[list[Chord], SolverResult]] = []
 
         # 2. Run Viterbi optimization on candidate plans
+        solve = self._shadow.solve if self._shadow is not None else self.solver.solve
         for plan in plans_to_try:
-            res: SolverResult = self.solver.solve(
+            res: SolverResult = solve(
                 melody=processed_melody,
                 chords=plan,
                 key=parsed_key,
@@ -282,6 +289,7 @@ class Harmonizer:
         allow_adjacent_unisons: bool = False,
         relax_hard_gates: bool = False,
         auto_extended_ranges: bool = False,
+        attempt_stats: dict[str, int] | None = None,
     ) -> HarmonizationResult | None:
         """
         Bounded replanning engine: analyzes diagnostic failures from Viterbi,
@@ -538,6 +546,8 @@ class Harmonizer:
                             continue
                         seen_plans.add(t_fp)
                         attempts += 1
+                        if attempt_stats is not None:
+                            attempt_stats["solver_calls"] = attempts
 
                         candidate_chord_plan = [Chord(function=c_fn) for c_fn in fp]
                         sol_res = self.solver.solve(
@@ -585,6 +595,8 @@ class Harmonizer:
                 if attempts >= max_attempts or (time.perf_counter() - start_time) >= timeout_sec:
                     break
                 attempts += 1
+                if attempt_stats is not None:
+                    attempt_stats["solver_calls"] = attempts
                 sol_res = self.solver.solve(
                     melody=melody,
                     chords=plan,

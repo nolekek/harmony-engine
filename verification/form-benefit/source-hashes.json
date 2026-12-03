@@ -1,0 +1,7 @@
+{
+  "src/harmony/workflow.py": "2c342eec78a850bc6cdf77db3b83018346ecbd53c6f32d19c7166253ee393df8",
+  "src/harmony/solver/viterbi.py": "b7ea744bfd78b8f949321360dcd5d9454266f12d6ba1137dd34253c0d3bd0259",
+  "src/harmony/syntax/grammar.py": "eac6ebe9af16510d0c448f62ae405ae095c961b25c23dc61d6fb88e674c56c60",
+  "frontend/src/App.tsx": "dee331ababdb9a0990bedb1e16a8234af83c3ef6f468eb6103941cedfc2a4921",
+  "tests/test_form_benefit.py": "e7cc406bd196b6effd87c06b70428782d7d70db0bc720f06c8fd25d3d8192ae3"
+}

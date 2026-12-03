@@ -1,0 +1,11 @@
+{
+  "base": "8007444f25e4e6284a28c5408aace4d43bb6e93b",
+  "sha256": {
+    "src/harmony/solver/viterbi.py": "2dbb2d18e9fcab31c48d0180d7217b111f9df2ed1bec1720ccc7063144b18140",
+    "src/harmony/solver/search.py": "263d7d498930033ddd4f470833e4563752796e651c87f923067b7ccc3833914f",
+    "src/harmony/solver/realization.py": "422d14b7d4cbbd0a91798916f6a3e4e897d1515892591adea06e27cd5d5bb4cd",
+    "src/harmony/solver/state_generator.py": "e360c3fb00abe01c715c77977909bc7a4cdff511f1cf34018f1947d307505f34",
+    "tests/test_dp_history.py": "5fab2583380a3d7b255e4aa589c5fa7ff48adbe66ef455fb7d884918fcd77c5c",
+    "verification/fix-feedback/corpus.json": "bed62e3aa82c37ece5703dd78dab411902d8f91c8a759747b75bc106320a1782"
+  }
+}

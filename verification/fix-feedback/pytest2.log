@@ -1,0 +1,347 @@
+..............................F......................................... [  7%]
+..........................................F............................. [ 15%]
+................F.......................F......................F........ [ 22%]
+........................................................................ [ 30%]
+....................................................F.F................. [ 38%]
+........................F....FF......................................... [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+..FF.................................................................... [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+........................................................................ [ 91%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+================================== FAILURES ===================================
+_________________ test_grader_deceptive_cadence_bad_doubling __________________
+
+    def test_grader_deceptive_cadence_bad_doubling():
+        """In deceptive cadence (D -> VI), the third of VI (tonic degree 1) must strictly be doubled."""
+        # In C Major: D (G-B-D-G) -> VI (A-C-E-A, doubled root A instead of third C)
+        voicings = [
+            Voicing(62, 59, 55, 43),  # D: Soprano D4, Alto B3, Tenor G3, Bass G2
+            Voicing(69, 64, 57, 45),  # VI: Soprano A4, Alto E4, Tenor A3, Bass A2 (Root A tripled, Third C missing!)
+        ]
+        chords = ["D", "VI"]
+        rep = grade_satb_solution(voicings, key="C Major", chords=chords)
+    
+        assert rep.is_valid is False
+        vi_doub = next((v for v in rep.violations if v["rule_id"] == "DOUBLING_DECEPTIVE_VI_THIRD"), None)
+>       assert vi_doub is not None
+E       assert None is not None
+
+tests\test_backend_exhaustive.py:192: AssertionError
+_______ TestChromaticHarmonization.test_neapolitan_melody_harmonization _______
+
+self = <tests.test_chromatic_layer.TestChromaticHarmonization object at 0x0000027273A69810>
+
+    def test_neapolitan_melody_harmonization(self):
+        # [60,61,64,67,60] (C, Db, E, G, C) � Db as N or N6
+        h = Harmonizer()
+        res = h.harmonize([60, 61, 64, 67, 60], key="C Major")
+        assert res.is_success is True, f"Failed: {res.message}"
+        assert res.best_solution is not None
+    
+        chords = [c.function for c in res.best_solution.chords]
+        # (a) Harmonizes
+        assert len(chords) == 5
+        # Contains Neapolitan chord for note Db
+        assert any(ch in ("N", "N6") for ch in chords)
+        # (b) In top-1: final is T, cadence via dominant group (D, D6, D7, K64)
+>       assert chords[-1] in ("T", "T53")
+E       AssertionError: assert 'VI' in ('T', 'T53')
+
+tests\test_chromatic_layer.py:89: AssertionError
+__________________ test_harmonizer_end_to_end_on_benchmarks ___________________
+
+    def test_harmonizer_end_to_end_on_benchmarks():
+        harmonizer = Harmonizer()
+        for task in BENCHMARK_TASKS:
+            res = harmonizer.harmonize(
+                melody=task["melody"],
+                key=Key(task["key"]["tonic"], task["key"]["mode"]),
+                chords=task["ground_truth_functions"],
+            )
+>           assert res.is_success, f"Failed on {task['id']}: {res.message}"
+E           AssertionError: Failed on brigade_task_02_sextachords_and_k64: No solution found among the evaluated plans within the search limits.
+E           assert False
+E            +  where False = HarmonizationResult(is_success=False, solutions=[], best_solution=None, message='No solution found among the evaluated...cked by hard-rule violations from step 3.', 'blocking_rules': {'CADENCE_K64_STRONG_BEAT': 4, 'VOICE_OVERLAPPING': 1}}]).is_success
+
+tests\test_export_pipeline.py:63: AssertionError
+_________________________ test_repro_cadence_c_major __________________________
+
+    def test_repro_cadence_c_major():
+        """
+        (1) Melody [60,62,64,65,67,69] (C4, D4, E4, F4, G4, A4) in C Major:
+        Must NOT end in T -> VI (pseudo-deceptive cadence).
+        Must yield a legal harmonization ending in III -> VI (or D -> VI).
+        """
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize([60, 62, 64, 65, 67, 69], key="C Major")
+        assert res.is_success is True, f"Harmonization failed: {res.message}"
+        assert res.best_solution is not None
+    
+        chords = [c.function for c in res.best_solution.chords]
+        assert chords[-1] in ("VI", "vi"), f"Final chord should be VI, got: {chords}"
+        assert chords[-2] not in ("T", "t", "T6", "t6", "T53", "t53"), (
+            f"Final VI cannot be preceded by Tonic: {chords}"
+        )
+        assert chords[-2] in ("III", "iii", "D", "D7", "VII7"), (
+            f"Final VI must be preceded by legal dominant/mediant, got {chords[-2]} in {chords}"
+        )
+>       assert chords == ["T", "II6", "VI", "S6", "III", "VI"], f"Unexpected chord sequence: {chords}"
+E       AssertionError: Unexpected chord sequence: ['T', 'II6', 'T', 'S6', 'III', 'VI']
+E       assert ['T', 'II6', ..., 'III', 'VI'] == ['T', 'II6', ..., 'III', 'VI']
+E         
+E         At index 2 diff: 'T' != 'VI'
+E         Use -v to get more diff
+
+tests\test_final_vi_and_false_relation.py:47: AssertionError
+________________________ test_no_t_s6_t_s6_oscillation ________________________
+
+harmonizer = <src.harmony.pipeline.Harmonizer object at 0x0000027274B21F60>
+
+    def test_no_t_s6_t_s6_oscillation(harmonizer):
+        """
+        (3) ��� ���������� T,S6,T,S6 ������.
+        """
+        melodies_to_check = [
+            {"name": "C_maj_scale_8", "key": "C Major", "melody": [60, 62, 64, 65, 67, 69, 71, 72]},
+            {"name": "C_maj_arch_15", "key": "C Major", "melody": [60, 62, 64, 65, 67, 69, 71, 72, 71, 69, 67, 65, 64, 62, 60]},
+            {"name": "G_maj_scale_8", "key": "G Major", "melody": [67, 69, 71, 72, 74, 76, 78, 79]},
+            {"name": "G_maj_arch_13", "key": "G Major", "melody": [67, 69, 71, 72, 74, 76, 74, 72, 71, 69, 71, 69, 67]},
+            {"name": "F_maj_scale_8", "key": "F Major", "melody": [65, 67, 69, 70, 72, 74, 76, 77]},
+            {"name": "F_maj_arch_11", "key": "F Major", "melody": [65, 67, 69, 70, 72, 74, 72, 70, 69, 67, 65]},
+            {"name": "G_maj_phrase_10", "key": "G Major", "melody": [67, 69, 71, 72, 74, 76, 74, 72, 69, 67]},
+        ]
+    
+        for item in melodies_to_check:
+            res = harmonizer.harmonize(item["melody"], key=item["key"])
+            assert res.is_success, f"Failed for {item['name']}: {res.message}"
+            chords = [c.function for c in res.best_solution.chords]
+    
+            # Check that T, S6, T, S6 and S6, T, S6, T nowhere appear as contiguous sub-slices
+            for i in range(len(chords) - 3):
+                slice_4 = tuple(chords[i:i + 4])
+>               assert slice_4 != ("T", "S6", "T", "S6"), (
+                    f"{item['name']}: found forbidden oscillation T, S6, T, S6 at index {i}: {chords}"
+                )
+E               AssertionError: C_maj_scale_8: found forbidden oscillation T, S6, T, S6 at index 2: ['T', 'II6', 'T', 'S6', 'T', 'S6', 'D7', 'T']
+E               assert ('T', 'S6', 'T', 'S6') != ('T', 'S6', 'T', 'S6')
+
+tests\test_harmonic_rhythm.py:130: AssertionError
+__________________ test_golden_reference_identities[c_maj_8] __________________
+
+benchmark = {'name': 'c_maj_8', 'melody': [64, 65, 64, 65, 64, 62, ...], 'key': 'C Major', 'expected_top_chords': [['T', 'S6', 'T', 'S6', 'T', 'II6', ...], ['T', 'S', 'T', 'S', 'T', 'II6', ...], ['T', 'S6', 'T', 'II6', 'T', 'II6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+        assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+    
+        # Verify best solution cost matches
+        assert pytest.approx(res.best_solution.cost, abs=1e-4) == benchmark["expected_best_cost"], (
+            f"Cost mismatch in {benchmark['name']}: "
+            f"got {res.best_solution.cost} vs expected {benchmark['expected_best_cost']}"
+        )
+    
+        # Verify top-3 chord progressions match
+        for idx in range(min(len(actual_top_chords), len(expected_top_chords))):
+>           assert actual_top_chords[idx] == expected_top_chords[idx], (
+                f"Rank {idx+1} chord mismatch in {benchmark['name']}: "
+                f"got {actual_top_chords[idx]} vs expected {expected_top_chords[idx]}"
+            )
+E           AssertionError: Rank 3 chord mismatch in c_maj_8: got ['T', 'S6', 'T', 'S6', 'T', 'II6', 'II6', 'T'] vs expected ['T', 'S6', 'T', 'II6', 'T', 'II6', 'D7', 'T']
+E           assert ['T', 'S6', '...', 'II6', ...] == ['T', 'S6', '...', 'II6', ...]
+E             
+E             At index 3 diff: 'S6' != 'II6'
+E             Use -v to get more diff
+
+tests\test_performance.py:135: AssertionError
+__________________ test_golden_reference_identities[g_maj_7] __________________
+
+benchmark = {'name': 'g_maj_7', 'melody': [71, 69, 71, 72, 71, 69, ...], 'key': 'G Major', 'expected_top_chords': [['T', 'II6', 'T', 'S6', 'T', 'D6', ...], ['T', 'D6', 'T', 'S6', 'T', 'D6', ...], ['T', 'II6', 'T', 'D65', 'T', 'D6', ...]], ...}
+
+    @pytest.mark.parametrize("benchmark", GOLDEN_BENCHMARKS, ids=[b["name"] for b in GOLDEN_BENCHMARKS])
+    def test_golden_reference_identities(benchmark):
+        """Ensures that optimizations do not alter mathematical solutions, ranking, or costs."""
+        harmonizer = Harmonizer()
+        res = harmonizer.harmonize(benchmark["melody"], key=benchmark["key"])
+    
+        assert res.is_success is True, f"Failed on {benchmark['name']}: {res.message}"
+        assert res.best_solution is not None
+    
+        actual_top_chords = [
+            [c.function for c in s.chords] for s in res.solutions
+        ]
+        expected_top_chords = benchmark["expected_top_chords"]
+    
+        # Verify best solution chords match exactly
+>       assert actual_top_chords[0] == expected_top_chords[0], (
+            f"Top-1 chord mismatch in {benchmark['name']}: "
+            f"got {actual_top_chords[0]} vs expected {expected_top_chords[0]}"
+        )
+E       AssertionError: Top-1 chord mismatch in g_maj_7: got ['T', 'II6', 'T6', 'D43', 'T6', 'D6', 'T'] vs expected ['T', 'II6', 'T', 'S6', 'T', 'D6', 'T']
+E       assert ['T', 'II6', ...6', 'D6', ...] == ['T', 'II6', ...T', 'D6', ...]
+E         
+E         At index 2 diff: 'T6' != 'T'
+E         Use -v to get more diff
+
+tests\test_performance.py:122: AssertionError
+____________________ test_default_control_melody_identical ____________________
+
+    def test_default_control_melody_identical():
+        """Default harmonization of control melody [64,65,67,64,62,60] must match baseline exactly."""
+        melody = [64, 65, 67, 64, 62, 60]
+        h = Harmonizer()
+        res = h.harmonize(melody, key="C Major")
+        assert res.is_success is True
+        best = res.best_solution
+        assert best is not None
+    
+        expected_chords = ["T", "S6", "D6", "T", "D", "T"]
+        expected_cost = 23.4
+        chords = [c.function for c in best.chords]
+>       assert chords == expected_chords
+E       AssertionError: assert ['T', 'S6', '...I', 'D6', 'T'] == ['T', 'S6', '...'T', 'D', 'T']
+E         
+E         At index 2 diff: 'D' != 'D6'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:78: AssertionError
+________________ test_api_harmonize_default_response_contract _________________
+
+api_client = <starlette.testclient.TestClient object at 0x000002727429AE00>
+
+    def test_api_harmonize_default_response_contract(api_client):
+        """Default API response must not contain relaxed fields or change baseline results."""
+        payload = {
+            "melody": [{"pitch": p} for p in [64, 65, 67, 64, 62, 60]],
+            "key": {"tonic": "C", "mode": "Major"},
+        }
+        resp = api_client.post("/api/harmonize", json=payload)
+        assert resp.status_code == 200
+        data = resp.json()
+    
+        assert data["is_success"] is True
+        assert "relaxed" not in data
+        top1 = data["candidates"][0]
+        assert "relaxed_violations" not in top1
+>       assert top1["chords"] == ["T", "S6", "D6", "T", "D", "T"]
+E       AssertionError: assert ['T', 'S6', '...I', 'D6', 'T'] == ['T', 'S6', '...'T', 'D', 'T']
+E         
+E         At index 2 diff: 'D' != 'D6'
+E         Use -v to get more diff
+
+tests\test_relaxed_modes.py:186: AssertionError
+____________________ test_api_harmonize_with_relaxed_flags ____________________
+
+api_client = <starlette.testclient.TestClient object at 0x000002727429A9C0>
+
+    def test_api_harmonize_with_relaxed_flags(api_client):
+        """API accepts both allow_adjacent_unisons and relax_hard_gates fields."""
+        # 1. Unison flag
+        resp_unison = api_client.post(
+            "/api/harmonize",
+            json={
+                "melody": [{"pitch": 67}, {"pitch": 74}],
+                "key": {"tonic": "C", "mode": "Major"},
+                "allow_adjacent_unisons": True,
+            },
+        )
+        assert resp_unison.status_code == 200
+        data_unison = resp_unison.json()
+        assert data_unison["is_success"] is True
+    
+        # 2. Relax hard gates flag on melody [71, 67]
+        # Without relax flag:
+        resp_strict = api_client.post(
+            "/api/harmonize",
+            json={
+                "melody": [{"pitch": 71}, {"pitch": 67}],
+                "key": {"tonic": "C", "mode": "Major"},
+                "allow_secondary_dominants": False,
+                "relax_hard_gates": False,
+            },
+        )
+        assert resp_strict.status_code == 200
+        data_strict = resp_strict.json()
+>       assert data_strict["is_success"] is False
+E       assert True is False
+
+tests\test_relaxed_modes.py:218: AssertionError
+___ test_viterbi_solves_all_benchmarks[brigade_task_02_sextachords_and_k64] ___
+
+task = {'id': 'brigade_task_02_sextachords_and_k64', 'title': '��������, ���� 12: ������������ � ������������ K6/4 � G-dur', 'key': {'tonic': 'G', 'mode': 'Major'}, 'meter': [4, 4], ...}
+
+    @pytest.mark.parametrize("task", BENCHMARK_TASKS, ids=[t["id"] for t in BENCHMARK_TASKS])
+    def test_viterbi_solves_all_benchmarks(task):
+        solver = ViterbiSolver()
+        key = Key(tonic=task["key"]["tonic"], mode=task["key"]["mode"])
+        result = solver.solve(
+            melody=task["melody"],
+            chords=task["ground_truth_functions"],
+            key=key,
+        )
+    
+>       assert result.is_success, f"Viterbi failed on {task['id']}: {result.message}"
+E       AssertionError: Viterbi failed on brigade_task_02_sextachords_and_k64: Step 4 (K64): all 2 candidates blocked by hard-rule violations from step 3.
+E       assert False
+E        +  where False = SolverResult(is_success=False, voicings=None, total_cost=inf, diagnostics=[{'step': 4, 'chord': 'K64', 'blocked': 2, '...oprano_pitch=67, candidates_count=3, reachable_candidates_count=0)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+
+tests\test_solver.py:61: AssertionError
+_ test_viterbi_solves_all_benchmarks[brigade_task_03_dominant_inversions_d43_t6] _
+
+task = {'id': 'brigade_task_03_dominant_inversions_d43_t6', 'title': '��������, ���� 19: ��������� D7, ��� D2 -> T6 � F-dur', 'key': {'tonic': 'F', 'mode': 'Major'}, 'meter': [4, 4], ...}
+
+    @pytest.mark.parametrize("task", BENCHMARK_TASKS, ids=[t["id"] for t in BENCHMARK_TASKS])
+    def test_viterbi_solves_all_benchmarks(task):
+        solver = ViterbiSolver()
+        key = Key(tonic=task["key"]["tonic"], mode=task["key"]["mode"])
+        result = solver.solve(
+            melody=task["melody"],
+            chords=task["ground_truth_functions"],
+            key=key,
+        )
+    
+>       assert result.is_success, f"Viterbi failed on {task['id']}: {result.message}"
+E       AssertionError: Viterbi failed on brigade_task_03_dominant_inversions_d43_t6: Step 4 (K64): all 2 candidates blocked by hard-rule violations from step 3.
+E       assert False
+E        +  where False = SolverResult(is_success=False, voicings=None, total_cost=inf, diagnostics=[{'step': 4, 'chord': 'K64', 'blocked': 2, '...oprano_pitch=65, candidates_count=3, reachable_candidates_count=0)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+
+tests\test_solver.py:61: AssertionError
+============================== warnings summary ===============================
+D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Harmony\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_backend_exhaustive.py::test_grader_deceptive_cadence_bad_doubling
+FAILED tests/test_chromatic_layer.py::TestChromaticHarmonization::test_neapolitan_melody_harmonization
+FAILED tests/test_export_pipeline.py::test_harmonizer_end_to_end_on_benchmarks
+FAILED tests/test_final_vi_and_false_relation.py::test_repro_cadence_c_major
+FAILED tests/test_harmonic_rhythm.py::test_no_t_s6_t_s6_oscillation - Asserti...
+FAILED tests/test_performance.py::test_golden_reference_identities[c_maj_8]
+FAILED tests/test_performance.py::test_golden_reference_identities[g_maj_7]
+FAILED tests/test_relaxed_modes.py::test_default_control_melody_identical - A...
+FAILED tests/test_relaxed_modes.py::test_api_harmonize_default_response_contract
+FAILED tests/test_relaxed_modes.py::test_api_harmonize_with_relaxed_flags - a...
+FAILED tests/test_solver.py::test_viterbi_solves_all_benchmarks[brigade_task_02_sextachords_and_k64]
+FAILED tests/test_solver.py::test_viterbi_solves_all_benchmarks[brigade_task_03_dominant_inversions_d43_t6]
+12 failed, 928 passed, 1 warning in 138.84s (0:02:18)

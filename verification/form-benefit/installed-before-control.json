@@ -1,0 +1,23 @@
+[
+  {
+    "case": "ode_15",
+    "cost": 54.85,
+    "seconds": 4.07871570000043,
+    "source": "D:/Harmony",
+    "head": "fe0d71b"
+  },
+  {
+    "case": "ode_30",
+    "cost": 133.35,
+    "seconds": 4.015775700000631,
+    "source": "D:/Harmony",
+    "head": "fe0d71b"
+  },
+  {
+    "case": "noel_25",
+    "cost": 119.4,
+    "seconds": 4.070971999999529,
+    "source": "D:/Harmony",
+    "head": "fe0d71b"
+  }
+]

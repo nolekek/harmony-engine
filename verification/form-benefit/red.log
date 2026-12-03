@@ -1,0 +1,11 @@
+ode_30 30 False 133.35 0
+ode_30 30 True 133.35 0
+noel_13 13 False 72.4 0
+noel_13 13 True 72.4 0
+noel_25 7 False 33.9 0
+noel_25 7 True 36.9 1
+Traceback (most recent call last):
+  File "C:\Users\Admin\.codex\worktrees\harmony-form-benefit\Harmony\verification\form-benefit\reproduce.py", line 26, in <module>
+    assert rows[1]['cost'] is not None and rows[1]['cost']<=123.35,'Ode regression'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Ode regression

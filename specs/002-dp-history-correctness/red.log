@@ -1,0 +1,50 @@
+F........F                                                               [100%]
+================================== FAILURES ===================================
+______ test_more_expensive_history_is_required_for_a_legal_continuation _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021B9D7D5A70>
+
+    def test_more_expensive_history_is_required_for_a_legal_continuation(monkeypatch):
+        a, b = Voicing(72, 55, 52, 40), Voicing(72, 65, 52, 40)
+        middle, final = Voicing(72, 60, 52, 40), Voicing(72, 65, 52, 40)
+        domains = {"T": [a, b], "S": [middle], "D": [final]}
+        monkeypatch.setattr(viterbi, "generate_candidate_voicings", lambda **kw: domains[kw["chord"].function])
+        clear_solver_cache()
+        solver = ViterbiSolver(MelodicHistoryEngine())
+        expected = solver._solve_fixed_plan([72] * 3, ["T", "S", "D"], shadow_search=exhaustive)
+        actual = solver.solve([72] * 3, ["T", "S", "D"])
+        assert expected.is_success and expected.total_cost == 1.0
+>       assert actual.is_success
+E       AssertionError: assert False
+E        +  where False = SolverResult(is_success=False, voicings=None, total_cost=inf, diagnostics=[{'step': 2, 'chord': 'D', 'blocked': 1, 'me...oprano_pitch=72, candidates_count=1, reachable_candidates_count=0)], had_relaxed_violations=False, relaxed_rule_ids=[]).is_success
+
+tests\test_dp_history.py:52: AssertionError
+____________ test_initial_cache_cannot_cross_injected_rule_engines ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000021B9D7D6520>
+
+    def test_initial_cache_cannot_cross_injected_rule_engines(monkeypatch):
+        class InitialCost(RuleEngine):
+            def __init__(self, value):
+                super().__init__()
+                self.value = value
+
+            def validate(self, **kwargs):
+                return ValidationResult(True, [], self.value)
+
+        monkeypatch.setattr(viterbi, "generate_candidate_voicings", lambda **_: [Voicing(64, 60, 55, 48)])
+        clear_solver_cache()
+        assert ViterbiSolver(InitialCost(1)).solve([64], [Chord("T")]).total_cost == 1
+>       assert ViterbiSolver(InitialCost(7)).solve([64], [Chord("T")]).total_cost == 7
+E       AssertionError: assert 1 == 7
+E        +  where 1 = SolverResult(is_success=True, voicings=[Voicing(soprano=64, alto=60, tenor=55, bass=48)], total_cost=1, diagnostics=[]...oprano_pitch=64, candidates_count=1, reachable_candidates_count=1)], had_relaxed_violations=False, relaxed_rule_ids=[]).total_cost
+E        +    where SolverResult(is_success=True, voicings=[Voicing(soprano=64, alto=60, tenor=55, bass=48)], total_cost=1, diagnostics=[]...oprano_pitch=64, candidates_count=1, reachable_candidates_count=1)], had_relaxed_violations=False, relaxed_rule_ids=[]) = solve([64], [Chord(function='T', inversion=0, is_seventh=False, is_downbeat=False)])
+E        +      where solve = <src.harmony.solver.viterbi.ViterbiSolver object at 0x0000021B9D808C80>.solve
+E        +        where <src.harmony.solver.viterbi.ViterbiSolver object at 0x0000021B9D808C80> = ViterbiSolver(<tests.test_dp_history.test_initial_cache_cannot_cross_injected_rule_engines.<locals>.InitialCost object at 0x0000021B9D4F3750>)
+E        +          where <tests.test_dp_history.test_initial_cache_cannot_cross_injected_rule_engines.<locals>.InitialCost object at 0x0000021B9D4F3750> = <class 'tests.test_dp_history.test_initial_cache_cannot_cross_injected_rule_engines.<locals>.InitialCost'>(7)
+
+tests\test_dp_history.py:87: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_dp_history.py::test_more_expensive_history_is_required_for_a_legal_continuation
+FAILED tests/test_dp_history.py::test_initial_cache_cannot_cross_injected_rule_engines
+2 failed, 8 passed in 0.78s

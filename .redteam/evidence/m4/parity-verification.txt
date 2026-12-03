@@ -1,0 +1,4 @@
+parity_with_frozen_m3 True
+plan_comparisons 612
+facades 8
+normalized_sha256 557617df4e656752e03593fb49d77d60010275d06c3b7aabda0756c2bed22147

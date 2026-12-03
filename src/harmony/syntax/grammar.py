@@ -7,6 +7,7 @@ for a given soprano melody according to classical period form and Brigade syntax
 from typing import Any, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
+from src.harmony.contracts import HarmonicPlan
 from src.harmony.core.types import Key, Chord, parse_key
 from src.harmony.rules.doubling import get_triad_tones
 from src.harmony.rules.engine import check_syntax_rules
@@ -31,6 +32,21 @@ PRIMARY_DOMINANT_GROUP = {"D", "D7", "D6", "D65", "D43", "D2"}
 LEADING_TONE_GROUP = {"VII", "VII6", "VII7"}
 SUBDOMINANT_GROUP = {"S", "S6", "S64", "II", "II6", "II65", "II7"}
 SECONDARY_DOMINANT_GROUP = {"DD", "DD7", "DD65", "DD43", "DD2"}
+_SUBDOMINANT_DOMINANT = "D/IV"
+_FORBIDDEN_INITIAL_FUNCTIONS = frozenset({
+    "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
+    "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
+})
+
+
+def allows_leading_tone_candidate(function: str, pitch: int, tonic_pc: int) -> bool:
+    return function != "VII7" or pitch % 12 != (tonic_pc + 11) % 12
+
+
+
+def is_secondary_dominant(symbol: str) -> bool:
+    normalized = symbol.upper().replace("/", "")
+    return normalized.startswith("DD") or normalized in {"DIV", "D7IV"}
 NEAPOLITAN_GROUP = {"N", "N6"}
 CHROMATIC_SUBMEDIANT_GROUP = {"bVI", "bVI6"}
 
@@ -42,6 +58,7 @@ class MelodyNote:
     is_downbeat: bool = False
     is_cadence_point: bool = False
     phrase_boundary: bool = False
+    metric_strength: float | None = None
 
 
 class HarmonicGrammar:
@@ -52,7 +69,7 @@ class HarmonicGrammar:
     - Functional circle (T -> S -> D -> T)
     - Strict prohibition of D -> S regression
     - Mandatory D43 -> T6 resolution
-    - K64 on downbeat only
+    - K64 metrically stronger than its following dominant (legacy downbeat fallback)
     """
 
     def __init__(self, key: Key | None = None):
@@ -95,6 +112,8 @@ class HarmonicGrammar:
         is_final_cadence: bool = False,
         is_penultimate: bool = False,
         next_pitch: int | None = None,
+        metric_strength: float | None = None,
+        next_metric_strength: float | None = None,
     ) -> list[str]:
         """
         Returns all chord functions that can harmonically accommodate the soprano pitch.
@@ -110,9 +129,11 @@ class HarmonicGrammar:
         tonic_tones = {tonic_pc, (tonic_pc + 3 if is_minor else tonic_pc + 4) % 12, (tonic_pc + 7) % 12}
         can_step_down = (next_pitch is not None) and ((next_pitch - pitch) in (-1, -2))
 
+        relative_metric = metric_strength is not None and next_metric_strength is not None
+        k64_allowed = metric_strength > next_metric_strength if relative_metric else is_downbeat
         for fn in ALL_FUNCTIONS:
-            # Metric rule: K64 cannot be on weak beat
-            if fn == "K64" and not is_downbeat:
+            # Candidate admission only: a selected K64 must still be followed by D/D7.
+            if fn == "K64" and not k64_allowed:
                 continue
 
             # Position rule: Final cadence ending chord
@@ -138,7 +159,11 @@ class HarmonicGrammar:
             # the soprano MUST step down (-1 or -2) into the next note. Leaps from the 7th are forbidden!
             if next_pitch is not None and not can_step_down:
                 if fn in ("D7", "D65", "D43", "D2") and pc == (tonic_pc + 5) % 12:
-                    continue
+                    # Passing T-D43-T6 may lead IV upward to V. Actual bass,
+                    # complete D43 and preceding tonic are checked by RuleEngine.
+                    passing_up = fn == "D43" and next_pitch - pitch in (1, 2) and next_pitch % 12 == (tonic_pc + 7) % 12
+                    if not passing_up:
+                        continue
                 if fn in ("DD7", "DD65", "DD43", "DD2") and pc == tonic_pc % 12:
                     continue
                 if fn in ("II7", "II65") and pc == tonic_pc % 12:
@@ -156,9 +181,8 @@ class HarmonicGrammar:
             if fn in ("D6", "D65") and pc == third:
                 continue
 
-            # In D2 and D43, the bass has the 7th.
-            # Doubling the 7th in soprano is strictly forbidden!
-            if fn in ("D2", "D43") and pc == (tonic_pc + 5) % 12:
+            # D2 has the seventh in bass; D43 has the fifth, so its soprano may contain IV.
+            if fn == "D2" and pc == (tonic_pc + 5) % 12:
                 continue
             if fn in ("DD2", "DD43") and pc == tonic_pc % 12:
                 continue
@@ -213,6 +237,13 @@ class HarmonicGrammar:
         if is_final_cadence and not compatible and pc not in tonic_tones:
             compatible = [fn for fn in ("S", "s", "II", "ii") if pc in set(get_triad_tones(fn, tonic_pc, mode))]
 
+        # In minor, raised III ascending to IV can be the secondary leading
+        # tone of the subdominant (e.g. A-natural to B-flat in F minor).
+        # Do not expand the chromatic search on ordinary diatonic notes.
+        if (is_minor and not is_final_cadence and not is_penultimate
+                and pc == (tonic_pc + 4) % 12 and next_pitch == pitch + 1):
+            compatible.append(_SUBDOMINANT_DOMINANT)
+
         return compatible
 
     def is_valid_syntax_transition(
@@ -221,12 +252,18 @@ class HarmonicGrammar:
         curr_fn: str,
         is_downbeat: bool = True,
         phrase_boundary: bool = False,
+        metric_strength: float | None = None,
+        next_metric_strength: float | None = None,
+        next_chord: str | None = None,
     ) -> bool:
         return self._cached_is_valid_syntax_transition(
             prev_fn=prev_fn,
             curr_fn=curr_fn,
             is_downbeat=is_downbeat,
             phrase_boundary=phrase_boundary,
+            metric_strength=metric_strength,
+            next_metric_strength=next_metric_strength,
+            next_chord=next_chord,
         )
 
     @staticmethod
@@ -236,6 +273,9 @@ class HarmonicGrammar:
         curr_fn: str,
         is_downbeat: bool = True,
         phrase_boundary: bool = False,
+        metric_strength: float | None = None,
+        next_metric_strength: float | None = None,
+        next_chord: str | None = None,
     ) -> bool:
         """
         Validates syntactic progression rules using unified RuleEngine check_syntax_rules:
@@ -255,6 +295,9 @@ class HarmonicGrammar:
             curr_chord=curr_fn,
             is_downbeat=is_downbeat,
             phrase_boundary=phrase_boundary,
+            metric_strength=metric_strength,
+            next_metric_strength=next_metric_strength,
+            next_chord=next_chord,
         )
         if any(v.is_hard for v in syntax_violations):
             return False
@@ -401,11 +444,15 @@ class HarmonicGrammar:
         key: Key | None = None,
         max_plans: int = 5,
     ) -> list[list[Chord]]:
-        """
-        Generates candidate functional plans for the entire melody.
-        Backtracks through the compatible function lattice with beam search pruning.
-        Uses adaptive beam width widening if beam starves or produces empty plans.
-        """
+        """Generate candidate chord lists in legacy grammar order."""
+        return [list(plan.chords) for plan in self._generate_ranked_plans(melody, key, max_plans)]
+
+    def _generate_ranked_plans(
+        self,
+        melody: Sequence[int | dict[str, Any]],
+        key: Key | None,
+        max_plans: int,
+    ) -> list[HarmonicPlan]:
         k = key or self.key
         n = len(melody)
         if n == 0:
@@ -423,16 +470,36 @@ class HarmonicGrammar:
                 db = (i % 2 == 0)
                 pb = False
             is_final = (i == n - 1)
-            notes.append(MelodyNote(pitch=p, is_downbeat=db, is_cadence_point=is_final, phrase_boundary=pb))
+            notes.append(MelodyNote(pitch=p, is_downbeat=db, is_cadence_point=is_final, phrase_boundary=pb,
+                                    metric_strength=m.get("metric_strength") if isinstance(m, dict) else None))
 
         # Adaptive strategy: retry with widened beam if beam starves or yields zero plans
         self.beam_starvations = 0
-        results: list[list[Chord]] = []
+        results: list[HarmonicPlan] = []
         for multiplier in (1, 2, 4):
             results = self._generate_plans_pass(notes=notes, key=k, max_plans=max_plans, multiplier=multiplier)
             if results:
                 break
         return results
+
+    def _is_generated_transition(self, previous: str, current: str, downbeat: bool, **context: Any) -> bool:
+        # The inferred applied dominant is generated for a specific local target.
+        # Keep validation of explicitly supplied progressions unchanged.
+        if previous == _SUBDOMINANT_DOMINANT and current.upper() not in {"S", "S6"}:
+            return False
+        return self.is_valid_syntax_transition(previous, current, downbeat, **context)
+
+    @staticmethod
+    def _metric_context(notes: list[MelodyNote], index: int, next_chord: str | None = "D") -> dict[str, Any]:
+        return {"metric_strength": notes[index].metric_strength,
+                "next_metric_strength": notes[index + 1].metric_strength if index + 1 < len(notes) else None,
+                "next_chord": next_chord}
+
+    @staticmethod
+    def _k64_metric_allowed(notes: list[MelodyNote], index: int) -> bool:
+        current = notes[index].metric_strength
+        following = notes[index + 1].metric_strength if index + 1 < len(notes) else None
+        return current > following if current is not None and following is not None else notes[index].is_downbeat
 
     def _generate_plans_pass(
         self,
@@ -440,7 +507,7 @@ class HarmonicGrammar:
         key: Key,
         max_plans: int,
         multiplier: int = 1,
-    ) -> list[list[Chord]]:
+    ) -> list[HarmonicPlan]:
         k = key
         tonic_pc, mode = parse_key(k)
         n = len(notes)
@@ -467,20 +534,20 @@ class HarmonicGrammar:
                 is_final_cadence=is_final,
                 is_penultimate=is_penult,
                 next_pitch=next_p,
+                metric_strength=note.metric_strength,
+                next_metric_strength=notes[i + 1].metric_strength if i + 1 < n else None,
             )
             if not cands:
                 # Fallback to any functions in ALL_FUNCTIONS whose tones contain note pitch
                 cands = [
                     fn for fn in ALL_FUNCTIONS
                     if (note.pitch % 12) in self.get_chord_pitch_classes(fn, k)
-                    and (fn != "K64" or note.is_downbeat)
+                    and (fn != "K64" or self._k64_metric_allowed(notes, i))
                     and (not is_final or (fn in ("T", "t") if (note.pitch % 12) in tonic_tones else fn in ("D", "d", "VI", "vi")))
                 ]
             if is_final and not cands and (note.pitch % 12) not in tonic_tones:
                 cands = [fn for fn in ("S", "s", "II", "ii") if (note.pitch % 12) in self.get_chord_pitch_classes(fn, k)]
-            lead_pc = (tonic_pc + 11) % 12
-            if (note.pitch % 12) == lead_pc:
-                cands = [fn for fn in cands if fn != "VII7"]
+            cands = [fn for fn in cands if allows_leading_tone_candidate(fn, note.pitch, tonic_pc)]
 
             # Canon requirement: Initial chord must be T or T6 if soprano is in tonic tones
             if i == 0 and (note.pitch % 12) in tonic_tones:
@@ -547,14 +614,21 @@ class HarmonicGrammar:
 
             for score, path in beams:
                 local_cands = cands
-                if path and (notes[i].pitch % 12) not in scale_pcs and not is_downbeat:
+                held_ahead = i + 1 < n and notes[i + 1].pitch == notes[i].pitch
+                # Keep the existing closing repeated-tonic preference. Anticipation
+                # candidates must not bypass the penultimate cadence filter.
+                closes_on_repeated_tonic = i == n - 2 and held_ahead and notes[i].pitch % 12 in tonic_tones
+                if (path and ((notes[i].pitch % 12) not in scale_pcs or held_ahead)
+                        and not is_downbeat and not closes_on_repeated_tonic):
                     prev_fn_nct = path[-1]
-                    if prev_fn_nct not in cands:
+                    # Prefer the supported tonicization over carrying an unrelated
+                    # chord across its leading tone as an unvoicable foreign note.
+                    if prev_fn_nct not in cands and _SUBDOMINANT_DOMINANT not in cands:
                         local_cands = cands + [prev_fn_nct]
                 for cand in local_cands:
                     if path:
                         prev_fn = path[-1]
-                        if not self.is_valid_syntax_transition(prev_fn, cand, is_downbeat, phrase_boundary=is_pb):
+                        if not self._is_generated_transition(prev_fn, cand, is_downbeat, phrase_boundary=is_pb, **self._metric_context(notes, i)):
                             continue
                         if i == n - 1 and cand in ("VI", "vi"):
                             if prev_fn in ("bVI", "bVI6", "BVI", "BVI6", "bvi", "bvi6", "S", "s", "S6", "s6", "II", "ii", "II6", "ii6", "II7", "ii7", "II65", "ii65") or prev_fn.upper().startswith("BVI"):
@@ -794,10 +868,7 @@ class HarmonicGrammar:
                         if (notes[i].pitch % 12) not in scale_pcs and not is_downbeat and cand == prev_fn:
                             trans_score += 4.0
                     else:
-                        if cand in (
-                            "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                            "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                        ):
+                        if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                             continue
                         if (notes[0].pitch % 12) in tonic_tones:
                             if cand in ("T", "t"):
@@ -837,14 +908,11 @@ class HarmonicGrammar:
                                     continue
                         if path:
                             prev_fn = path[-1]
-                            if not self.is_valid_syntax_transition(prev_fn, cand, is_downbeat, phrase_boundary=is_pb):
+                            if not self._is_generated_transition(prev_fn, cand, is_downbeat, phrase_boundary=is_pb, **self._metric_context(notes, i)):
                                 continue
                             new_beams.append((score - 10.0, path + [cand]))
                         else:
-                            if cand in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[0].pitch % 12) in tonic_tones and cand not in ("T", "t", "T6", "t6"):
                                 continue
@@ -858,7 +926,7 @@ class HarmonicGrammar:
                         prev_fn = path[-1]
                         allowed_finals = _final_fallback_chords(notes[i].pitch, prev_fn) if is_final_step else ()
                         for fn in ALL_FUNCTIONS:
-                            if fn == "K64" and (not is_downbeat or is_final_step):
+                            if fn == "K64" and (not self._k64_metric_allowed(notes, i) or is_final_step):
                                 continue
                             if is_final_step:
                                 if (notes[i].pitch % 12) in tonic_tones:
@@ -868,15 +936,12 @@ class HarmonicGrammar:
                                     if fn not in allowed_finals:
                                         continue
                             if (notes[i].pitch % 12) in self.get_chord_pitch_classes(fn, k):
-                                if self.is_valid_syntax_transition(prev_fn, fn, is_downbeat, phrase_boundary=is_pb):
+                                if self._is_generated_transition(prev_fn, fn, is_downbeat, phrase_boundary=is_pb, **self._metric_context(notes, i)):
                                     new_beams.append((score - 20.0, path + [fn]))
                     else:
                         allowed_finals = _final_fallback_chords(notes[i].pitch, None) if is_final_step else ()
                         for fn in ALL_FUNCTIONS:
-                            if fn in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if fn in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[0].pitch % 12) in tonic_tones and fn not in ("T", "t", "T6", "t6"):
                                 continue
@@ -902,9 +967,9 @@ class HarmonicGrammar:
                                     continue
                             elif prev_fn not in ("D", "d"):
                                 continue
-                        if prev_fn == "K64" and (not is_downbeat or (i == n - 1)):
+                        if prev_fn == "K64" and (not self._k64_metric_allowed(notes, i) or (i == n - 1)):
                             continue
-                        if self.is_valid_syntax_transition(prev_fn, prev_fn, is_downbeat, phrase_boundary=is_pb):
+                        if self._is_generated_transition(prev_fn, prev_fn, is_downbeat, phrase_boundary=is_pb, **self._metric_context(notes, i)):
                             new_beams.append((score - 30.0, path + [prev_fn]))
 
             # Keep top beams with diversity preservation: avoid a single local chord monopolizing all slots
@@ -929,13 +994,13 @@ class HarmonicGrammar:
             beams = filtered_beams
 
         # Extract top plans with deduplication
-        results: list[list[Chord]] = []
+        results: list[HarmonicPlan] = []
         seen_paths: set[tuple[str, ...]] = set()
-        for _, path in beams:
+        for score, path in beams:
             t_path = tuple(path)
             if t_path not in seen_paths:
                 seen_paths.add(t_path)
-                results.append([Chord(function=fn) for fn in path])
+                results.append(HarmonicPlan(tuple(Chord(function=fn) for fn in path), "grammar_beam", score))
             if len(results) >= max_plans:
                 break
 
@@ -945,7 +1010,7 @@ class HarmonicGrammar:
             if t_path in seen_paths:
                 continue
             seen_paths.add(t_path)
-            results.append([Chord(function=fn) for fn in path])
+            results.append(HarmonicPlan(tuple(Chord(function=fn) for fn in path), "cadence_template"))
             if len(results) >= max_plans:
                 break
 
@@ -995,14 +1060,14 @@ class HarmonicGrammar:
                 if pc not in self.get_chord_pitch_classes(fn, key):
                     compatible = False
                     break
-                if fn == "K64" and not notes[idx].is_downbeat:
+                if fn == "K64" and not self._k64_metric_allowed(notes, idx):
                     compatible = False
                     break
             if not compatible:
                 continue
 
             # Verify transition from last template chord to final cadence chord
-            if not self.is_valid_syntax_transition(template[-1], final_fn, notes[-1].is_downbeat):
+            if not self._is_generated_transition(template[-1], final_fn, notes[-1].is_downbeat, **self._metric_context(notes, n - 1, None)):
                 continue
 
             beams: list[tuple[float, list[str]]] = [(0.0, [])]
@@ -1015,23 +1080,22 @@ class HarmonicGrammar:
                     is_final_cadence=False,
                     is_penultimate=False,
                     next_pitch=nxt,
+                    metric_strength=notes[i].metric_strength,
+                    next_metric_strength=notes[i + 1].metric_strength if i + 1 < n else None,
                 )
                 step: list[tuple[float, list[str]]] = []
                 for score, path in beams:
                     for cand in cands:
                         if not path:
-                            if cand in (
-                                "III", "III6", "VII", "VII6", "VII7", "II7", "II65",
-                                "K64", "D2", "DD", "DD7", "bVI", "bVI6", "BVI", "BVI6", "N", "N6",
-                            ):
+                            if cand in _FORBIDDEN_INITIAL_FUNCTIONS:
                                 continue
                             if (notes[i].pitch % 12) in tonic_tones:
                                 if cand not in ("T", "t", "T6", "t6"):
                                     continue
                             bonus = 4.0 if cand in ("T", "t") else (2.0 if cand in ("T6", "t6") else 0.0)
                         else:
-                            if not self.is_valid_syntax_transition(
-                                path[-1], cand, notes[i].is_downbeat
+                            if not self._is_generated_transition(
+                                path[-1], cand, notes[i].is_downbeat, **self._metric_context(notes, i)
                             ):
                                 continue
                             # Penalize consecutive III6/VI in templates
@@ -1057,8 +1121,9 @@ class HarmonicGrammar:
                     continue
                 valid = True
                 for i in range(1, n):
-                    if not self.is_valid_syntax_transition(
-                        full[i - 1], full[i], notes[i].is_downbeat
+                    if not self._is_generated_transition(
+                        full[i - 1], full[i], notes[i].is_downbeat,
+                        **self._metric_context(notes, i, full[i + 1] if i + 1 < n else None)
                     ):
                         valid = False
                         break
